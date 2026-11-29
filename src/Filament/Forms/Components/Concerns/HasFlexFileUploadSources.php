@@ -48,20 +48,26 @@ trait HasFlexFileUploadSources
             ?? __('filament-flex-fields::default.file_upload.visual.select');
     }
 
-    /** Add optional library/provider actions alongside the native file upload button. */
+    /**
+     * Add optional library/provider actions alongside the native file upload button.
+     *
+     * @param array<array-key, Action> $actions
+     */
     public function sourceActions(array $actions): static
     {
         foreach ($actions as $action) {
-            if (! $action instanceof Action || in_array($action->getName(), $this->uploadSourceActionNames, true)) {
+            $name = $action instanceof Action ? $action->getName() : null;
+            if ($name === null || $name === '' || in_array($name, $this->uploadSourceActionNames, true)) {
                 throw new LogicException('Upload source actions require unique Filament Action names.');
             }
-            $this->uploadSourceActionNames[] = $action->getName();
+            $this->uploadSourceActionNames[] = $name;
             $this->registerActions([$action]);
         }
 
         return $this;
     }
 
+    /** @return list<Action> */
     public function getUploadSourceActions(): array
     {
         return array_values(array_filter(array_map(

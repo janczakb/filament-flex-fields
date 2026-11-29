@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.1] - 2026-11-29
+
+### Fixed
+
+- **Filament compatibility** — verify PDF permissions and AI image references on the minimum supported Filament version. Normalize Playground navigation labels for newer Filament releases.
+- **Upload source actions** — reject unnamed and duplicate actions. Check that the optional Media Studio adapter is available before creating it.
+- **Firefox asset loading** — resolve asset plans for Livewire template contents before their adoption into the page.
+- **Browser rollout verification** — exercise Livewire updates in the test application while keeping the open-tab upgrade and rollback checks.
+
+### Security
+
+- Update the repository lockfile to Symfony YAML 7.4.23 to address CVE-2026-123792.
+
 ## [4.1.0] - 2026-11-29
 
 ### Added

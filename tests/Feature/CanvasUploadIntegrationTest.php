@@ -34,8 +34,7 @@ it('opens an owned temporary PDF in Canvas without globally enabling Livewire PD
         ->and($data['url'])->toContain('expires=', 'owner=', 'signature=')
         ->and($data['pdfOptions'])->toBe(['maxPages' => 2000])
         ->and(config('livewire.temporary_file_upload.preview_mimes'))->toBe($previewMimes);
-    $instance->unmountAction();
-    $instance->mountAction('annotateImage', ['fileKey' => 'foreign'], ['schemaComponent' => $field->getKey()]);
+    $instance->replaceMountedAction('annotateImage', ['fileKey' => 'foreign'], ['schemaComponent' => $field->getKey()]);
     $schema = $instance->getSchema($instance->getMountedActionSchemaName());
     expect($schema->getComponents()[0]->getViewData()['annotationData'])->toHaveKey('error');
 

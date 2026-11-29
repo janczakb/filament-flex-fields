@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bjanczak\FilamentFlexFields\Filament\Forms\Components\RichEditor;
 
+use Filament\Forms\Components\RichEditor\RichEditorTool;
 use Illuminate\Support\Js;
 use Illuminate\View\ComponentAttributeBag;
 
@@ -78,6 +79,7 @@ class FlexToolbarButtonGroup extends LocalizedToolbarButtonGroup
         <?php return ob_get_clean();
     }
 
+    /** @param array<RichEditorTool> $resolvedButtons */
     protected function buildButtonsHtml(array $resolvedButtons): string
     {
         $isTextual = $this->hasTextualButtons();

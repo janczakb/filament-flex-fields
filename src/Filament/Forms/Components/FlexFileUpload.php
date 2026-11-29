@@ -13,6 +13,8 @@ use Filament\Forms\Components\BaseFileUpload;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use LogicException;
+use UseFlex\MediaStudio\Integrations\Filament\Concerns\InteractsWithStudioUploads;
+use UseFlex\MediaStudio\Integrations\FlexFields\StudioFileUpload;
 
 class FlexFileUpload extends FileUpload
 {
@@ -22,13 +24,13 @@ class FlexFileUpload extends FileUpload
 
     protected string $view = 'filament-flex-fields::forms.components.flex-file-upload';
 
-    public static function mediaStudio(string $name): \UseFlex\MediaStudio\Integrations\FlexFields\StudioFileUpload
+    public static function mediaStudio(string $name): StudioFileUpload
     {
-        if (! trait_exists(\UseFlex\MediaStudio\Integrations\Filament\Concerns\InteractsWithStudioUploads::class)) {
+        if (! trait_exists(InteractsWithStudioUploads::class) || ! class_exists(StudioFileUpload::class)) {
             throw new LogicException('Install useflex/media-studio before selecting the Studio upload adapter.');
         }
 
-        return \UseFlex\MediaStudio\Integrations\FlexFields\StudioFileUpload::make($name);
+        return StudioFileUpload::make($name);
     }
 
     protected function setUp(): void

@@ -68,9 +68,14 @@ foreach (['public', 'views', 'sessions', 'files'] as $name) {
 }
 $app->usePublicPath($directory.'/public');
 $app['config']->set('app.key', 'base64:'.base64_encode(str_repeat('x', 32)));
-$app['config']->set('app.url', 'http://localhost');
-$app['url']->forceRootUrl('http://localhost');
+$origin = getenv('FFF_STARTUP_ORIGIN') ?: 'http://localhost';
+if (! preg_match('~\Ahttp://(?:localhost|127\.0\.0\.1)(?::[1-9][0-9]{0,4})?\z~', $origin)) {
+    throw new InvalidArgumentException('The startup fixture requires a loopback origin.');
+}
+$app['config']->set('app.url', $origin);
+$app['url']->forceRootUrl($origin);
 $app['config']->set('app.debug', false);
+$app['config']->set('logging.default', 'stderr');
 $app['config']->set('view.compiled', $directory.'/views');
 $app['config']->set('session.driver', 'file');
 $app['config']->set('session.files', $directory.'/sessions');
@@ -172,17 +177,23 @@ $started = hrtime(true);
 $transport = ($argv[3] ?? '') === 'request' ? json_decode(stream_get_contents(STDIN), true, 32, JSON_THROW_ON_ERROR) : null;
 $cookieFile = $directory.'/fixture-cookies.json';
 $initialCookies = is_file($cookieFile) ? json_decode(file_get_contents($cookieFile), true, 32, JSON_THROW_ON_ERROR) : [];
-$request = $transport === null ? Request::create('http://localhost/cost?case='.$case, 'GET', [], $initialCookies)
-    : Request::create('http://localhost'.$transport['uri'], 'POST', [], $transport['cookies'], [], [
+// The pre-render represents a top-level browser navigation, including Filament's notification pull.
+$request = $transport === null ? Request::create($origin.'/cost?case='.$case, 'GET', [], $initialCookies, [], [
+    'HTTP_SEC_FETCH_DEST' => 'document',
+])
+    : Request::create($origin.$transport['uri'], 'POST', [], $transport['cookies'], [], [
         'CONTENT_TYPE' => 'application/json', 'HTTP_X_LIVEWIRE' => 'true', 'HTTP_ACCEPT' => 'application/json',
+        'HTTP_SEC_FETCH_SITE' => $transport['fetchSite'] ?? '',
+        'HTTP_X_CSRF_TOKEN' => $transport['csrfToken'] ?? '',
+        'HTTP_X_XSRF_TOKEN' => $transport['xsrfToken'] ?? '',
     ], $transport['body']);
 $response = $app->make(Kernel::class)->handle($request);
-if ($response->getStatusCode() !== 200) {
-    throw new RuntimeException('Startup panel returned HTTP '.$response->getStatusCode().': '.$response->getContent());
-}
 if ($transport !== null) {
     echo json_encode(['status' => $response->getStatusCode(), 'body' => $response->getContent()], JSON_THROW_ON_ERROR).PHP_EOL;
     exit;
+}
+if ($response->getStatusCode() !== 200) {
+    throw new RuntimeException('Startup panel returned HTTP '.$response->getStatusCode().'.');
 }
 $cookieValues = $initialCookies;
 foreach ($response->headers->getCookies() as $cookie) {

@@ -65,7 +65,9 @@ class FlexFieldsPlaygroundComponentPage extends Page implements HasForms
 
     public static function getNavigationLabel(): string
     {
-        return static::resolveDefinition()['label'] ?? parent::getNavigationLabel();
+        $label = static::resolveDefinition()['label'] ?? parent::getNavigationLabel();
+
+        return $label instanceof Htmlable ? $label->toHtml() : $label;
     }
 
     public function mount(): void

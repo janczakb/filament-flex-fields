@@ -8,6 +8,8 @@ parameters:
         - src
     tmpDir: build/phpstan
     treatPhpDocTypesAsCertain: false
+    scanFiles:
+        - scripts/phpstan/media-studio.php
     bootstrapFiles:
         - tests/phpstan-bootstrap.php
         - tests/phpstan-stubs/intervention-image.php

@@ -23,6 +23,7 @@ use Illuminate\Support\Str;
 use Laravel\Ai\AiServiceProvider;
 use Laravel\Ai\Image;
 use Laravel\Ai\Prompts\ImagePrompt;
+use Illuminate\Support\ViewErrorBag;
 use Livewire\Features\SupportFileUploads\FileUploadConfiguration;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\Livewire;
@@ -231,6 +232,8 @@ final class AiImageDraftIntegrationTest extends TestCase
         $instance->mountAction('editImageWithAi', ['fileKey' => 'first'], ['schemaComponent' => $field->getKey()]);
         $schema = $instance->getSchema($instance->getMountedActionSchemaName());
         $view = $schema->getComponents()[0];
+        // Direct view rendering runs outside Livewire's render lifecycle.
+        view()->share('errors', (new ViewErrorBag)->put('default', $instance->getErrorBag()));
         $html = $view->toHtml();
         $this->assertStringContainsString('Discard changes', $html);
         $this->assertStringContainsString('Use this version', $html);

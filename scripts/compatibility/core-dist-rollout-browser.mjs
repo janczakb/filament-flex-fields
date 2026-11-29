@@ -5,6 +5,7 @@ import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { createServer } from 'node:http'
+import { forwardStartupLivewireRequest, isStartupLivewireUpdate } from '../core/fixtures/startup-livewire.mjs'
 import { launchCoreBrowser, browserEngine } from './browser-profile.mjs'
 
 // Same-source synthetic package revisions isolate the deployment protocol. This
@@ -83,7 +84,7 @@ try {
     assert.equal(originalFixture.split(autoload).length, 2, 'Fixture autoload boundary changed.')
     fs.writeFileSync(path.join(fixture, 'startup-panel.php'), originalFixture.replace(autoload, "require dirname(__DIR__).'/vendor/autoload.php';"))
     fs.copyFileSync(path.join(root, 'scripts/core/fixtures/startup-panel.blade.php'), path.join(fixture, 'startup-panel.blade.php'))
-    const render = mode => JSON.parse(run(php, [path.join(fixture, 'startup-panel.php'), mode, fixture]).trim())
+    const render = mode => JSON.parse(run(php, [path.join(fixture, 'startup-panel.php'), mode, fixture], application, { FFF_STARTUP_ORIGIN: origin }).trim())
     const verifyInstalled = expectedVersion => {
         assert.equal(fs.lstatSync(installed).isSymbolicLink(), false, 'Core package is not a real Composer dist installation.')
         assert.equal(fs.existsSync(path.join(installed, '.internal')), false, 'Private engineering material leaked into the Composer ZIP.')
@@ -110,14 +111,19 @@ try {
         phases.push({ version, release: seal.release, composer: installedVersion, publication, sealedArtifacts: Object.keys(seal.assets).length })
         return seal
     }
-    const firstSeal = publish(currentVersion)
     server = createServer((request, response) => {
         const url = new URL(request.url, 'http://localhost')
         requests.push(url.pathname)
+        if (isStartupLivewireUpdate(request, url)) {
+            forwardStartupLivewireRequest(request, response, {
+                php, fixture: path.join(fixture, 'startup-panel.php'), directory: fixture,
+                cwd: application, origin: `http://127.0.0.1:${server.address().port}`, errors,
+            })
+            return
+        }
         if (url.pathname === '/cost') {
-            const origin = `http://127.0.0.1:${server.address().port}`
             response.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store', 'Set-Cookie': currentCookies })
-            response.end(currentHtml.replaceAll('http://localhost', origin).replaceAll('http:\\/\\/localhost', origin)); return
+            response.end(currentHtml); return
         }
         if (url.pathname === '/favicon.ico') { response.writeHead(204); response.end(); return }
         let filename = path.resolve(publicRoot, '.' + decodeURIComponent(url.pathname))
@@ -131,6 +137,7 @@ try {
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
     browser = await launchCoreBrowser({ headless: true })
     const origin = `http://127.0.0.1:${server.address().port}`
+    const firstSeal = publish(currentVersion)
     const open = async () => {
         const page = await browser.newPage()
         page.setDefaultTimeout(20000)
@@ -192,7 +199,10 @@ try {
     console.log(JSON.stringify({ passed: true, engine: browserEngine, browser: await browser.version(),
         scope: 'Actual core Composer ZIP A→B→A with rebuilt fixture-only source CSS; same open documents and deferred native Filament tabs. Synthetic current-source revisions, not historical-version compatibility, provider CDN or multi-node deployment.',
         phases, upgradeOld, upgradeNew, rollbackOpen, rollbackFresh, sourcePreserved: true }, null, 2))
-} catch (error) { failure = error }
+} catch (error) {
+    if (errors.length) console.error('Rollout fixture errors:', errors)
+    failure = error
+}
 finally {
     if (browser) await browser.close()
     if (server) await new Promise(resolve => server.close(resolve))

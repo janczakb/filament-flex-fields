@@ -7,9 +7,24 @@ rss: true
 
 {/* Generated from CHANGELOG.md by scripts/generate-changelog-docs.mjs. Do not edit this page directly. */}
 
-<Badge color="purple" shape="pill">Latest recorded version · 4.1.0</Badge>
+<Badge color="purple" shape="pill">Latest recorded version · 4.1.1</Badge>
 
 Filter the timeline by change type. Subscribe with RSS on the publicly hosted documentation.
+
+<Update label="v4.1.1" description="2026-11-29" tags={["Fixed","Security"]} rss={{"title":"FLEX Fields 4.1.1","description":"Changes, improvements and fixes in FLEX Fields 4.1.1.","date":"2026-11-29"}}>
+
+### Fixed
+
+- **Filament compatibility** — verify PDF permissions and AI image references on the minimum supported Filament version. Normalize Playground navigation labels for newer Filament releases.
+- **Upload source actions** — reject unnamed and duplicate actions. Check that the optional Media Studio adapter is available before creating it.
+- **Firefox asset loading** — resolve asset plans for Livewire template contents before their adoption into the page.
+- **Browser rollout verification** — exercise Livewire updates in the test application while keeping the open-tab upgrade and rollback checks.
+
+### Security
+
+- Update the repository lockfile to Symfony YAML 7.4.23 to address CVE-2026-123792.
+
+</Update>
 
 <Update label="v4.1.0" description="2026-11-29" tags={["Added","Changed","Fixed"]} rss={{"title":"FLEX Fields 4.1.0","description":"Changes, improvements and fixes in FLEX Fields 4.1.0.","date":"2026-11-29"}}>
 

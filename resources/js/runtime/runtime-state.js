@@ -1,15 +1,18 @@
 const RUNTIME_KEY = Symbol.for('janczakb.filament-flex-fields.runtime.abi-1')
 
-/** Native template contents have an inert about:blank owner document until
- * Livewire/Alpine adopts them. Browsing documents keep their own metadata scope.
- */
+const templateOwners = new WeakMap()
+
+/** Template contents use an inert owner shared by templates from the same document. */
 export function metadataDocument(node) {
     const owner = node?.nodeType === 9 ? node : node?.ownerDocument
-    if (owner && owner.defaultView === null && owner.URL === 'about:blank'
-        && owner.baseURI === 'about:blank' && globalThis.document?.defaultView) {
-        return globalThis.document
+    const host = globalThis.document
+    if (owner && owner.defaultView === null && host?.defaultView) {
+        if (!templateOwners.has(host)) {
+            templateOwners.set(host, host.createElement('template').content.ownerDocument)
+        }
+        if (owner === templateOwners.get(host)) return host
     }
-    return owner ?? globalThis.document
+    return owner ?? host
 }
 
 /** Compatibility bridge while legacy IIFE entrypoints migrate to one ESM graph. */

@@ -11,6 +11,7 @@ import { startupCases, startupFields, startupBudgets, startupResourcePolicy, ass
 import { trackNativeRequests } from './native-request-drain.mjs'
 import { verifyNativeStartupCycles } from './native-startup-cycles.mjs'
 import { verifyNativeSelectPortals } from './native-select-portals.mjs'
+import { forwardStartupLivewireRequest, isStartupLivewireUpdate } from './fixtures/startup-livewire.mjs'
 
 const root = path.resolve(import.meta.dirname, '../..')
 let cpuRate = 1, networkProfile = 'loopback', headed = false
@@ -39,48 +40,30 @@ const resourcePolicy = startupResourcePolicy(safeReleaseFile(root, 'resources/di
 const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'flex-startup-'))
 fs.writeFileSync(path.join(directory, '.startup-fixture'), '')
 const php = process.env.PHP_BINARY ?? 'php'
-const render = name => JSON.parse(execFileSync(php, ['scripts/core/fixtures/startup-panel.php', name, directory], {
-    cwd: root, encoding: 'utf8', timeout: 120000, maxBuffer: 8 * 1024 * 1024,
+const render = (name, origin) => JSON.parse(execFileSync(php, ['scripts/core/fixtures/startup-panel.php', name, directory], {
+    cwd: root, env: { ...process.env, FFF_STARTUP_ORIGIN: origin ?? '' }, encoding: 'utf8', timeout: 120000, maxBuffer: 8 * 1024 * 1024,
 }).trim())
 const samples = [], serverErrors = []
 let browser, server, failure, failedSample, environment, rendering, dynamicMount, nativeLifecycle, nestedModal, returningFilamentTab, selectPortals
 try {
     environment = render('publish')
-    const pages = [...startupCases, ...(verifyDynamic ? ['dynamic', 'tabs', 'portal', 'portal-page'] : [])].map(render)
-    const cookies = Object.fromEntries(pages.map(page => [page.case, page.cookies]))
-    // Fixture session cookies stay ephemeral, never in the exported evidence.
-    rendering = pages.map(({ cookies: ignored, ...page }) => page)
-    // Use the installed Livewire distribution, never a replacement Alpine runtime.
     const livewire = path.join(root, 'vendor/livewire/livewire/dist/livewire.min.js')
-    const html = Object.fromEntries([...startupCases, ...(verifyDynamic ? ['dynamic', 'tabs', 'portal', 'portal-page'] : [])].map(name => [name, fs.readFileSync(path.join(directory, name + '.html'), 'utf8')]))
+    const html = Object.create(null), cookies = Object.create(null)
     let nativeRequests = 0
     server = createServer((request, response) => {
         const url = new URL(request.url, 'http://localhost')
-        if (verifyDynamic && request.method === 'POST' && /^\/livewire-[a-z0-9]+\/update$/.test(url.pathname)) {
+        if (verifyDynamic && isStartupLivewireUpdate(request, url)) {
             nativeRequests++
-            let body = '', oversized = false
-            request.on('data', bytes => { body += bytes.toString(); if (Buffer.byteLength(body) > 2 * 1024 * 1024) { oversized = true; request.destroy() } })
-            request.on('end', () => {
-                if (oversized) return
-                try {
-                    const raw = execFileSync(php, ['scripts/core/fixtures/startup-panel.php', 'dynamic', directory, 'request'], {
-                        cwd: root, input: JSON.stringify({ uri: url.pathname, body, cookies: Object.fromEntries((request.headers.cookie ?? '').split(';')
-                            .filter(value => value.includes('=')).map(value => { const index = value.indexOf('='); return [value.slice(0, index).trim(), decodeURIComponent(value.slice(index + 1))] })) }), encoding: 'utf8', timeout: 30000, maxBuffer: 8 * 1024 * 1024,
-                    })
-                    let result
-                    try { result = JSON.parse(raw) } catch { throw Error('Invalid fixture response: ' + raw.slice(0, 4000)) }
-                    const origin = `http://127.0.0.1:${server.address().port}`
-                    response.writeHead(result.status, { 'Content-Type': 'application/json' })
-                    response.end(result.body.replaceAll('http://localhost', origin).replaceAll('http:\\/\\/localhost', origin))
-                } catch (error) { serverErrors.push(error.message); response.writeHead(500); response.end('{}') }
+            forwardStartupLivewireRequest(request, response, {
+                php, fixture: path.join(root, 'scripts/core/fixtures/startup-panel.php'), directory,
+                cwd: root, origin: `http://127.0.0.1:${server.address().port}`, errors: serverErrors,
             })
             return
         }
         const mode = url.searchParams.get('case')
         if (url.pathname === '/cost' && Object.hasOwn(html, mode)) {
-            const origin = `http://127.0.0.1:${server.address().port}`
             response.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store', 'Set-Cookie': cookies[mode] })
-            response.end(html[mode].replaceAll('http://localhost', origin).replaceAll('http:\\/\\/localhost', origin)); return
+            response.end(html[mode]); return
         }
         if (url.pathname === '/favicon.ico') { response.writeHead(204); response.end(); return }
         const base = fs.realpathSync(path.join(directory, 'public'))
@@ -100,6 +83,13 @@ try {
     })
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
     const origin = `http://127.0.0.1:${server.address().port}`
+    const scenarios = [...startupCases, ...(verifyDynamic ? ['dynamic', 'tabs', 'portal', 'portal-page'] : [])]
+    rendering = scenarios.map(name => {
+        const { cookies: sessionCookies, ...page } = render(name, origin)
+        cookies[name] = sessionCookies
+        html[name] = fs.readFileSync(path.join(directory, name + '.html'), 'utf8')
+        return page
+    })
     browser = await launchCoreBrowser({ headless: !headed })
     environment = { ...environment, browser: await browser.version(), engine: browserEngine, node: process.version, platform: process.platform, architecture: process.arch, viewport: { width: 1440, height: 1000 } }
     const visit = async (context, name, mode, sample, collect) => {
