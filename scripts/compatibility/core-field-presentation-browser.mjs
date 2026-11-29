@@ -19,8 +19,9 @@ const alpine=await build({stdin:{resolveDir:root,contents:`import { Alpine } fro
 const first=JSON.parse((await promisify(execFile)('php',['scripts/compatibility/core-first-paint-rendering.php','--json'],{cwd:root})).stdout)
 const manifest=JSON.parse(fs.readFileSync(path.join(dist,'alpine-manifest.json')))
 const allowed=new Set([...manifest.__entries__.map(name=>name+'.js'),...manifest.__shared_chunks__])
-const snapshot=JSON.parse(fs.readFileSync(path.join(root,'build/asset-analysis/components.json')))
-const bridges=Object.keys(snapshot.outputs).filter(file=>Object.keys(snapshot.outputs[file].inputs).some(input=>input.startsWith('resources/js/runtime/filament/presentation/'))).map(file=>path.basename(file))
+const bridges=Object.entries(manifest.__chunk_modules__)
+    .filter(([,modules])=>modules.some(module=>module.startsWith('runtime/filament/presentation/')))
+    .map(([file])=>file)
 assert.equal(bridges.length,2,'Domain bridges did not retain independent dynamic boundaries.')
 const owners=Object.fromEntries(['segment','timezone'].map(name=>[name,manifest.__shared_chunks__.find(file=>file.startsWith('flex-fields-first-paint-'+name+'-'))]))
 const batch=id=>`<span hidden data-fff-asset-batch data-fff-asset-consumer="${id}" data-fff-stylesheets="[]" data-fff-chunks="[]"></span>`
