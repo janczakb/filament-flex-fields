@@ -1,0 +1,19 @@
+<?php
+
+use Bjanczak\FilamentFlexFields\Support\Media\Uploads\UploadSessionSchema;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        UploadSessionSchema::create(Schema::getFacadeRoot());
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('fff_upload_parts');
+        Schema::dropIfExists('fff_upload_sessions');
+    }
+};

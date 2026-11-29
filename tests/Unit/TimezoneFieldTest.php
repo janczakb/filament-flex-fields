@@ -6,6 +6,8 @@ use Bjanczak\FilamentFlexFields\Filament\Forms\Components\TimezoneField;
 use Bjanczak\FilamentFlexFields\Support\GravityIcon;
 use Bjanczak\FilamentFlexFields\Support\Playground\TimezoneFieldPlayground;
 use Bjanczak\FilamentFlexFields\Support\Timezones;
+use Bjanczak\FilamentFlexFields\Tests\Support\TestableInitialSchemaForm;
+use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Validator;
 
 it('exposes timezone field configuration api', function () {
@@ -98,12 +100,14 @@ it('defaults to full iana timezone list except excluded ones', function () {
 
 it('uses native required validation', function () {
     $field = TimezoneField::make('timezone')->required();
+    Schema::make(new TestableInitialSchemaForm)->components([$field])->getComponents();
     expect($field->getRequiredValidationRule())->toBe('required')
         ->and($field->getValidationRules())->toContain('required');
 });
 
 it('requires a timezone when the field is required', function () {
     $field = TimezoneField::make('timezone')->required();
+    Schema::make(new TestableInitialSchemaForm)->components([$field])->getComponents();
     $validator = Validator::make(
         ['timezone' => null], ['timezone' => $field->getValidationRules()],
     );
@@ -115,6 +119,8 @@ it('rejects timezones outside the allowed list', function () {
     $field = TimezoneField::make('timezone')
         ->timezones(['Europe/Warsaw', 'UTC'])
         ->label('Timezone');
+
+    Schema::make(new TestableInitialSchemaForm)->components([$field])->getComponents();
 
     $rule = collect($field->getValidationRules())->first(fn (mixed $rule): bool => $rule instanceof Closure);
 

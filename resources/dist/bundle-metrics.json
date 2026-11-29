@@ -1,10 +1,15 @@
 {
-  "generatedAt": "2026-11-03T14:02:39.499Z",
+  "generatedAt": "2026-11-29T08:38:58.379Z",
   "css": {
     "address-autocomplete.css": {
       "bytes": 1501,
       "kb": 1.47,
       "gzipKb": 0.51
+    },
+    "ai-image-editor.css": {
+      "bytes": 15934,
+      "kb": 15.56,
+      "gzipKb": 6.66
     },
     "asset-diagnostics.css": {
       "bytes": 2539,
@@ -15,6 +20,16 @@
       "bytes": 26564,
       "kb": 25.94,
       "gzipKb": 4.86
+    },
+    "avatar-gallery.css": {
+      "bytes": 9819,
+      "kb": 9.59,
+      "gzipKb": 2.46
+    },
+    "avatar-upload.css": {
+      "bytes": 12667,
+      "kb": 12.37,
+      "gzipKb": 2.75
     },
     "barcode-scanner-field.css": {
       "bytes": 3255,
@@ -57,9 +72,9 @@
       "gzipKb": 0.87
     },
     "core.css": {
-      "bytes": 25979,
-      "kb": 25.37,
-      "gzipKb": 5.31
+      "bytes": 27800,
+      "kb": 27.15,
+      "gzipKb": 5.52
     },
     "country-map-field.css": {
       "bytes": 3825,
@@ -112,14 +127,14 @@
       "gzipKb": 1.03
     },
     "file-upload-image-editor.css": {
-      "bytes": 9633,
-      "kb": 9.41,
-      "gzipKb": 2.56
+      "bytes": 14242,
+      "kb": 13.91,
+      "gzipKb": 3.56
     },
     "file-upload-viewer.css": {
-      "bytes": 2889,
-      "kb": 2.82,
-      "gzipKb": 0.96
+      "bytes": 2962,
+      "kb": 2.89,
+      "gzipKb": 0.99
     },
     "flex-catalog-recording.css": {
       "bytes": 4177,
@@ -152,9 +167,9 @@
       "gzipKb": 4.32
     },
     "flex-file-upload.css": {
-      "bytes": 46326,
-      "kb": 45.24,
-      "gzipKb": 8.32
+      "bytes": 40914,
+      "kb": 39.96,
+      "gzipKb": 7.64
     },
     "flex-license-guide.css": {
       "bytes": 3174,
@@ -210,6 +225,11 @@
       "bytes": 5202,
       "kb": 5.08,
       "gzipKb": 1.43
+    },
+    "image-annotations.css": {
+      "bytes": 735,
+      "kb": 0.72,
+      "gzipKb": 0.34
     },
     "image-choice-cards.css": {
       "bytes": 18425,
@@ -438,6 +458,11 @@
       "kb": 2.06,
       "gzipKb": 0.87
     },
+    "ai-image-editor.js": {
+      "bytes": 10122,
+      "kb": 9.88,
+      "gzipKb": 3.6
+    },
     "asset-diagnostics.js": {
       "bytes": 2471,
       "kb": 2.41,
@@ -494,18 +519,18 @@
       "gzipKb": 6.09
     },
     "file-upload-editor-transport.js": {
-      "bytes": 3743,
-      "kb": 3.66,
-      "gzipKb": 1.6
+      "bytes": 5524,
+      "kb": 5.39,
+      "gzipKb": 2.08
     },
     "file-upload-transport.js": {
-      "bytes": 717,
-      "kb": 0.7,
-      "gzipKb": 0.42
+      "bytes": 1575,
+      "kb": 1.54,
+      "gzipKb": 0.66
     },
     "file-upload-viewer.js": {
-      "bytes": 16321,
-      "kb": 15.94,
+      "bytes": 16340,
+      "kb": 15.96,
       "gzipKb": 5.21
     },
     "flex-catalog.js": {
@@ -539,9 +564,9 @@
       "gzipKb": 6.08
     },
     "flex-core-runtime.js": {
-      "bytes": 72440,
-      "kb": 70.74,
-      "gzipKb": 23.24
+      "bytes": 72459,
+      "kb": 70.76,
+      "gzipKb": 23.26
     },
     "flex-date-picker.js": {
       "bytes": 12225,
@@ -559,9 +584,9 @@
       "gzipKb": 1.27
     },
     "flex-file-upload.js": {
-      "bytes": 28836,
-      "kb": 28.16,
-      "gzipKb": 10.2
+      "bytes": 32012,
+      "kb": 31.26,
+      "gzipKb": 11.04
     },
     "flex-radiolist.js": {
       "bytes": 559,
@@ -622,6 +647,11 @@
       "bytes": 6409,
       "kb": 6.26,
       "gzipKb": 2.69
+    },
+    "image-annotations.js": {
+      "bytes": 4607,
+      "kb": 4.5,
+      "gzipKb": 2.17
     },
     "image-choice-cards.js": {
       "bytes": 554,
@@ -721,7 +751,7 @@
     "social-links-field.js": {
       "bytes": 8516,
       "kb": 8.32,
-      "gzipKb": 3.37
+      "gzipKb": 3.36
     },
     "switch.js": {
       "bytes": 4265,
@@ -756,14 +786,14 @@
     "voice-note-recorder-field.js": {
       "bytes": 12998,
       "kb": 12.69,
-      "gzipKb": 4.44
+      "gzipKb": 4.45
     },
     "flex-fields-alpine-readiness-EBTFJVOB.js": {
       "bytes": 485,
       "kb": 0.47,
       "gzipKb": 0.29
     },
-    "flex-fields-audio-PUVD7B3D.js": {
+    "flex-fields-audio-Y4CM5XNW.js": {
       "bytes": 7567,
       "kb": 7.39,
       "gzipKb": 3.18
@@ -803,7 +833,7 @@
       "kb": 0.63,
       "gzipKb": 0.4
     },
-    "flex-fields-choice-cards-effects-ENW7EGPI.js": {
+    "flex-fields-choice-cards-effects-QFNKES6U.js": {
       "bytes": 5211,
       "kb": 5.09,
       "gzipKb": 2.15
@@ -813,7 +843,7 @@
       "kb": 0.27,
       "gzipKb": 0.2
     },
-    "flex-fields-choice-lists-presentation-5CEZDU7P.js": {
+    "flex-fields-choice-lists-presentation-CJZXBLT2.js": {
       "bytes": 3856,
       "kb": 3.77,
       "gzipKb": 1.58
@@ -953,20 +983,40 @@
       "kb": 1.44,
       "gzipKb": 0.83
     },
-    "flex-fields-file-upload-editor-ruler-tick-motion-JKFE2WAZ.js": {
-      "bytes": 12187,
-      "kb": 11.9,
-      "gzipKb": 4.78
+    "flex-fields-file-upload-editor-geometry-6KCT64BH.js": {
+      "bytes": 917,
+      "kb": 0.9,
+      "gzipKb": 0.57
     },
-    "flex-fields-file-upload-presentation-local-thumbnails-7XPECGHA.js": {
-      "bytes": 1529,
-      "kb": 1.49,
-      "gzipKb": 0.83
+    "flex-fields-file-upload-editor-ruler-tick-motion-T6OGNZZF.js": {
+      "bytes": 12193,
+      "kb": 11.91,
+      "gzipKb": 4.79
     },
-    "flex-fields-file-upload-presentation-reorder-5PKNSLJX.js": {
-      "bytes": 4209,
-      "kb": 4.11,
-      "gzipKb": 1.79
+    "flex-fields-file-upload-presentation-avatar-crop-67EHX2FP.js": {
+      "bytes": 11273,
+      "kb": 11.01,
+      "gzipKb": 4.15
+    },
+    "flex-fields-file-upload-presentation-avatar-feedback-7LCDWI6N.js": {
+      "bytes": 1097,
+      "kb": 1.07,
+      "gzipKb": 0.55
+    },
+    "flex-fields-file-upload-presentation-avatar-gallery-OOLJGBVO.js": {
+      "bytes": 8621,
+      "kb": 8.42,
+      "gzipKb": 3.43
+    },
+    "flex-fields-file-upload-presentation-local-thumbnails-NYQKDBBA.js": {
+      "bytes": 1765,
+      "kb": 1.72,
+      "gzipKb": 0.91
+    },
+    "flex-fields-file-upload-presentation-reorder-CSJGPTZW.js": {
+      "bytes": 4251,
+      "kb": 4.15,
+      "gzipKb": 1.8
     },
     "flex-fields-file-upload-runtime-camera-N7J5DJZX.js": {
       "bytes": 15109,
@@ -978,15 +1028,50 @@
       "kb": 0.88,
       "gzipKb": 0.46
     },
-    "flex-fields-file-upload-runtime-processing-previews-O7Y6CKGT.js": {
-      "bytes": 1797,
-      "kb": 1.75,
-      "gzipKb": 0.87
+    "flex-fields-file-upload-runtime-file-click-6EFLO4UC.js": {
+      "bytes": 1479,
+      "kb": 1.44,
+      "gzipKb": 0.81
+    },
+    "flex-fields-file-upload-runtime-image-transforms-E2J4C5WD.js": {
+      "bytes": 11568,
+      "kb": 11.3,
+      "gzipKb": 4.5
+    },
+    "flex-fields-file-upload-runtime-livewire-transport-WKDTMDD4.js": {
+      "bytes": 11933,
+      "kb": 11.65,
+      "gzipKb": 4.63
+    },
+    "flex-fields-file-upload-runtime-native-config-IZ3GMX6C.js": {
+      "bytes": 1078,
+      "kb": 1.05,
+      "gzipKb": 0.45
+    },
+    "flex-fields-file-upload-runtime-processing-previews-CHW6INMN.js": {
+      "bytes": 5984,
+      "kb": 5.84,
+      "gzipKb": 2.55
+    },
+    "flex-fields-file-upload-runtime-render-transport-XUSY73ZM.js": {
+      "bytes": 871,
+      "kb": 0.85,
+      "gzipKb": 0.54
+    },
+    "flex-fields-file-upload-runtime-svg-transforms-OOROJLNY.js": {
+      "bytes": 2448,
+      "kb": 2.39,
+      "gzipKb": 1.26
     },
     "flex-fields-file-upload-runtime-transport-events-FT6FJTF4.js": {
       "bytes": 1472,
       "kb": 1.44,
       "gzipKb": 0.8
+    },
+    "flex-fields-file-upload-runtime-upload-capacity-C7XFNPWU.js": {
+      "bytes": 132,
+      "kb": 0.13,
+      "gzipKb": 0.13
     },
     "flex-fields-file-upload-viewer-motion-entry-chrome-DLFXQ5WQ.js": {
       "bytes": 7982,
@@ -1008,7 +1093,7 @@
       "kb": 2.45,
       "gzipKb": 1.1
     },
-    "flex-fields-flex-alpine-load-gate-3MLBBZ7S.js": {
+    "flex-fields-flex-alpine-load-gate-TBLYAMGC.js": {
       "bytes": 7391,
       "kb": 7.22,
       "gzipKb": 2.92
@@ -1068,10 +1153,10 @@
       "kb": 1.42,
       "gzipKb": 0.81
     },
-    "flex-fields-media-upload-form-processing-SZXAAXTS.js": {
-      "bytes": 7501,
-      "kb": 7.33,
-      "gzipKb": 2.72
+    "flex-fields-media-upload-form-processing-RX6CUJXF.js": {
+      "bytes": 7735,
+      "kb": 7.55,
+      "gzipKb": 2.81
     },
     "flex-fields-media-upload-livewire-upload-MVRTQIPC.js": {
       "bytes": 1536,
@@ -1138,20 +1223,20 @@
       "kb": 0.96,
       "gzipKb": 0.51
     },
-    "flex-fields-runtime-alpine-boundary-fallback-JJKFU66R.js": {
+    "flex-fields-runtime-alpine-boundary-fallback-LMHTR7BW.js": {
       "bytes": 695,
       "kb": 0.68,
-      "gzipKb": 0.39
+      "gzipKb": 0.38
     },
-    "flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js": {
-      "bytes": 3234,
-      "kb": 3.16,
-      "gzipKb": 1.29
+    "flex-fields-runtime-alpine-control-configurations-LXNG63F3.js": {
+      "bytes": 3324,
+      "kb": 3.25,
+      "gzipKb": 1.3
     },
-    "flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js": {
-      "bytes": 9890,
-      "kb": 9.66,
-      "gzipKb": 3.51
+    "flex-fields-runtime-alpine-factory-contract-IGW6NESU.js": {
+      "bytes": 9924,
+      "kb": 9.69,
+      "gzipKb": 3.52
     },
     "flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js": {
       "bytes": 478,
@@ -1163,27 +1248,27 @@
       "kb": 0.12,
       "gzipKb": 0.13
     },
-    "flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js": {
+    "flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js": {
       "bytes": 1199,
       "kb": 1.17,
       "gzipKb": 0.62
     },
-    "flex-fields-runtime-assets-asset-demand-FDOYRMZV.js": {
+    "flex-fields-runtime-assets-asset-demand-KES7UTTW.js": {
       "bytes": 9683,
       "kb": 9.46,
       "gzipKb": 3.71
     },
-    "flex-fields-runtime-assets-asset-link-store-CTH4THYP.js": {
+    "flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js": {
       "bytes": 20942,
       "kb": 20.45,
       "gzipKb": 7.36
     },
-    "flex-fields-runtime-assets-asset-url-LFOCIXUG.js": {
+    "flex-fields-runtime-assets-asset-url-YOOUM4WN.js": {
       "bytes": 6014,
       "kb": 5.87,
       "gzipKb": 2.51
     },
-    "flex-fields-runtime-filament-activation-mutation-KPJKTX57.js": {
+    "flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js": {
       "bytes": 6253,
       "kb": 6.11,
       "gzipKb": 2.32
@@ -1208,7 +1293,7 @@
       "kb": 2.85,
       "gzipKb": 1.2
     },
-    "flex-fields-runtime-lifecycle-lifecycle-events-JMSJ3D6V.js": {
+    "flex-fields-runtime-lifecycle-lifecycle-events-EBD64RAC.js": {
       "bytes": 4486,
       "kb": 4.38,
       "gzipKb": 1.96
@@ -1218,10 +1303,10 @@
       "kb": 0.47,
       "gzipKb": 0.37
     },
-    "flex-fields-runtime-runtime-state-VZGYYX34.js": {
-      "bytes": 320,
-      "kb": 0.31,
-      "gzipKb": 0.22
+    "flex-fields-runtime-runtime-state-2MQWA37L.js": {
+      "bytes": 540,
+      "kb": 0.53,
+      "gzipKb": 0.32
     },
     "flex-fields-sdk-appearance-namespace-XZ3I2QBZ.js": {
       "bytes": 897,
@@ -1268,7 +1353,7 @@
       "kb": 3.94,
       "gzipKb": 1.81
     },
-    "flex-fields-select-trigger-QFYXJ7QO.js": {
+    "flex-fields-select-trigger-2CMLESBE.js": {
       "bytes": 76586,
       "kb": 74.79,
       "gzipKb": 19.27
@@ -1298,6 +1383,21 @@
       "kb": 31.9,
       "gzipKb": 9.54
     },
+    "flex-fields-shared-7UXOKADA.js": {
+      "bytes": 43251,
+      "kb": 42.24,
+      "gzipKb": 13.83
+    },
+    "flex-fields-shared-A3JJGHZJ.js": {
+      "bytes": 208,
+      "kb": 0.2,
+      "gzipKb": 0.17
+    },
+    "flex-fields-shared-BOX53JRE.js": {
+      "bytes": 247,
+      "kb": 0.24,
+      "gzipKb": 0.18
+    },
     "flex-fields-shared-CEWOLNQU.js": {
       "bytes": 38338,
       "kb": 37.44,
@@ -1318,7 +1418,7 @@
       "kb": 11.02,
       "gzipKb": 4.39
     },
-    "flex-fields-shared-X3K6DPQF.js": {
+    "flex-fields-shared-ZYBQF6FY.js": {
       "bytes": 297,
       "kb": 0.29,
       "gzipKb": 0.18

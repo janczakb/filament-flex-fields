@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use Bjanczak\FilamentFlexFields\Filament\Forms\Components\SelectField;
 use Bjanczak\FilamentFlexFields\Support\Select\RelationshipSearchAdapter;
+use Bjanczak\FilamentFlexFields\Tests\Support\TestableInitialSchemaForm;
+use Filament\Schemas\Schema;
 
 it('exposes smart suggest configuration for js', function (): void {
     $field = SelectField::make('status')
@@ -31,6 +33,8 @@ it('rejects unknown values when allowCreateOption is off and options are static'
             'published' => 'Published',
         ]);
 
+    Schema::make(new TestableInitialSchemaForm)->components([$field])->getComponents();
+
     $rule = collect($field->getValidationRules())->first(fn (mixed $rule): bool => $rule instanceof Closure);
 
     expect($rule)->toBeInstanceOf(Closure::class)
@@ -51,6 +55,8 @@ it('accepts known values when allowCreateOption is off and options are static', 
             'draft' => 'Draft',
             'published' => 'Published',
         ]);
+
+    Schema::make(new TestableInitialSchemaForm)->components([$field])->getComponents();
 
     $rule = collect($field->getValidationRules())->first(fn (mixed $rule): bool => $rule instanceof Closure);
 
@@ -73,6 +79,8 @@ it('does not block created string keys when allowCreateOption is on', function (
 
     expect($field->shouldEnforceStaticOptionKeys())->toBeFalse()
         ->and($field->getInValidationRuleValues())->toBeNull();
+
+    Schema::make(new TestableInitialSchemaForm)->components([$field])->getComponents();
 
     $rule = collect($field->getValidationRules())->first(fn (mixed $rule): bool => $rule instanceof Closure);
 

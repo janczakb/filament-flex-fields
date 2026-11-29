@@ -9,6 +9,30 @@ use Bjanczak\FilamentFlexFields\Support\FileUpload\Presentation\AvatarSize;
 use Bjanczak\FilamentFlexFields\Support\FileUpload\Presentation\FileIconCatalog;
 use Bjanczak\FilamentFlexFields\Support\FileUpload\Presentation\UploadPresentation;
 
+it('uses the owned upload engine by default and retains the former transport name as a compatibility alias', function (): void {
+    expect(FlexFileUpload::make('default')->getFlexUploadTransport())->toBe('livewire')
+        ->and(FlexFileUpload::make('explicit')->uploadTransport('livewire')->getFlexUploadTransport())->toBe('livewire')
+        ->and(FlexFileUpload::make('legacy')->uploadTransport('native')->getFlexUploadTransport())->toBe('livewire')
+        ->and(FlexImageUpload::make('editor')->imageEditor()->getFlexUploadTransport())->toBe('livewire')
+        ->and(FlexImageUpload::make('crop')->imageCropAspectRatio('1:1')->getFlexUploadTransport())->toBe('livewire')
+        ->and(FlexImageUpload::make('resize')->imageResizeTargetWidth('800')->imageResizeTargetHeight('600')->getFlexUploadTransport())->toBe('livewire');
+    expect(fn () => FlexFileUpload::make('invalid')->uploadTransport('other')->getFlexUploadTransport())->toThrow(InvalidArgumentException::class);
+});
+
+it('evaluates transport closures per field and rejects a dynamically invalid transport', function (): void {
+    $configured = 'native';
+    $first = FlexFileUpload::make('first')->uploadTransport(function () use (&$configured): string {
+        return $configured;
+    });
+    $second = FlexFileUpload::make('second');
+    expect($first->getFlexUploadTransport())->toBe('livewire')->and($second->getFlexUploadTransport())->toBe('livewire');
+    $configured = 'livewire';
+    expect($first->getFlexUploadTransport())->toBe('livewire');
+    $configured = 'unsupported';
+    expect(fn () => $first->getFlexUploadTransport())->toThrow(InvalidArgumentException::class);
+    expect($second->getFlexUploadTransport())->toBe('livewire');
+});
+
 it('scales grid presentation through validated dynamic per-field configuration', function (): void {
     $size = 144;
     $field = FlexFileUpload::make('attachments')->uploadLayout('grid')->gridTileSize(function () use (&$size): int {
@@ -88,9 +112,11 @@ it('resolves declared file artwork with MIME precedence and safe unknown-file fa
         ->and(FileIconCatalog::kind('bin', 'IMAGE/PNG; charset=binary'))->toBe('image')
         ->and(FileIconCatalog::kind('../../outside'))->toBe('attachment');
     $catalog = FileIconCatalog::configuration();
+    $compact = FileIconCatalog::configuration(compact: true);
     foreach ($catalog['urls'] as $kind => $url) {
         expect($url)->toBe(asset(app(BuiltInAssetRelease::class)->publicDirectory().'/assets/file-upload/icons/color-'.$kind.'.svg'))
             ->not->toContain('file%20icons', '../');
+        expect($compact['baseUrl'].$compact['urls'][$kind])->toBe($url);
     }
     $files = (new UploadPresentation)->files(['design' => ['name' => 'mockup.sketch']]);
     expect(FileIconCatalog::kind($files[0]['extension']))->toBe('sketch');

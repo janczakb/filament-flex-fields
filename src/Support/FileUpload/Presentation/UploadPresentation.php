@@ -46,13 +46,39 @@ final readonly class UploadPresentation
                 'openUrl' => self::url($file['openableUrl'] ?? null),
                 'downloadUrl' => self::url($file['downloadableUrl'] ?? null),
                 'processingStatus' => $file['processingStatus'] ?? null,
+                'processingRevision' => $file['processingRevision'] ?? $file['correlationId'] ?? null,
                 'processingError' => $file['processingError'] ?? null,
                 'complete' => true, 'uploaded' => false, 'failed' => false, 'uploading' => false, 'loading' => false,
+                'editableImage' => in_array($type, ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif', 'image/svg+xml'], true),
                 'progress' => 100, 'remaining' => null,
             ];
         }
 
         return $append ? $files : array_reverse($files);
+    }
+
+    /**
+     * Match the browser menu for complete files in the server snapshot.
+     *
+     * @param  array<string, mixed>  $file
+     * @param  array<string, mixed>  $config
+     */
+    public function storedSecondaryActionCount(array $file, array $config): int
+    {
+        $preview = (bool) $file['preview'];
+        $count = (int) ($config['hasFileViewer'] && $preview)
+            + (int) ($config['isOpenable'] && $file['openUrl'])
+            + (int) ($config['isDownloadable'] && $file['downloadUrl']);
+
+        if (! $config['isDisabled']) {
+            $count += (int) $config['hasFileMetadataEditor']
+                + (int) ($config['hasAiImageEditor'] && $preview)
+                + (int) (($config['hasImageAnnotations'] ?? false) && ($preview || $file['type'] === 'application/pdf'))
+                + (int) ($config['hasImageEditor'] && $file['editableImage']
+                    && ($file['type'] !== 'image/svg+xml' || $config['canEditSvgs']));
+        }
+
+        return $count;
     }
 
     /** @return array<string, mixed> */

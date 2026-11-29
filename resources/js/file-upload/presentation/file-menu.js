@@ -5,6 +5,8 @@ export function fileMenuActions(file, config, { canEditImage, queuePaused }) {
     if (file.complete && !file.failed) {
         if (config.hasFileViewer && file.preview) actions.push('viewer')
         if (config.hasFileMetadataEditor && !config.isDisabled) actions.push('metadata')
+        if (config.hasAiImageEditor && file.preview && !config.isDisabled) actions.push('ai-edit')
+        if (config.hasImageAnnotations && (file.preview || file.type === 'application/pdf') && !config.isDisabled) actions.push('annotate')
         if (canEditImage) actions.push('edit')
         if (config.isOpenable && file.openUrl) actions.push('open')
         if (config.isDownloadable && file.downloadUrl) actions.push('download')

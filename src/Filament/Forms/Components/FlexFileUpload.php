@@ -22,6 +22,15 @@ class FlexFileUpload extends FileUpload
 
     protected string $view = 'filament-flex-fields::forms.components.flex-file-upload';
 
+    public static function mediaStudio(string $name): \UseFlex\MediaStudio\Integrations\FlexFields\StudioFileUpload
+    {
+        if (! trait_exists(\UseFlex\MediaStudio\Integrations\Filament\Concerns\InteractsWithStudioUploads::class)) {
+            throw new LogicException('Install useflex/media-studio before selecting the Studio upload adapter.');
+        }
+
+        return \UseFlex\MediaStudio\Integrations\FlexFields\StudioFileUpload::make($name);
+    }
+
     protected function setUp(): void
     {
         parent::setUp();

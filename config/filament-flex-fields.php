@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 use Bjanczak\FilamentFlexFields\Support\Geocoding\MapboxGeocodingProvider;
+use Bjanczak\FilamentFlexFields\Support\Media\Annotations\CanvasAssets;
 
 // Public application settings only. FLEX content and promotion transport are publisher-owned.
 // Per-field methods override these defaults; see docs/configuration.md for contracts.
@@ -340,7 +341,35 @@ return [
 
     'routes' => ['prefix' => 'flex-fields'],
 
-    'file_upload' => ['url_fetch_timeout_seconds' => 10],
+    'canvas' => [
+        // Resolve latest on first use; JS, CSS, fonts and workers share that release.
+        'asset_base_url' => CanvasAssets::BASE_URL,
+    ],
+
+    'file_upload' => [
+        'url_fetch_timeout_seconds' => 10,
+        // Optional server-side session services. No table is created automatically.
+        // Publish the migration explicitly with fff:uploads:install and review it.
+        'resumable' => [
+            'enabled' => false,
+            'connection' => null,
+            'table_prefix' => 'fff_',
+            'retention' => ['enabled' => false], // Explicit fff:uploads:prune; no automatic schedule.
+            'http' => [
+                'enabled' => false, // Bind UploadRequestAuthorizer before enabling this endpoint.
+                'prefix' => 'flex-fields/uploads',
+                'middleware' => ['web', 'auth', 'throttle:120,1'],
+            ],
+            'local' => [
+                'root' => null, // Private app storage; all serving workers need the same filesystem.
+                'disk' => 'local',
+                'max_bytes' => 268435456,
+                'chunk_bytes' => 8388608,
+                'expires_after_seconds' => 86400,
+                'verification_lease_seconds' => 300,
+            ],
+        ],
+    ],
 
     'link_preview' => [
         // macOS FPM uses a bounded fresh PHP process; other platforms retain native DNS.
@@ -369,6 +398,12 @@ return [
     ],
 
     'media_capture' => [
+        // Optional Laravel AI SDK image editor. Provider credentials stay in config/ai.php.
+        // Declare explicit model capability profiles; no paid requests or sample generation by default.
+        'ai_image_editor' => [
+            'models' => [],
+            'queue_authorizer' => null,
+        ],
         'max_bytes' => 268435456,
         'min_bytes' => 0,
         'mime_types' => [],

@@ -9,7 +9,25 @@ const nativeSource = readFileSync(new URL('../../vendor/filament/support/resourc
 const { default: nativeFormButton } = await import(`data:text/javascript;base64,${Buffer.from(nativeSource).toString('base64')}`)
 test('real Filament button counts simultaneous fields, manual processing, failure, cancellation and disposal', () => {
     const form = new EventTarget(), button = nativeFormButton()
-    button.$el = { closest: () => form }; button.init()
+    const classes = new Set()
+    button.$el = {
+        closest: () => form,
+        hasAttribute: () => false,
+        classList: {
+            contains: name => classes.has(name),
+            add: name => classes.add(name),
+            remove: name => classes.delete(name),
+            toggle(name, enabled) { return enabled ? classes.add(name) : classes.delete(name) },
+        },
+    }
+    const previousObserver = globalThis.MutationObserver
+    globalThis.MutationObserver = class { observe() {} disconnect() {} }
+    try {
+        button.init()
+    } finally {
+        if (previousObserver === undefined) delete globalThis.MutationObserver
+        else globalThis.MutationObserver = previousObserver
+    }
     const instances = [0, 1].map(() => {
         const owner = createMediaOwner(), events = new EventEmitter(), files = []
         const component = { dispatchFormEvent(name, detail = {}) { const event = new Event(name); event.detail = detail; form.dispatchEvent(event) } }
@@ -33,4 +51,5 @@ test('real Filament button counts simultaneous fields, manual processing, failur
     assert.equal(button.isProcessing, false); assert.equal(first.component.dispatchFormEvent, first.original)
     assert.equal(first.events.eventNames().length, 0)
     second.owner.dispose()
+    button.destroy()
 })

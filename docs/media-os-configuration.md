@@ -50,6 +50,22 @@ $intent = new MediaWrite(disk: 's3', directory: 'customer-assets');
 
 Credentials, bucket permissions, temporary URLs and browser CORS are configured on the Laravel disk/storage provider. A disk name alone does not provision those services. Source and conversion files can use separate disks.
 
+See the [Amazon S3 guide](/docs/file-upload-s3) for an example Laravel disk, a private File Upload field, queued thumbnails and direct Multipart transfers.
+
+### Private S3 buckets with ACLs disabled
+
+For an AWS bucket with **Bucket owner enforced**, add these options to the Laravel S3 disk in `config/filesystems.php`:
+
+```php
+'visibility' => 'private',
+'options' => [
+    'ACL' => 'bucket-owner-full-control',
+],
+'retain_visibility' => false,
+```
+
+Use private visibility for FLEX writes to this disk. Keep S3 Block Public Access enabled and control access through bucket and IAM policies. Use the same options on S3 disks that hold staging data, upload receipts, conversion journals or Livewire temporary uploads. The journal can then replace its file without copying object ACLs. [AWS S3 Object Ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
+
 ## Tenant storage
 
 ```php

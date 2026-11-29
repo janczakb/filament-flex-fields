@@ -1,9 +1,9 @@
-import { getRuntimeState } from '../runtime-state.js'
+import { getRuntimeState, metadataDocument } from '../runtime-state.js'
 
 const identity = /^[a-f0-9]{64}$/
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value)
-const components = new Set(['flex-textarea', 'select-catalog', 'phone-catalog', 'select-configuration'])
-const maximumBytes = component => component === 'flex-textarea' ? 65536 : 4 * 1024 * 1024
+const components = new Set(['flex-textarea', 'select-catalog', 'phone-catalog', 'select-configuration', 'upload-presentation', 'upload-transport', 'upload-row', 'upload-gallery'])
+const maximumBytes = component => ['select-catalog', 'phone-catalog', 'select-configuration'].includes(component) ? 4 * 1024 * 1024 : 65536
 const forbidden = new Set(['__proto__', 'prototype', 'constructor'])
 const clone = value => Array.isArray(value) ? value.map(clone)
     : record(value) ? Object.fromEntries(Object.entries(value).map(([key, child]) => [key, clone(child)])) : value
@@ -79,7 +79,7 @@ export function resolveControlConfiguration(configuration, root) {
 
 /** Immutable public metadata only; callers construct their own mutable owner state. */
 export function resolveControlMetadata(id, component, root) {
-    const document = root?.ownerDocument ?? (root?.nodeType === 9 ? root : null)
+    const document = metadataDocument(root)
     if (!document || !identity.test(id ?? '') || !components.has(component)) throw Error('Invalid control metadata reference.')
     const catalog = dictionary(document)
     let admitted = catalog.values.get(id)

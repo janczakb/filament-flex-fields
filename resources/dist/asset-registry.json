@@ -6,192 +6,200 @@
       "package": "janczakb/filament-flex-fields",
       "path": "components/address-autocomplete.js",
       "type": "module",
-      "sha256": "2f1ae2945a46497a9aaf0ca5e3261d6edf5e3577ab598acd4102c3a049df4e8f",
-      "bytes": 2109
+      "sha256": "4f15cf1189f4f5bafca995498db1c72cbbf9e59cd9139b8a6114657371968c63",
+      "bytes": 2150
+    },
+    "distribution:components/ai-image-editor.js": {
+      "origin": "distribution",
+      "package": "janczakb/filament-flex-fields",
+      "path": "components/ai-image-editor.js",
+      "type": "module",
+      "sha256": "11124864241f916438824ab303dacae24bd85dd3e04eb9a08aab4348948e889e",
+      "bytes": 10163
     },
     "distribution:components/asset-diagnostics.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/asset-diagnostics.js",
       "type": "module",
-      "sha256": "35b45c5afdfafeed9cbf2645a123e1aa1f17616fc96604aa093f48a16753316e",
-      "bytes": 2471
+      "sha256": "7ad8833a4f0eb0742f13321898fe0239d386022fbbe79678ceefe55e613f3399",
+      "bytes": 2512
     },
     "distribution:components/audio-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/audio-field.js",
       "type": "module",
-      "sha256": "fe0ebbbac13a3968f255282ddc48b5db66a3aeab3218a3fb15b13eb014735188",
-      "bytes": 13889
+      "sha256": "f71c869f013a1ce911d3d0a02c0a6002cdb0c5de555a8bd82f9ff1b5f546aa1f",
+      "bytes": 13930
     },
     "distribution:components/barcode-scanner-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/barcode-scanner-field.js",
       "type": "module",
-      "sha256": "df5552a81926be56dbdf1562d208604dc1e6b802ddd2187fe2334debd77e0f56",
-      "bytes": 8960
+      "sha256": "dab6d10de1934e2b47f7a87f98f64a96f351cce51387c1c6256c618174b446ff",
+      "bytes": 9001
     },
     "distribution:components/bubble-choice.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/bubble-choice.js",
       "type": "module",
-      "sha256": "aea3b4ecab966205a62c124475bc6b236d6e573a6feab96a28d7fbb6711f52c7",
-      "bytes": 14841
+      "sha256": "6b5e88bc2e75543e05a8aa518a62d8543ec8e8efe5c33ab6238b82cdba6f8782",
+      "bytes": 14882
     },
     "distribution:components/calculator-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/calculator-field.js",
       "type": "module",
-      "sha256": "5231f3155a4d28d7dd4b78a2baa2e0294833b6b14f703f84cbcdadaadc7667d8",
-      "bytes": 9958
+      "sha256": "f25c025badafd036b2c116b42d8e448cf2ebd4be2107a27bfe8254a943ee1917",
+      "bytes": 9999
     },
     "distribution:components/choice-cards.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/choice-cards.js",
       "type": "module",
-      "sha256": "0c95a6ab1acf434233bf04b78d9a4959348d3dee24a441d01358f0d3d84c039d",
-      "bytes": 551
+      "sha256": "42cab736f09147dc3440ea78eadce8bb26ced3b5611d15f50b3686703857c331",
+      "bytes": 592
     },
     "distribution:components/color-swatch.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/color-swatch.js",
       "type": "module",
-      "sha256": "08657fc2adb2948a18a52aaf4de5aa14937f78db1a96a48abb0935e5896ca6da",
-      "bytes": 916
+      "sha256": "efb2831798ef0b9b2d6f6e3e8f627e35e1d3a95a6ce7bd30496f31d95fbb016b",
+      "bytes": 957
     },
     "distribution:components/country-map-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/country-map-field.js",
       "type": "module",
-      "sha256": "7e1c751903ccebf038726c28112b63f0d1ba8ca6139855f82ae5b4c265302579",
-      "bytes": 5258
+      "sha256": "7c6a5ef3bc0bb2197e4d9c80819024fa7a9fa8a5bd3cadc3797a13ed39bb0e39",
+      "bytes": 5299
     },
     "distribution:components/credit-card.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/credit-card.js",
       "type": "module",
-      "sha256": "89c6d71e94e19eb1031ba07f75fe85eb8f5614d02baa4157c0efb4d6c2cc86bc",
-      "bytes": 4619
+      "sha256": "7a2fc2b63d8850ae75bfb4ea14df71ea9f54452ced901eddb2d8d5ec7bd17690",
+      "bytes": 4660
     },
     "distribution:components/currency-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/currency-field.js",
       "type": "module",
-      "sha256": "91471e82d22abc83f53680ecbbb5af5faf495f1d5ce7d588e5c99a63643a7e00",
-      "bytes": 11491
+      "sha256": "5764e91179dbb0db7c8fd9d2a23de27feedb119f1bfb7bfdc1b96b53e5d73740",
+      "bytes": 11532
     },
     "distribution:components/dual-listbox.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/dual-listbox.js",
       "type": "module",
-      "sha256": "1fca6e1156f84ce7733fc961e23241bd40d0d466c6ab09ae92ec4f52b957fb04",
-      "bytes": 16783
+      "sha256": "59cedea3b67934a62960fb8ab5367a6455b03154ea5363ff5487a3e527975d4c",
+      "bytes": 16824
     },
     "distribution:components/file-upload-editor-transport.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/file-upload-editor-transport.js",
       "type": "module",
-      "sha256": "514170ec3700be1d4ce0b05795c75f6e7d9e7d9cecafeb54216eb3209e4d4e3a",
-      "bytes": 3743
+      "sha256": "832870ea3beba2e4103df48639ca560868e812d08bbb8a9e8ff88f8cb742e210",
+      "bytes": 5565
     },
     "distribution:components/file-upload-transport.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/file-upload-transport.js",
       "type": "module",
-      "sha256": "314c8182d55c3b741e92ecb293952362e423c3b9f83bd1accb8988c53b334f84",
-      "bytes": 717
+      "sha256": "cdfc6518b9dfcc930d35e2c92412fcd9de7c4f4a3676dc55ed1ff2fa14ac7656",
+      "bytes": 1616
     },
     "distribution:components/file-upload-viewer.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/file-upload-viewer.js",
       "type": "module",
-      "sha256": "cfdd813caeb6747f7972f13eae1acf3f673b77bf0085b03f414ec41e7bb4ebfb",
-      "bytes": 16321
+      "sha256": "7a6577de18b391be9dbd1d2b5e7a8f2389a230bd48d228e890de38159fc6940d",
+      "bytes": 16381
     },
     "distribution:components/flex-catalog-detail.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-catalog-detail.js",
       "type": "module",
-      "sha256": "13303a0be16d081311dc6cf98afda9d3e4b3d39a2a58ba92674815655fb8ac6c",
-      "bytes": 1908
+      "sha256": "3f6bf0edab6576d72c075478eaad17d083611e28a78726006ef99a349e629e17",
+      "bytes": 1949
     },
     "distribution:components/flex-catalog-recording.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-catalog-recording.js",
       "type": "module",
-      "sha256": "e45da826b922d6eb5cf0a089b245ac0459e81fc28a2e16307cdcbf43491a2e6f",
-      "bytes": 8878
+      "sha256": "ca5f366b35a59a1fe9c416517451bedc0dbb8fe3b53b23485afcea8a6f057811",
+      "bytes": 8919
     },
     "distribution:components/flex-catalog.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-catalog.js",
       "type": "module",
-      "sha256": "19ad5d3be0bb443ebd59ae23a0814a217fb2f2b530168a756d73e0568277e6f0",
-      "bytes": 7212
+      "sha256": "065ae882525b41f7758d51433078900b3631ccb813eb05f0de8f30bce3987038",
+      "bytes": 7253
     },
     "distribution:components/flex-checklist.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-checklist.js",
       "type": "module",
-      "sha256": "61d404be462054e2e56e7f3b980adb426b3acc815952476683418560811f679c",
-      "bytes": 559
+      "sha256": "186cc52da340af05543b0f6e4a1bfd0d73f88e47a96850fc6fc9e95f6d12813c",
+      "bytes": 600
     },
     "distribution:components/flex-code-preview.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-code-preview.js",
       "type": "module",
-      "sha256": "0926523aab902e838abf18aacccd6d2cec7cfd46f3582f5521ee84e92e91c66f",
-      "bytes": 1120
+      "sha256": "166cc2a0c34a3e541dd760a01858651418a07a383409cae87541c0cd0f31fc8a",
+      "bytes": 1161
     },
     "distribution:components/flex-color-picker.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-color-picker.js",
       "type": "module",
-      "sha256": "2c39f134b4649b53a55ca575a8e804234dca72faddcb5da47aa4adfc35bbe456",
-      "bytes": 16926
+      "sha256": "b356d127815d227b9a9b00c3274173012a06cbd192d9416a2dd22b38cfff1a3b",
+      "bytes": 16967
     },
     "distribution:components/flex-date-picker.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-date-picker.js",
       "type": "module",
-      "sha256": "33122571e16488d6db6643017c2e852f32c1eb06031fbd5a35f54f2aa391e7cf",
-      "bytes": 12225
+      "sha256": "2c9b36c11ad3f12bd584f5af54c104aad82c5da041feb124144cadfeb859afca",
+      "bytes": 12266
     },
     "distribution:components/flex-date-time-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-date-time-field.js",
       "type": "module",
-      "sha256": "654ae02db250437baef8827bfc0dfb3275eb569f36109eb5d1aeb68e54cfb188",
-      "bytes": 30802
+      "sha256": "c6963fdb634b91c936beeef51ba95d263ccca513f6331243767a5e85424fd364",
+      "bytes": 30843
     },
     "distribution:components/flex-duration.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-duration.js",
       "type": "module",
-      "sha256": "6df80b81a5ff3b3f6cf66638c130b6523b62b76fda257fdfb9a2c59565179fce",
-      "bytes": 3178
+      "sha256": "25d92cc0ad7ef9a1e84096cb6252d6155653a6df0e24ca506ca6338b08565960",
+      "bytes": 3219
     },
     "distribution:components/flex-fields-alpine-readiness-EBTFJVOB.js": {
       "origin": "distribution",
@@ -201,12 +209,12 @@
       "sha256": "fde07affffe591932981ea20f9dd3dbcafcd7b89a3922dd44406d43c60150e61",
       "bytes": 485
     },
-    "distribution:components/flex-fields-audio-PUVD7B3D.js": {
+    "distribution:components/flex-fields-audio-Y4CM5XNW.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
-      "path": "components/flex-fields-audio-PUVD7B3D.js",
+      "path": "components/flex-fields-audio-Y4CM5XNW.js",
       "type": "module",
-      "sha256": "9ebcfb5338c7145c83810fc4c137189f0ab912e045b15286eb0544eae1001987",
+      "sha256": "68798207b6df317e8b62f3567744fa582b0be2c044e827ed5170f1cad5f3b8f1",
       "bytes": 7567
     },
     "distribution:components/flex-fields-audio-load-buffer-Q6Y7Y2IF.js": {
@@ -233,12 +241,12 @@
       "sha256": "c7a2a3b477dd824682cb10230577cc091646bd228730f5c01fc72aa95bb01a04",
       "bytes": 3149
     },
-    "distribution:components/flex-fields-choice-cards-effects-ENW7EGPI.js": {
+    "distribution:components/flex-fields-choice-cards-effects-QFNKES6U.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
-      "path": "components/flex-fields-choice-cards-effects-ENW7EGPI.js",
+      "path": "components/flex-fields-choice-cards-effects-QFNKES6U.js",
       "type": "module",
-      "sha256": "0b34efe2985e84ceac946980126e859d91cbb990ff823b0eabd220b588f99e0c",
+      "sha256": "e785be33736c13668c3ba5cafc8f70b5a835beeb5eb2c9ea3861d1cd58e18f84",
       "bytes": 5211
     },
     "distribution:components/flex-fields-choice-lists-keyboard-DW75QHU5.js": {
@@ -249,12 +257,12 @@
       "sha256": "4df3f8632eafcb4f249d643983310959c82b57ec708f6a98ae1e3a098e45479e",
       "bytes": 281
     },
-    "distribution:components/flex-fields-choice-lists-presentation-5CEZDU7P.js": {
+    "distribution:components/flex-fields-choice-lists-presentation-CJZXBLT2.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
-      "path": "components/flex-fields-choice-lists-presentation-5CEZDU7P.js",
+      "path": "components/flex-fields-choice-lists-presentation-CJZXBLT2.js",
       "type": "module",
-      "sha256": "f20e9ae22864b29155de2871e1ef423b27a3f8310f04d61685c65930308d6d62",
+      "sha256": "06b67ddc40d9ddd4b0c15b2abf96b8d8409fb1997dc48a4137810a67576c69e9",
       "bytes": 3856
     },
     "distribution:components/flex-fields-choice-lists-selection-G5SJWXG2.js": {
@@ -353,6 +361,30 @@
       "sha256": "9ed5620ee3ec0b0cfc06b670799bbef4e693043a8f18e779cbff86dcdb4f9827",
       "bytes": 896
     },
+    "distribution:components/flex-fields-file-upload-runtime-native-config-IZ3GMX6C.js": {
+      "origin": "distribution",
+      "package": "janczakb/filament-flex-fields",
+      "path": "components/flex-fields-file-upload-runtime-native-config-IZ3GMX6C.js",
+      "type": "module",
+      "sha256": "721b453a90890ae26e4028d192ccd66da1bc712659f2624d80028d9c204af4b9",
+      "bytes": 1078
+    },
+    "distribution:components/flex-fields-file-upload-runtime-render-transport-XUSY73ZM.js": {
+      "origin": "distribution",
+      "package": "janczakb/filament-flex-fields",
+      "path": "components/flex-fields-file-upload-runtime-render-transport-XUSY73ZM.js",
+      "type": "module",
+      "sha256": "dd2a36f4f380a2f55b2b20fc76c2f367a2c0c93c65cf68c12b26dcd359ff0417",
+      "bytes": 871
+    },
+    "distribution:components/flex-fields-file-upload-runtime-upload-capacity-C7XFNPWU.js": {
+      "origin": "distribution",
+      "package": "janczakb/filament-flex-fields",
+      "path": "components/flex-fields-file-upload-runtime-upload-capacity-C7XFNPWU.js",
+      "type": "module",
+      "sha256": "174a1befed70751db920d8dd1e30d0a391b1aaef3619747e3f7a5d00770385d8",
+      "bytes": 132
+    },
     "distribution:components/flex-fields-file-upload-viewer-motion-entry-chrome-DLFXQ5WQ.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
@@ -361,13 +393,13 @@
       "sha256": "da38a9b8f235e256311456dc66ad517a3469bcc78fc00710d2709ab748df8b90",
       "bytes": 7982
     },
-    "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js": {
+    "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
-      "path": "components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+      "path": "components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
       "type": "module",
-      "sha256": "45b1a42095bda223a7f95915918d8b4520bbc97a08b439c6f45dd24a568dc90d",
-      "bytes": 7391
+      "sha256": null,
+      "bytes": null
     },
     "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js": {
       "origin": "distribution",
@@ -433,13 +465,13 @@
       "sha256": "2986b03bf07e3a005728b24dcce4ed5b527b79d9a918c4c5eee60e57e61d7cb8",
       "bytes": 1452
     },
-    "distribution:components/flex-fields-media-upload-form-processing-SZXAAXTS.js": {
+    "distribution:components/flex-fields-media-upload-form-processing-RX6CUJXF.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
-      "path": "components/flex-fields-media-upload-form-processing-SZXAAXTS.js",
+      "path": "components/flex-fields-media-upload-form-processing-RX6CUJXF.js",
       "type": "module",
-      "sha256": "14f359eb26216fa8a89e40dd3e9c302fcb00845ab2f2b54965b464f11e748427",
-      "bytes": 7501
+      "sha256": "787c8e2b64e1b0da90c037769659b192a57dc7b183d8ef33006340004a8c54e0",
+      "bytes": 7735
     },
     "distribution:components/flex-fields-media-upload-livewire-upload-MVRTQIPC.js": {
       "origin": "distribution",
@@ -529,21 +561,21 @@
       "sha256": "be71b21f8e63b6f420bb4bfccb683e25c43da736b8f753f7521d66bf48907dc0",
       "bytes": 3000
     },
-    "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js": {
+    "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
-      "path": "components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
+      "path": "components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
       "type": "module",
-      "sha256": "2b2d094568de3f8287d5c6f21e7ece83273cfd0384aaffa1a53c3120e5be8e11",
-      "bytes": 3234
+      "sha256": "8fdc2a37588efbafd9aec8a6b05d9e9d2a966129ffa84c2171a826306542d137",
+      "bytes": 3324
     },
-    "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js": {
+    "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
-      "path": "components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+      "path": "components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
       "type": "module",
-      "sha256": "bcc6243d17c3491850153b9f48f75b0bd7dc4be2ea9657e35cded50fe16478a2",
-      "bytes": 9890
+      "sha256": "14082df2fb7f0edf2282f98ffb52d0906c3645467cce16f19f67190656b6e6ab",
+      "bytes": 9924
     },
     "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js": {
       "origin": "distribution",
@@ -561,36 +593,36 @@
       "sha256": "5f14b168fe333558b8589b446502005ad41bf8f553c74875f96ee88bae083bd1",
       "bytes": 118
     },
-    "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js": {
+    "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
-      "path": "components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
+      "path": "components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
       "type": "module",
-      "sha256": "85083447726af29540561835acaa22b1178f35c7eebcfdf4078be8be1d8e7f88",
+      "sha256": "473680ada723a78708538e2555d95b086c7b9a405b538bb32cec1f4d05510fc0",
       "bytes": 1199
     },
-    "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js": {
+    "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
-      "path": "components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
+      "path": "components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
       "type": "module",
-      "sha256": "da2b4d93764f272a98f7329e8ff49a2ec7085b31a1f9ccce6cfb54f2b40ecf30",
+      "sha256": "37a0e25adba8ea762911626bd7e8926497edb1ec36d8a69ab3af2946e752ca6e",
       "bytes": 20942
     },
-    "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js": {
+    "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
-      "path": "components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
+      "path": "components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
       "type": "module",
-      "sha256": "8c74b3137fc01b1d6b9c9ecf109c437c9254e533082a74bf4d8fc45832d85e14",
+      "sha256": "f6d585d8dd21890d26cd36c2edde491c0507a639bdf4811b1370c16bee13bde1",
       "bytes": 6014
     },
-    "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js": {
+    "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
-      "path": "components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+      "path": "components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
       "type": "module",
-      "sha256": "2e99b57027b39e57fa7b6e7068d2668c490ff389cd026f46940d7f30eed1865a",
+      "sha256": "48ecc05cef96b0e3c22dede1c8f4c7b7c72abd8affccacd726320e81d288ff31",
       "bytes": 6253
     },
     "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js": {
@@ -617,13 +649,13 @@
       "sha256": "dec704167434bebf52a28c18599977fed647bb44671e55825e4136380588797c",
       "bytes": 485
     },
-    "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js": {
+    "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
-      "path": "components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+      "path": "components/flex-fields-runtime-runtime-state-2MQWA37L.js",
       "type": "module",
-      "sha256": "868497d8d3aca0e142ac94b6b4d865679c7fffd98b0088bad1cb9db0ef4c05cd",
-      "bytes": 320
+      "sha256": "73caaf5bec5b3d3438d3ccd5ce0565ddaa23e0767efdd1580c90719746485c27",
+      "bytes": 540
     },
     "distribution:components/flex-fields-sdk-appearance-namespace-XZ3I2QBZ.js": {
       "origin": "distribution",
@@ -689,13 +721,13 @@
       "sha256": "1a1ecbfd0e1d673eb6cda928ab0f0c279a40278a525e9ca8e178a7834ebdadb8",
       "bytes": 4032
     },
-    "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js": {
+    "distribution:components/flex-fields-select-trigger-2CMLESBE.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
-      "path": "components/flex-fields-select-trigger-QFYXJ7QO.js",
+      "path": "components/flex-fields-select-trigger-2CMLESBE.js",
       "type": "module",
-      "sha256": "1f3605749e938fa0b4ff5b9f7504cee5d2fe2c61e0592bd8acf2170b99a0c829",
-      "bytes": 76586
+      "sha256": null,
+      "bytes": null
     },
     "distribution:components/flex-fields-shared-473SE6LS.js": {
       "origin": "distribution",
@@ -758,312 +790,320 @@
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-file-upload.js",
       "type": "module",
-      "sha256": "3814070ef1a7f680a9e52ef63b6e76728cc11bea888d012bd3778999b24ce5f1",
-      "bytes": 28836
+      "sha256": "8d11fe62991690397a7defad17ad3ea59df8a97255878b6c7c7c4c1c414889f1",
+      "bytes": 32053
     },
     "distribution:components/flex-radiolist.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-radiolist.js",
       "type": "module",
-      "sha256": "37d728807334cc932df19e7e106cbe87bebc3c46dfd6360db5e0f9e7072c580b",
-      "bytes": 559
+      "sha256": "4c6feb7eeb08608adb01adb1a26aad5fe99dba260cdf264f73705e4bfa9f884a",
+      "bytes": 600
     },
     "distribution:components/flex-rich-editor.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-rich-editor.js",
       "type": "module",
-      "sha256": "c0b585b2fa606505094dea502649db28764b7e78f4b724e63e5a0bcb20e33560",
-      "bytes": 16534
+      "sha256": "d71a54949d143b3edc87d4025b6cb2f2d93ab57fda51fc59b824f3d527af5a0e",
+      "bytes": 16575
     },
     "distribution:components/flex-slider.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-slider.js",
       "type": "module",
-      "sha256": "6c479a03fe28706d9231620340093e44380978c07defb15778c4aff4083cab39",
-      "bytes": 10142
+      "sha256": "166abd6bf5ac0625ef520336bfcccd2d61f4869662219c682b8bed29da3e15ba",
+      "bytes": 10183
     },
     "distribution:components/flex-text-input.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-text-input.js",
       "type": "module",
-      "sha256": "328fdafc401934c8cda8382920dc318a6a4e8decf47bd8a6d44f14fce5fb7f55",
-      "bytes": 12660
+      "sha256": "250a3056a694c5edfd7e686921a484176705ba0a29bc1259452ecaac46b62cca",
+      "bytes": 12701
     },
     "distribution:components/flex-textarea.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-textarea.js",
       "type": "module",
-      "sha256": "be7ec5107c83cc6d9220fe413ac123acbd9d6513c9c40f1de0f5776e8480c376",
-      "bytes": 7332
+      "sha256": "a59fb49689fd1c2ccba6049f31f0f50ecb81e36549122922f92f8043cfa73d8c",
+      "bytes": 7373
     },
     "distribution:components/flex-time-picker.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-time-picker.js",
       "type": "module",
-      "sha256": "754ac1a33cfebf60823e2a0346747ca1a4c2c7a0924d62ecedfc92cc6dbbd36b",
-      "bytes": 5250
+      "sha256": "b980ba710b2e69242b944c4ef48919e9d4a4252fe75ae86c8aa00e5dbfba1205",
+      "bytes": 5291
     },
     "distribution:components/flex-time-segments.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-time-segments.js",
       "type": "module",
-      "sha256": "9654a5a141720a3706e5120f13a2fe5ed10ef8e7a2692baa63c3cfd6eecf42b8",
-      "bytes": 6190
+      "sha256": "151b2b270aa1334e027f9c7625f806cd5254ef256f71f6f52bcdb08ec9f69984",
+      "bytes": 6231
     },
     "distribution:components/flex-verification-code.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/flex-verification-code.js",
       "type": "module",
-      "sha256": "8d385ce156d7c45c6f29008497eefd49d5081a8857a3a0223bcd3c486f633a8d",
-      "bytes": 4332
+      "sha256": "95e464f01f6a37046fdfd12a246a61718db2dd07b8bb5b0102ebe366003e3160",
+      "bytes": 4373
     },
     "distribution:components/font-select.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/font-select.js",
       "type": "module",
-      "sha256": "ab028abe301b4020b1a014a2c39d94998aae62823440c2521cd9f720c7eb0b25",
-      "bytes": 14360
+      "sha256": "e0a78ea88b1876f746d1e25495af1f41873318e70c4bc24cff8b7e9ae134a5be",
+      "bytes": 14401
     },
     "distribution:components/hold-confirm-action.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/hold-confirm-action.js",
       "type": "module",
-      "sha256": "a50c58256e6b403916aec18bb500de7487611ffeb120fb50621d2de83349bd83",
-      "bytes": 11585
+      "sha256": "a8d26f82790ef4e469ccc2f97f1acae1e8c2187e45b95fde0c02c2f5afa2dcb2",
+      "bytes": 11626
     },
     "distribution:components/icon-picker-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/icon-picker-field.js",
       "type": "module",
-      "sha256": "8ac76b2b8637e7726f04bea94dfd15e25433a442c2da9302b9556bb06930de8e",
-      "bytes": 6409
+      "sha256": "829f0fc7e613a3fc3b5bbd750bc820c84791d4abb2a6d717bc676a9e16e1bad2",
+      "bytes": 6450
+    },
+    "distribution:components/image-annotations.js": {
+      "origin": "distribution",
+      "package": "janczakb/filament-flex-fields",
+      "path": "components/image-annotations.js",
+      "type": "module",
+      "sha256": "ebdc998935c958202e66697bca99040d966fac274da32545ce8cc5c1e21d55f7",
+      "bytes": 4648
     },
     "distribution:components/image-choice-cards.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/image-choice-cards.js",
       "type": "module",
-      "sha256": "a516166f9322aff6d5fa7cc0abd3eb11196d32955306c15281dff7fd5921193c",
-      "bytes": 554
+      "sha256": "c0e20fbef3a79d31121b12f884e8868e33b6322ebcf4a0abfa7917e54aaba8c7",
+      "bytes": 595
     },
     "distribution:components/item-card-interaction.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/item-card-interaction.js",
       "type": "module",
-      "sha256": "557614e21f553a9ff6a33b7c0fc629a8a81e43fc833226da281597f00e533bfc",
-      "bytes": 1468
+      "sha256": "046f7b4dec14dd3e3c0c1fd3e00158fb0ec7006b4fe99aca809254f92aad0445",
+      "bytes": 1509
     },
     "distribution:components/link-preview-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/link-preview-field.js",
       "type": "module",
-      "sha256": "7bca976b69273303a9c94556545c43cec5d983f3443aba38865e060fa77a0fbb",
-      "bytes": 10706
+      "sha256": "2f892e1af91b7dd88071bfcc8349d424d207eedb7efc43d8833754f5183a7e47",
+      "bytes": 10747
     },
     "distribution:components/location-select.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/location-select.js",
       "type": "module",
-      "sha256": "21cfabeaab71aabd1a8fe61a3e8fb0e886b061417725bdd0e9629b393aad6104",
-      "bytes": 5043
+      "sha256": "91920a463aababe77949f008e165f77f5fc816ec142e34a6a267bd3808e0b925",
+      "bytes": 5084
     },
     "distribution:components/map-picker.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/map-picker.js",
       "type": "module",
-      "sha256": "6fdea3ce17aa69ff806eeff32d3e9809fced94e545952ca34def82cbf6fa4d08",
-      "bytes": 99884
+      "sha256": "f7b06f4e2bf3f7bab7b9623954048054b864432db228e2455f22be5fc701236b",
+      "bytes": 99925
     },
     "distribution:components/matrix-choice-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/matrix-choice-field.js",
       "type": "module",
-      "sha256": "c5c2b942f332430183e75b7997371a8b50caf55af8e657057155c1b42b08c585",
-      "bytes": 5246
+      "sha256": "fdb8e221d7a77e9687962267a2d57c9db2f0b0be835cd6e629d83beff3e39079",
+      "bytes": 5287
     },
     "distribution:components/media-os.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/media-os.js",
       "type": "module",
-      "sha256": "7efc88f883b70361c1e576e05161a9dfbcd716eb16291f655b7f3cd22656334d",
-      "bytes": 755
+      "sha256": "3a700754daa64d31197a348fc930e9d25d23001e25d17a68dc1c2b4ee4f61808",
+      "bytes": 796
     },
     "distribution:components/nps-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/nps-field.js",
       "type": "module",
-      "sha256": "f281bcaf902241172170fad766d4eff8e32c95a6d7e8bf62951dcad4e114bbdf",
-      "bytes": 4106
+      "sha256": "7755e6527068a1d441afae840ab9a9e737a6f0d783d7c1e370582fec352f2add",
+      "bytes": 4147
     },
     "distribution:components/number-stepper.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/number-stepper.js",
       "type": "module",
-      "sha256": "03a646bcac50c66d3e015526be0e69c15982dc3ffc5fa77ff2133f3dfffd100e",
-      "bytes": 9707
+      "sha256": "f4b085b9b4a71cc272981bca97a72cdf308e12d8b8a03cdbcf19388216f6154e",
+      "bytes": 9748
     },
     "distribution:components/phone-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/phone-field.js",
       "type": "module",
-      "sha256": "f268f1990162fc021a12f33ffc2d10b9de73936daed624e186d38031849b2bc9",
-      "bytes": 3949
+      "sha256": "650efbddfd89f2bd84ab674f7310f1bcf3aef0dd7608b43ec901669d95e6d54c",
+      "bytes": 3990
     },
     "distribution:components/price-range.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/price-range.js",
       "type": "module",
-      "sha256": "72368321727ef11a7bc93892a5fa1344677eeb1e32a9f442adcd7240b45d2b8a",
-      "bytes": 7558
+      "sha256": "b4c1f771586dab2919743cb53dfc16a59b4cc487e366123c5fa6ac2c72ace3f4",
+      "bytes": 7599
     },
     "distribution:components/progress-circle-breakdown.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/progress-circle-breakdown.js",
       "type": "module",
-      "sha256": "bcacffa324d53f2693ee5d20870342b07d5a730512c41835d935fa91ca75db9c",
-      "bytes": 726
+      "sha256": "840bb23eaf47b42569d65db10ee9fa482124e0f1aa493f28fd141b54b0e6f045",
+      "bytes": 767
     },
     "distribution:components/rating-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/rating-field.js",
       "type": "module",
-      "sha256": "6448c7b4e62661c2e35960ca3d9c1f79e79c68178d9f18980366efbfd167f4a4",
-      "bytes": 3424
+      "sha256": "80ac8188f04e43f0e62dffb2298ac5cf0538ad57623087f9070f6b1c6027ba89",
+      "bytes": 3465
     },
     "distribution:components/schedule-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/schedule-field.js",
       "type": "module",
-      "sha256": "a2cf98cfc5a18e455597aafe395d3bc95b153846cd96d1905bc5f80032d0b2e6",
-      "bytes": 10303
+      "sha256": "ec9f0fe720e72ad21d7bb09780589daf1a47e5f8fd3221fd430f155d63e4fb46",
+      "bytes": 10344
     },
     "distribution:components/segment-control.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/segment-control.js",
       "type": "module",
-      "sha256": "585552de91ec5775af7a8eef596600e9020c129e99416c33662a078d3f5c1de0",
-      "bytes": 465
+      "sha256": "c005677d9a7db653b95a8619a592252639b4c22b1b125bd03c00628ac7d1bbf2",
+      "bytes": 506
     },
     "distribution:components/segment-tabs.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/segment-tabs.js",
       "type": "module",
-      "sha256": "4b4fbad07917ac47ebda846f9c6e0d7fde0f53544aa36f275673ee267ea809cf",
-      "bytes": 1367
+      "sha256": "4dff63371c990d78fffc64cc535a914d5f08226f9d4268349952d9daa5861dc8",
+      "bytes": 1408
     },
     "distribution:components/select-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/select-field.js",
       "type": "module",
-      "sha256": "a47dda90498a5e013c246f6df2e8d5a711ff9fe5cd651bf2389433ca9f5530ee",
-      "bytes": 3317
+      "sha256": "a41cf7b4655ecde5d6fe80bbe7134fffb254a3058d4604e834c92a75115dea46",
+      "bytes": 3358
     },
     "distribution:components/signature-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/signature-field.js",
       "type": "module",
-      "sha256": "a09850465c2550b62af4da94a2f6242e45c08384524d2374535d5763f563a26c",
-      "bytes": 27342
+      "sha256": "61938dba200a04c88f6b533a04168ba368c3bfeff3cace70c8dd44acaad017d6",
+      "bytes": 27383
     },
     "distribution:components/slug-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/slug-field.js",
       "type": "module",
-      "sha256": "6f90a1b73d677c8e5e90927e3c0c8154a339b6953f31f5479c6ee1f309ec655a",
-      "bytes": 9018
+      "sha256": "f3d7046609f3fcd16947e7153e23bd70048e92c326dd9bb2ce22dc9851f7577a",
+      "bytes": 9059
     },
     "distribution:components/social-links-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/social-links-field.js",
       "type": "module",
-      "sha256": "8364c23a385fff92ef64d78a03f4c40efc39f1961a7a29454664dff404dac858",
-      "bytes": 8516
+      "sha256": "3c366704368627dd7d04a3ad4ff01e2219fec3b7c4ab2055246a8a5b1e9509dd",
+      "bytes": 8557
     },
     "distribution:components/switch.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/switch.js",
       "type": "module",
-      "sha256": "a7971c1a89246a941772444c2c16211c82e453a5c979b00908a8ff071b941b45",
-      "bytes": 4265
+      "sha256": "0b98894678176e1e98dc3f8a69bbddd08853c8bedaa4fea0d7aca1056039bd40",
+      "bytes": 4306
     },
     "distribution:components/tags-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/tags-field.js",
       "type": "module",
-      "sha256": "f0fa29003065bb55872b1b954382fef0e8f65f0badd180f079d5c85a4bec2b84",
-      "bytes": 6643
+      "sha256": "9a55f872f071ae92d19f4942b5f565d3d459cdac28f4157f9d563af03c67a46f",
+      "bytes": 6684
     },
     "distribution:components/todo-list-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/todo-list-field.js",
       "type": "module",
-      "sha256": "83512b2806160ea8e4a36b41a2be899cb3ad29034d6a748f70d202d2580b71c1",
-      "bytes": 60481
+      "sha256": "e073613ad43d2b46097640b7ad09635081c911a54ebe4ce26fc9743b135b5ca3",
+      "bytes": 60522
     },
     "distribution:components/track-slider.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/track-slider.js",
       "type": "module",
-      "sha256": "418b20b3ece96fd90d689d0a6d4f50d07fd032c61cb552d7c849de1ef85c48ec",
-      "bytes": 4665
+      "sha256": "20e875871ed13b74d1e0913231e12b9a372ff5786569a26fcf0568a586e7e5db",
+      "bytes": 4706
     },
     "distribution:components/traffic-split.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/traffic-split.js",
       "type": "module",
-      "sha256": "4c278291ad62d9205cf76a077a3ab4c863bfed746fcec5b8c590ad1a48e20617",
-      "bytes": 5738
+      "sha256": "9e027bdac8e8f336cec9151f24e186aa6c760b3401b2d9fa4eddaeaacac8570b",
+      "bytes": 5779
     },
     "distribution:components/video-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/video-field.js",
       "type": "module",
-      "sha256": "7e2f5c20004a41ee3f7af434c24b65bae6c380204898d1e43186b6557b8072d2",
-      "bytes": 38370
+      "sha256": "802017f7c5eae2d48fcce2e7441a6bece1981904c3ace7e123eec573d3726403",
+      "bytes": 38411
     },
     "distribution:components/voice-note-recorder-field.js": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "components/voice-note-recorder-field.js",
       "type": "module",
-      "sha256": "8eff2691258844912106d7835f47b32eafcd5c5f10c09ffd1082d954b50649ea",
-      "bytes": 12998
+      "sha256": "4eaea2f4b0c4c7e30d1a100a3f09099b2d2cbf852ff958973a9a426d98cda3c7",
+      "bytes": 13039
     },
     "distribution:css/address-autocomplete.css": {
       "origin": "distribution",
@@ -1072,6 +1112,14 @@
       "type": "stylesheet",
       "sha256": "a5671e83a34bd3cb081c2c1a3bb236200eea830a15aa6c5b40a41a67635ec1a1",
       "bytes": 1501
+    },
+    "distribution:css/ai-image-editor.css": {
+      "origin": "distribution",
+      "package": "janczakb/filament-flex-fields",
+      "path": "css/ai-image-editor.css",
+      "type": "stylesheet",
+      "sha256": "9c32ac092ff544cb318119e829488652abca44e72dd39e2a054b5f9a3427c2bd",
+      "bytes": 15934
     },
     "distribution:css/asset-diagnostics.css": {
       "origin": "distribution",
@@ -1088,6 +1136,22 @@
       "type": "stylesheet",
       "sha256": "489eaf320983b635aea201e597ee20da02c06ca9600c406696690b990e19c7a5",
       "bytes": 26564
+    },
+    "distribution:css/avatar-gallery.css": {
+      "origin": "distribution",
+      "package": "janczakb/filament-flex-fields",
+      "path": "css/avatar-gallery.css",
+      "type": "stylesheet",
+      "sha256": "d6201b18a934fc1b197bf0b6c3c61a1c3a49b4deb854997ce32394317f0a5b26",
+      "bytes": 9819
+    },
+    "distribution:css/avatar-upload.css": {
+      "origin": "distribution",
+      "package": "janczakb/filament-flex-fields",
+      "path": "css/avatar-upload.css",
+      "type": "stylesheet",
+      "sha256": "877ce40cd0a878200af221dd20983567335d79ac34b6ce00920a8101c1dffc6b",
+      "bytes": 12667
     },
     "distribution:css/barcode-scanner-field.css": {
       "origin": "distribution",
@@ -1238,16 +1302,16 @@
       "package": "janczakb/filament-flex-fields",
       "path": "css/file-upload-image-editor.css",
       "type": "stylesheet",
-      "sha256": "549f38baa0b733a6c24f67cf109d97f922463e0a30d8d073495700657db2b471",
-      "bytes": 9633
+      "sha256": "14d02f31878176d3451dffd0f8a9e20309eca40d41da8654ab488d81f04691bd",
+      "bytes": 14242
     },
     "distribution:css/file-upload-viewer.css": {
       "origin": "distribution",
       "package": "janczakb/filament-flex-fields",
       "path": "css/file-upload-viewer.css",
       "type": "stylesheet",
-      "sha256": "58bf0048f1c25759cc0ca3c1b9fb01a082c610949deb2081d704d08b68636903",
-      "bytes": 2889
+      "sha256": "d92aeabef87516120214807a5b895c3487eb16ddaa8713e6a755ceac21d35426",
+      "bytes": 2962
     },
     "distribution:css/flex-catalog-recording.css": {
       "origin": "distribution",
@@ -1302,8 +1366,8 @@
       "package": "janczakb/filament-flex-fields",
       "path": "css/flex-file-upload.css",
       "type": "stylesheet",
-      "sha256": "08cdb18213a782e6a94b5847971792294915018b0309fb923934d53adddd2a1e",
-      "bytes": 46326
+      "sha256": "8adb1e7d20d311c72714b344f336066e827b7dd0ec2695594e477452f7612b1c",
+      "bytes": 40914
     },
     "distribution:css/flex-license-guide.css": {
       "origin": "distribution",
@@ -1392,6 +1456,14 @@
       "type": "stylesheet",
       "sha256": "9befb8fbad19dc665dc347d7c9121d39032bf834d2cab711ae40fb4f3e120113",
       "bytes": 5202
+    },
+    "distribution:css/image-annotations.css": {
+      "origin": "distribution",
+      "package": "janczakb/filament-flex-fields",
+      "path": "css/image-annotations.css",
+      "type": "stylesheet",
+      "sha256": "f8fba786221cbda3af59b4c69fc0d1ecf019c708b5f14a493adb7e9c39ae9d86",
+      "bytes": 735
     },
     "distribution:css/image-choice-cards.css": {
       "origin": "distribution",
@@ -1751,8 +1823,11 @@
   },
   "lazy_stylesheets": [
     "address-autocomplete",
+    "ai-image-editor",
     "asset-diagnostics",
     "audio-field",
+    "avatar-gallery",
+    "avatar-upload",
     "barcode-scanner-field",
     "bubble-choice",
     "calculator-field",
@@ -1790,6 +1865,7 @@
     "hold-confirm-action",
     "icon-column",
     "icon-picker-field",
+    "image-annotations",
     "image-choice-cards",
     "item-card",
     "link-preview-field",
@@ -1843,8 +1919,14 @@
     "admin-columns": [
       "progress-column"
     ],
+    "ai-image-editor": [
+      "flex-textarea",
+      "select-field"
+    ],
     "asset-diagnostics": [],
     "audio-field": [],
+    "avatar-gallery": [],
+    "avatar-upload": [],
     "barcode-scanner-field": [
       "text-input-presentation",
       "camera-surface"
@@ -1923,6 +2005,7 @@
     ],
     "field-intelligence": [],
     "file-upload-editor-transport": [],
+    "file-upload-image-editor": [],
     "file-upload-transport": [],
     "file-upload-viewer": [
       "flex-file-upload",
@@ -2006,6 +2089,7 @@
     "icon-picker-field": [
       "select-field"
     ],
+    "image-annotations": [],
     "image-choice-cards": [],
     "item-card-group": [
       "item-card"
@@ -2236,7 +2320,7 @@
       "chunks": [
         "distribution:components/select-field.js",
         "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
-        "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
@@ -2244,22 +2328,22 @@
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
-        "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
-        "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
-        "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
         "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
         "distribution:components/flex-fields-select-menu-NYMR53KH.js",
         "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
-        "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js",
@@ -2287,6 +2371,63 @@
       "chunks": [],
       "entry": null,
       "kind": "styles-only",
+      "ssrScripts": []
+    },
+    "ai-image-editor": {
+      "componentId": "ai-image-editor",
+      "componentKind": "display",
+      "uses": [
+        "flex-textarea",
+        "select-field"
+      ],
+      "stylesFrom": [],
+      "capabilities": [],
+      "publications": [],
+      "stylesheets": [
+        "distribution:css/overlay-runtime.css",
+        "distribution:css/teleported-menu.css",
+        "distribution:css/select-field.css",
+        "distribution:css/flex-textarea.css",
+        "distribution:css/ai-image-editor.css"
+      ],
+      "chunks": [
+        "distribution:components/flex-textarea.js",
+        "distribution:components/flex-fields-components-text-input-counters-FY6RVV2S.js",
+        "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
+        "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
+        "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
+        "distribution:components/select-field.js",
+        "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
+        "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
+        "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
+        "distribution:components/flex-fields-observability-ZSQ5ZUOF.js",
+        "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
+        "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
+        "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
+        "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
+        "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
+        "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
+        "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
+        "distribution:components/flex-fields-select-menu-NYMR53KH.js",
+        "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
+        "distribution:components/flex-fields-shared-74RAJKEW.js",
+        "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
+        "distribution:components/flex-fields-theme-utils-NVH3CBRX.js",
+        "distribution:components/ai-image-editor.js",
+        "distribution:components/flex-fields-media-lifecycle-owner-KLOZQRQC.js"
+      ],
+      "entry": "distribution:components/ai-image-editor.js",
+      "kind": "full",
       "ssrScripts": []
     },
     "asset-diagnostics": {
@@ -2322,18 +2463,48 @@
       ],
       "chunks": [
         "distribution:components/audio-field.js",
-        "distribution:components/flex-fields-audio-PUVD7B3D.js",
+        "distribution:components/flex-fields-audio-Y4CM5XNW.js",
         "distribution:components/flex-fields-audio-load-buffer-Q6Y7Y2IF.js",
         "distribution:components/flex-fields-media-lifecycle-native-operation-72ZTRVCE.js",
         "distribution:components/flex-fields-media-lifecycle-owner-KLOZQRQC.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/audio-field.js",
       "kind": "full",
+      "ssrScripts": []
+    },
+    "avatar-gallery": {
+      "componentId": "avatar-gallery",
+      "componentKind": "primitive",
+      "uses": [],
+      "stylesFrom": [],
+      "capabilities": [],
+      "publications": [],
+      "stylesheets": [
+        "distribution:css/avatar-gallery.css"
+      ],
+      "chunks": [],
+      "entry": null,
+      "kind": "styles-only",
+      "ssrScripts": []
+    },
+    "avatar-upload": {
+      "componentId": "avatar-upload",
+      "componentKind": "primitive",
+      "uses": [],
+      "stylesFrom": [],
+      "capabilities": [],
+      "publications": [],
+      "stylesheets": [
+        "distribution:css/avatar-upload.css"
+      ],
+      "chunks": [],
+      "entry": null,
+      "kind": "styles-only",
       "ssrScripts": []
     },
     "barcode-scanner-field": {
@@ -2362,10 +2533,10 @@
         "distribution:components/flex-fields-media-lifecycle-native-operation-72ZTRVCE.js",
         "distribution:components/flex-fields-media-lifecycle-owner-KLOZQRQC.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/barcode-scanner-field.js",
       "kind": "full",
@@ -2383,10 +2554,10 @@
       ],
       "chunks": [
         "distribution:components/bubble-choice.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/bubble-choice.js",
       "kind": "full",
@@ -2493,14 +2664,14 @@
       ],
       "chunks": [
         "distribution:components/choice-cards.js",
-        "distribution:components/flex-fields-choice-cards-effects-ENW7EGPI.js",
+        "distribution:components/flex-fields-choice-cards-effects-QFNKES6U.js",
         "distribution:components/flex-fields-choice-lists-keyboard-DW75QHU5.js",
         "distribution:components/flex-fields-choice-lists-selection-G5SJWXG2.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/choice-cards.js",
       "kind": "full",
@@ -2521,14 +2692,14 @@
       ],
       "chunks": [
         "distribution:components/choice-cards.js",
-        "distribution:components/flex-fields-choice-cards-effects-ENW7EGPI.js",
+        "distribution:components/flex-fields-choice-cards-effects-QFNKES6U.js",
         "distribution:components/flex-fields-choice-lists-keyboard-DW75QHU5.js",
         "distribution:components/flex-fields-choice-lists-selection-G5SJWXG2.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": null,
       "kind": "styles-only",
@@ -2582,7 +2753,7 @@
       "chunks": [
         "distribution:components/select-field.js",
         "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
-        "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
@@ -2590,22 +2761,22 @@
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
-        "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
-        "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
-        "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
         "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
         "distribution:components/flex-fields-select-menu-NYMR53KH.js",
         "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
-        "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js"
@@ -2655,7 +2826,7 @@
       "chunks": [
         "distribution:components/select-field.js",
         "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
-        "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
@@ -2663,22 +2834,22 @@
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
-        "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
-        "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
-        "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
         "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
         "distribution:components/flex-fields-select-menu-NYMR53KH.js",
         "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
-        "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js",
@@ -2718,10 +2889,10 @@
       ],
       "chunks": [
         "distribution:components/credit-card.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/credit-card.js",
       "kind": "full",
@@ -2748,7 +2919,7 @@
       "chunks": [
         "distribution:components/select-field.js",
         "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
-        "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
@@ -2756,22 +2927,22 @@
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
-        "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
-        "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
-        "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
         "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
         "distribution:components/flex-fields-select-menu-NYMR53KH.js",
         "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
-        "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js",
@@ -2803,10 +2974,10 @@
         "distribution:components/flex-fields-date-time-domain-selection-Z34QQVJR.js",
         "distribution:components/flex-fields-date-time-input-value-motion-HZFIOFHN.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-duration.js"
       ],
       "entry": null,
@@ -2834,10 +3005,10 @@
         "distribution:components/flex-fields-date-time-domain-selection-Z34QQVJR.js",
         "distribution:components/flex-fields-date-time-input-value-motion-HZFIOFHN.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-text-input.js",
         "distribution:components/flex-fields-components-text-input-counters-FY6RVV2S.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js"
@@ -2866,10 +3037,10 @@
         "distribution:components/flex-fields-date-time-domain-selection-Z34QQVJR.js",
         "distribution:components/flex-fields-date-time-input-value-motion-HZFIOFHN.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": null,
       "kind": "styles-only",
@@ -2947,15 +3118,15 @@
         "distribution:components/flex-fields-date-time-domain-selection-Z34QQVJR.js",
         "distribution:components/flex-fields-date-time-input-value-motion-HZFIOFHN.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-time-picker.js",
         "distribution:components/flex-duration.js",
         "distribution:components/select-field.js",
         "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
-        "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
@@ -2963,18 +3134,18 @@
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
-        "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
-        "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
-        "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
         "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
         "distribution:components/flex-fields-select-menu-NYMR53KH.js",
         "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
-        "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js",
@@ -3021,10 +3192,10 @@
       "chunks": [
         "distribution:components/dual-listbox.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js"
       ],
       "entry": "distribution:components/dual-listbox.js",
@@ -3077,20 +3248,41 @@
       "componentKind": "field",
       "uses": [],
       "stylesFrom": [],
+      "capabilities": {
+        "image-editor": [
+          "file-upload-image-editor"
+        ]
+      },
+      "publications": [],
+      "stylesheets": [],
+      "chunks": [
+        "distribution:components/file-upload-editor-transport.js",
+        "distribution:components/flex-fields-file-upload-runtime-native-config-IZ3GMX6C.js",
+        "distribution:components/flex-fields-file-upload-runtime-render-transport-XUSY73ZM.js",
+        "distribution:components/flex-fields-media-lifecycle-owner-KLOZQRQC.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
+        "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
+        "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
+      ],
+      "entry": "distribution:components/file-upload-editor-transport.js",
+      "kind": "full",
+      "ssrScripts": []
+    },
+    "file-upload-image-editor": {
+      "componentId": "file-upload-image-editor",
+      "componentKind": "primitive",
+      "uses": [],
+      "stylesFrom": [],
       "capabilities": [],
       "publications": [],
       "stylesheets": [
         "distribution:css/file-upload-image-editor.css"
       ],
-      "chunks": [
-        "distribution:components/file-upload-editor-transport.js",
-        "distribution:components/flex-fields-media-lifecycle-owner-KLOZQRQC.js",
-        "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
-        "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js"
-      ],
-      "entry": "distribution:components/file-upload-editor-transport.js",
-      "kind": "full",
+      "chunks": [],
+      "entry": null,
+      "kind": "styles-only",
       "ssrScripts": []
     },
     "file-upload-transport": {
@@ -3103,10 +3295,14 @@
       "stylesheets": [],
       "chunks": [
         "distribution:components/file-upload-transport.js",
+        "distribution:components/flex-fields-file-upload-runtime-native-config-IZ3GMX6C.js",
+        "distribution:components/flex-fields-file-upload-runtime-render-transport-XUSY73ZM.js",
         "distribution:components/flex-fields-media-lifecycle-owner-KLOZQRQC.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
-        "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js"
+        "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/file-upload-transport.js",
       "kind": "full",
@@ -3134,7 +3330,7 @@
         "distribution:components/flex-fields-media-capture-device-session-KOXEXUQO.js",
         "distribution:components/flex-fields-media-capture-photo-43CV7OJR.js",
         "distribution:components/flex-fields-media-lifecycle-owner-KLOZQRQC.js",
-        "distribution:components/flex-fields-media-upload-form-processing-SZXAAXTS.js",
+        "distribution:components/flex-fields-media-upload-form-processing-RX6CUJXF.js",
         "distribution:components/flex-fields-media-upload-livewire-upload-MVRTQIPC.js",
         "distribution:components/flex-fields-media-upload-submit-barrier-C7QKD4L2.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
@@ -3165,7 +3361,7 @@
         "distribution:components/flex-fields-media-capture-device-session-KOXEXUQO.js",
         "distribution:components/flex-fields-media-capture-photo-43CV7OJR.js",
         "distribution:components/flex-fields-media-lifecycle-owner-KLOZQRQC.js",
-        "distribution:components/flex-fields-media-upload-form-processing-SZXAAXTS.js",
+        "distribution:components/flex-fields-media-upload-form-processing-RX6CUJXF.js",
         "distribution:components/flex-fields-media-upload-livewire-upload-MVRTQIPC.js",
         "distribution:components/flex-fields-media-upload-submit-barrier-C7QKD4L2.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
@@ -3173,13 +3369,17 @@
         "distribution:components/flex-file-upload.js",
         "distribution:components/flex-fields-components-segments-runtime-P5DS3WRU.js",
         "distribution:components/flex-fields-file-upload-runtime-camera-state-YDHDUZQS.js",
+        "distribution:components/flex-fields-file-upload-runtime-render-transport-XUSY73ZM.js",
+        "distribution:components/flex-fields-file-upload-runtime-upload-capacity-C7XFNPWU.js",
         "distribution:components/flex-fields-file-upload-viewer-motion-entry-chrome-DLFXQ5WQ.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-observability-ZSQ5ZUOF.js",
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-menu-imperative-surface-NPL3ESCR.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-segment-indicator-KLHWJSOK.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js",
@@ -3275,7 +3475,7 @@
       "chunks": [
         "distribution:components/select-field.js",
         "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
-        "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
@@ -3283,22 +3483,22 @@
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
-        "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
-        "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
-        "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
         "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
         "distribution:components/flex-fields-select-menu-NYMR53KH.js",
         "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
-        "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js",
@@ -3324,13 +3524,13 @@
       "chunks": [
         "distribution:components/flex-checklist.js",
         "distribution:components/flex-fields-choice-lists-keyboard-DW75QHU5.js",
-        "distribution:components/flex-fields-choice-lists-presentation-5CEZDU7P.js",
+        "distribution:components/flex-fields-choice-lists-presentation-CJZXBLT2.js",
         "distribution:components/flex-fields-choice-lists-selection-G5SJWXG2.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/flex-checklist.js",
       "kind": "full",
@@ -3414,10 +3614,10 @@
         "distribution:components/flex-fields-date-time-domain-selection-Z34QQVJR.js",
         "distribution:components/flex-fields-date-time-input-value-motion-HZFIOFHN.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/flex-date-picker.js",
       "kind": "full",
@@ -3499,6 +3699,12 @@
         ],
         "metadata-translations": [
           "translatable-fields"
+        ],
+        "avatar": [
+          "avatar-upload"
+        ],
+        "avatar-gallery": [
+          "avatar-gallery"
         ]
       },
       "publications": [
@@ -3517,7 +3723,7 @@
         "distribution:components/flex-fields-media-capture-device-session-KOXEXUQO.js",
         "distribution:components/flex-fields-media-capture-photo-43CV7OJR.js",
         "distribution:components/flex-fields-media-lifecycle-owner-KLOZQRQC.js",
-        "distribution:components/flex-fields-media-upload-form-processing-SZXAAXTS.js",
+        "distribution:components/flex-fields-media-upload-form-processing-RX6CUJXF.js",
         "distribution:components/flex-fields-media-upload-livewire-upload-MVRTQIPC.js",
         "distribution:components/flex-fields-media-upload-submit-barrier-C7QKD4L2.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
@@ -3525,13 +3731,17 @@
         "distribution:components/flex-file-upload.js",
         "distribution:components/flex-fields-components-segments-runtime-P5DS3WRU.js",
         "distribution:components/flex-fields-file-upload-runtime-camera-state-YDHDUZQS.js",
+        "distribution:components/flex-fields-file-upload-runtime-render-transport-XUSY73ZM.js",
+        "distribution:components/flex-fields-file-upload-runtime-upload-capacity-C7XFNPWU.js",
         "distribution:components/flex-fields-file-upload-viewer-motion-entry-chrome-DLFXQ5WQ.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-observability-ZSQ5ZUOF.js",
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-menu-imperative-surface-NPL3ESCR.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-segment-indicator-KLHWJSOK.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js",
@@ -3560,14 +3770,14 @@
       ],
       "chunks": [
         "distribution:components/choice-cards.js",
-        "distribution:components/flex-fields-choice-cards-effects-ENW7EGPI.js",
+        "distribution:components/flex-fields-choice-cards-effects-QFNKES6U.js",
         "distribution:components/flex-fields-choice-lists-keyboard-DW75QHU5.js",
         "distribution:components/flex-fields-choice-lists-selection-G5SJWXG2.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": null,
       "kind": "styles-only",
@@ -3606,13 +3816,13 @@
       "chunks": [
         "distribution:components/flex-radiolist.js",
         "distribution:components/flex-fields-choice-lists-keyboard-DW75QHU5.js",
-        "distribution:components/flex-fields-choice-lists-presentation-5CEZDU7P.js",
+        "distribution:components/flex-fields-choice-lists-presentation-CJZXBLT2.js",
         "distribution:components/flex-fields-choice-lists-selection-G5SJWXG2.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/flex-radiolist.js",
       "kind": "full",
@@ -3635,7 +3845,7 @@
         "distribution:components/flex-fields-media-capture-device-session-KOXEXUQO.js",
         "distribution:components/flex-fields-media-capture-photo-43CV7OJR.js",
         "distribution:components/flex-fields-media-lifecycle-owner-KLOZQRQC.js",
-        "distribution:components/flex-fields-media-upload-form-processing-SZXAAXTS.js",
+        "distribution:components/flex-fields-media-upload-form-processing-RX6CUJXF.js",
         "distribution:components/flex-fields-media-upload-livewire-upload-MVRTQIPC.js",
         "distribution:components/flex-fields-media-upload-submit-barrier-C7QKD4L2.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
@@ -3661,10 +3871,10 @@
         "distribution:components/flex-slider.js",
         "distribution:components/flex-fields-flex-slider-value-DGYCPT2R.js",
         "distribution:components/flex-fields-number-format-AYQWRVAT.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/flex-slider.js",
       "kind": "full",
@@ -3724,12 +3934,12 @@
         "distribution:components/flex-textarea.js",
         "distribution:components/flex-fields-components-text-input-counters-FY6RVV2S.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/flex-textarea.js",
       "kind": "full",
@@ -3760,10 +3970,10 @@
         "distribution:components/flex-fields-date-time-domain-local-date-time-3U5XYK6N.js",
         "distribution:components/flex-fields-date-time-input-value-motion-HZFIOFHN.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/flex-time-picker.js",
       "kind": "full",
@@ -3816,10 +4026,10 @@
       "chunks": [
         "distribution:components/flex-verification-code.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/flex-verification-code.js",
       "kind": "full",
@@ -3843,7 +4053,7 @@
       "chunks": [
         "distribution:components/select-field.js",
         "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
-        "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
@@ -3851,22 +4061,22 @@
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
-        "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
-        "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
-        "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
         "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
         "distribution:components/flex-fields-select-menu-NYMR53KH.js",
         "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
-        "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js",
@@ -3890,10 +4100,10 @@
       ],
       "chunks": [
         "distribution:components/hold-confirm-action.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/hold-confirm-action.js",
       "kind": "full",
@@ -3913,10 +4123,10 @@
       ],
       "chunks": [
         "distribution:components/hold-confirm-action.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": null,
       "kind": "styles-only",
@@ -3959,7 +4169,7 @@
       "chunks": [
         "distribution:components/select-field.js",
         "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
-        "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
@@ -3967,22 +4177,22 @@
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
-        "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
-        "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
-        "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
         "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
         "distribution:components/flex-fields-select-menu-NYMR53KH.js",
         "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
-        "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js",
@@ -3990,6 +4200,23 @@
         "distribution:components/flex-fields-select-async-page-publication-TM6J3UWC.js"
       ],
       "entry": "distribution:components/icon-picker-field.js",
+      "kind": "full",
+      "ssrScripts": []
+    },
+    "image-annotations": {
+      "componentId": "image-annotations",
+      "componentKind": "display",
+      "uses": [],
+      "stylesFrom": [],
+      "capabilities": [],
+      "publications": [],
+      "stylesheets": [
+        "distribution:css/image-annotations.css"
+      ],
+      "chunks": [
+        "distribution:components/image-annotations.js"
+      ],
+      "entry": "distribution:components/image-annotations.js",
       "kind": "full",
       "ssrScripts": []
     },
@@ -4005,14 +4232,14 @@
       ],
       "chunks": [
         "distribution:components/image-choice-cards.js",
-        "distribution:components/flex-fields-choice-cards-effects-ENW7EGPI.js",
+        "distribution:components/flex-fields-choice-cards-effects-QFNKES6U.js",
         "distribution:components/flex-fields-choice-lists-keyboard-DW75QHU5.js",
         "distribution:components/flex-fields-choice-lists-selection-G5SJWXG2.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/image-choice-cards.js",
       "kind": "full",
@@ -4045,10 +4272,10 @@
       "stylesheets": [],
       "chunks": [
         "distribution:components/item-card-interaction.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/item-card-interaction.js",
       "kind": "full",
@@ -4088,10 +4315,10 @@
       ],
       "chunks": [
         "distribution:components/link-preview-field.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/link-preview-field.js",
       "kind": "full",
@@ -4148,7 +4375,7 @@
       "chunks": [
         "distribution:components/select-field.js",
         "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
-        "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
@@ -4156,22 +4383,22 @@
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
-        "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
-        "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
-        "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
         "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
         "distribution:components/flex-fields-select-menu-NYMR53KH.js",
         "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
-        "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js",
@@ -4202,10 +4429,10 @@
         "distribution:components/flex-fields-mapbox-XLP5JEIG.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js"
       ],
       "entry": null,
@@ -4232,10 +4459,10 @@
         "distribution:components/flex-fields-mapbox-XLP5JEIG.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js"
       ],
       "entry": null,
@@ -4262,10 +4489,10 @@
         "distribution:components/flex-fields-mapbox-XLP5JEIG.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js"
       ],
       "entry": null,
@@ -4292,10 +4519,10 @@
         "distribution:components/flex-fields-mapbox-XLP5JEIG.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js"
       ],
       "entry": null,
@@ -4351,10 +4578,10 @@
         "distribution:components/flex-fields-mapbox-XLP5JEIG.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js"
       ],
       "entry": "distribution:components/map-picker.js",
@@ -4396,10 +4623,10 @@
         "distribution:components/flex-fields-mapbox-XLP5JEIG.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js"
       ],
       "entry": null,
@@ -4420,10 +4647,10 @@
         "distribution:components/matrix-choice-field.js",
         "distribution:components/flex-fields-choice-lists-selection-G5SJWXG2.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/matrix-choice-field.js",
       "kind": "full",
@@ -4445,10 +4672,10 @@
         "distribution:components/matrix-choice-field.js",
         "distribution:components/flex-fields-choice-lists-selection-G5SJWXG2.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": null,
       "kind": "styles-only",
@@ -4493,7 +4720,7 @@
         "distribution:components/flex-fields-media-capture-device-session-KOXEXUQO.js",
         "distribution:components/flex-fields-media-capture-photo-43CV7OJR.js",
         "distribution:components/flex-fields-media-lifecycle-owner-KLOZQRQC.js",
-        "distribution:components/flex-fields-media-upload-form-processing-SZXAAXTS.js",
+        "distribution:components/flex-fields-media-upload-form-processing-RX6CUJXF.js",
         "distribution:components/flex-fields-media-upload-livewire-upload-MVRTQIPC.js",
         "distribution:components/flex-fields-media-upload-submit-barrier-C7QKD4L2.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
@@ -4523,10 +4750,10 @@
       ],
       "chunks": [
         "distribution:components/nps-field.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-segment-indicator-KLHWJSOK.js",
         "distribution:components/flex-fields-virtual-first-paint-v1-segment-ZIAOASLC.js"
       ],
@@ -4593,7 +4820,7 @@
       "chunks": [
         "distribution:components/select-field.js",
         "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
-        "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
@@ -4601,22 +4828,22 @@
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
-        "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
-        "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
-        "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
         "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
         "distribution:components/flex-fields-select-menu-NYMR53KH.js",
         "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
-        "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js",
@@ -4661,10 +4888,10 @@
       "chunks": [
         "distribution:components/price-range.js",
         "distribution:components/flex-fields-number-format-AYQWRVAT.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/price-range.js",
       "kind": "full",
@@ -4769,10 +4996,10 @@
       ],
       "chunks": [
         "distribution:components/rating-field.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/rating-field.js",
       "kind": "full",
@@ -4807,10 +5034,10 @@
       ],
       "chunks": [
         "distribution:components/rating-field.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": null,
       "kind": "styles-only",
@@ -4833,7 +5060,7 @@
         "distribution:components/flex-fields-media-capture-device-session-KOXEXUQO.js",
         "distribution:components/flex-fields-media-capture-photo-43CV7OJR.js",
         "distribution:components/flex-fields-media-lifecycle-owner-KLOZQRQC.js",
-        "distribution:components/flex-fields-media-upload-form-processing-SZXAAXTS.js",
+        "distribution:components/flex-fields-media-upload-form-processing-RX6CUJXF.js",
         "distribution:components/flex-fields-media-upload-livewire-upload-MVRTQIPC.js",
         "distribution:components/flex-fields-media-upload-submit-barrier-C7QKD4L2.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
@@ -4918,7 +5145,7 @@
       "chunks": [
         "distribution:components/select-field.js",
         "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
-        "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
@@ -4926,22 +5153,22 @@
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
-        "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
-        "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
-        "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
         "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
         "distribution:components/flex-fields-select-menu-NYMR53KH.js",
         "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
-        "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js",
@@ -5023,7 +5250,7 @@
       "chunks": [
         "distribution:components/select-field.js",
         "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
-        "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
@@ -5031,22 +5258,22 @@
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
-        "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
-        "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
-        "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
         "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
         "distribution:components/flex-fields-select-menu-NYMR53KH.js",
         "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
-        "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js"
@@ -5087,7 +5314,7 @@
         "distribution:components/flex-fields-media-capture-device-session-KOXEXUQO.js",
         "distribution:components/flex-fields-media-capture-photo-43CV7OJR.js",
         "distribution:components/flex-fields-media-lifecycle-owner-KLOZQRQC.js",
-        "distribution:components/flex-fields-media-upload-form-processing-SZXAAXTS.js",
+        "distribution:components/flex-fields-media-upload-form-processing-RX6CUJXF.js",
         "distribution:components/flex-fields-media-upload-livewire-upload-MVRTQIPC.js",
         "distribution:components/flex-fields-media-upload-submit-barrier-C7QKD4L2.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
@@ -5167,7 +5394,7 @@
       "chunks": [
         "distribution:components/select-field.js",
         "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
-        "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
@@ -5175,22 +5402,22 @@
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
-        "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
-        "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
-        "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
         "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
         "distribution:components/flex-fields-select-menu-NYMR53KH.js",
         "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
-        "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js",
@@ -5254,11 +5481,11 @@
       ],
       "chunks": [
         "distribution:components/switch.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
         "distribution:components/flex-fields-runtime-motion-spring-transition-KTIWM54N.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-shared-473SE6LS.js"
       ],
       "entry": "distribution:components/switch.js",
@@ -5303,7 +5530,7 @@
       "chunks": [
         "distribution:components/select-field.js",
         "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
-        "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
@@ -5311,22 +5538,22 @@
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
-        "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
-        "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
-        "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
         "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
         "distribution:components/flex-fields-select-menu-NYMR53KH.js",
         "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
-        "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js",
@@ -5408,10 +5635,10 @@
         "distribution:components/flex-fields-date-time-domain-local-date-time-3U5XYK6N.js",
         "distribution:components/flex-fields-date-time-input-value-motion-HZFIOFHN.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": null,
       "kind": "styles-only",
@@ -5434,7 +5661,7 @@
       "chunks": [
         "distribution:components/select-field.js",
         "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
-        "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
@@ -5442,22 +5669,22 @@
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
-        "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
-        "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
-        "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
         "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
         "distribution:components/flex-fields-select-menu-NYMR53KH.js",
         "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
-        "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js"
@@ -5509,10 +5736,10 @@
         "distribution:components/todo-list-field.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js"
       ],
       "entry": "distribution:components/todo-list-field.js",
@@ -5533,10 +5760,10 @@
         "distribution:components/track-slider.js",
         "distribution:components/flex-fields-number-format-AYQWRVAT.js",
         "distribution:components/flex-fields-number-stepper-value-AZZGZJVH.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/track-slider.js",
       "kind": "full",
@@ -5554,10 +5781,10 @@
       ],
       "chunks": [
         "distribution:components/traffic-split.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/traffic-split.js",
       "kind": "full",
@@ -5644,7 +5871,7 @@
       "chunks": [
         "distribution:components/select-field.js",
         "distribution:components/flex-fields-combobox-engine-QFXGBHLT.js",
-        "distribution:components/flex-fields-flex-alpine-load-gate-3MLBBZ7S.js",
+        "distribution:components/flex-fields-flex-alpine-load-gate-TBLYAMGC.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
         "distribution:components/flex-fields-flex-text-input-caret-5WBJDQLJ.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
@@ -5652,22 +5879,22 @@
         "distribution:components/flex-fields-overlay-backdrop-3MNXNS2X.js",
         "distribution:components/flex-fields-overlay-picker-lifetime-LW42B3HX.js",
         "distribution:components/flex-fields-overlay-scrollbar-IQF2C74O.js",
-        "distribution:components/flex-fields-runtime-alpine-control-configurations-RUPQ5BOD.js",
-        "distribution:components/flex-fields-runtime-alpine-factory-contract-3RU7K7E6.js",
+        "distribution:components/flex-fields-runtime-alpine-control-configurations-LXNG63F3.js",
+        "distribution:components/flex-fields-runtime-alpine-factory-contract-IGW6NESU.js",
         "distribution:components/flex-fields-runtime-alpine-owner-data-KGASJP7X.js",
-        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-2B6V6YGX.js",
-        "distribution:components/flex-fields-runtime-assets-asset-link-store-CTH4THYP.js",
-        "distribution:components/flex-fields-runtime-assets-asset-url-LFOCIXUG.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-alpine-runtime-readiness-X4CLD3GI.js",
+        "distribution:components/flex-fields-runtime-assets-asset-link-store-YBJR3YJY.js",
+        "distribution:components/flex-fields-runtime-assets-asset-url-YOOUM4WN.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js",
         "distribution:components/flex-fields-search-normalize-WCBTD3TJ.js",
         "distribution:components/flex-fields-select-async-request-coordinator-M2LTV7A2.js",
         "distribution:components/flex-fields-select-configuration-rendered-portal-5QFCYY3C.js",
         "distribution:components/flex-fields-select-menu-NYMR53KH.js",
         "distribution:components/flex-fields-select-options-catalog-presentation-SP2OO3SY.js",
-        "distribution:components/flex-fields-select-trigger-QFYXJ7QO.js",
+        "distribution:components/flex-fields-select-trigger-2CMLESBE.js",
         "distribution:components/flex-fields-shared-74RAJKEW.js",
         "distribution:components/flex-fields-teleported-menu-position-IZGK2RFU.js",
         "distribution:components/flex-fields-theme-utils-NVH3CBRX.js"
@@ -5691,10 +5918,10 @@
       "chunks": [
         "distribution:components/flex-verification-code.js",
         "distribution:components/flex-fields-runtime-alpine-owned-watch-SBKX7D3X.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": null,
       "kind": "styles-only",
@@ -5713,10 +5940,10 @@
       "chunks": [
         "distribution:components/video-field.js",
         "distribution:components/flex-fields-flex-dropdown-coordinator-PX45RHEK.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/video-field.js",
       "kind": "full",
@@ -5742,18 +5969,18 @@
         "distribution:components/flex-fields-media-capture-device-session-KOXEXUQO.js",
         "distribution:components/flex-fields-media-capture-photo-43CV7OJR.js",
         "distribution:components/flex-fields-media-lifecycle-owner-KLOZQRQC.js",
-        "distribution:components/flex-fields-media-upload-form-processing-SZXAAXTS.js",
+        "distribution:components/flex-fields-media-upload-form-processing-RX6CUJXF.js",
         "distribution:components/flex-fields-media-upload-livewire-upload-MVRTQIPC.js",
         "distribution:components/flex-fields-media-upload-submit-barrier-C7QKD4L2.js",
         "distribution:components/flex-fields-runtime-lifecycle-callback-effects-2JDMHD5R.js",
         "distribution:components/flex-fields-runtime-lifecycle-effect-errors-ANGODKWZ.js",
         "distribution:components/voice-note-recorder-field.js",
-        "distribution:components/flex-fields-audio-PUVD7B3D.js",
+        "distribution:components/flex-fields-audio-Y4CM5XNW.js",
         "distribution:components/flex-fields-audio-load-buffer-Q6Y7Y2IF.js",
         "distribution:components/flex-fields-media-lifecycle-native-operation-72ZTRVCE.js",
         "distribution:components/flex-fields-merge-alpine-component-data-QM7C5ZRT.js",
-        "distribution:components/flex-fields-runtime-filament-activation-mutation-KPJKTX57.js",
-        "distribution:components/flex-fields-runtime-runtime-state-VZGYYX34.js"
+        "distribution:components/flex-fields-runtime-filament-activation-mutation-LVU6P3SC.js",
+        "distribution:components/flex-fields-runtime-runtime-state-2MQWA37L.js"
       ],
       "entry": "distribution:components/voice-note-recorder-field.js",
       "kind": "full",

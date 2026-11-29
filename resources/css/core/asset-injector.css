@@ -277,3 +277,47 @@ html.dark .fff-flex-fields-assets-skeleton::before,
 .fi-modal.fff-flex-fields-assets-pending .fi-modal-window[data-fff-loading-presentation="lightbox"] { position:fixed; inset:0; width:100%; max-width:none; height:100dvh; margin:0; padding:0; border-radius:0; background:transparent; }
 .fi-modal .fff-flex-fields-assets-skeleton--lightbox { position:fixed; inset:0; border-radius:0; padding:0; background:transparent; }
 .fi-modal .fff-flex-fields-assets-skeleton--lightbox::before { display:none; }
+
+.fi-modal.fff-flex-fields-assets-pending > .fi-modal-window-ctn:has(> [data-fff-loading-presentation="spinner"]) {
+    padding: 0;
+}
+
+.fi-modal.fff-flex-fields-assets-pending > .fi-modal-window-ctn > .fi-modal-window[data-fff-loading-presentation="spinner"] {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+}
+
+.fi-modal .fff-flex-fields-assets-skeleton--spinner {
+    align-items: center;
+    justify-content: center;
+    color: #52525b;
+}
+
+.dark .fff-flex-fields-assets-skeleton--spinner { color: #d4d4d8; }
+.fi-modal .fff-flex-fields-assets-skeleton--spinner::before { display: none; }
+
+.fi-modal.fff-flex-fields-assets-pending:not(.fff-flex-fields-assets-failed) .fff-flex-fields-assets-skeleton--spinner::after {
+    content: '';
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid color-mix(in srgb, currentColor 22%, transparent);
+    border-inline-start-color: currentColor;
+    border-radius: 50%;
+    animation: fff-flex-fields-assets-spin 0.75s linear infinite;
+}
+
+@keyframes fff-flex-fields-assets-spin {
+    to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fi-modal.fff-flex-fields-assets-pending:not(.fff-flex-fields-assets-failed) .fff-flex-fields-assets-skeleton--spinner::after {
+        animation: none;
+    }
+}

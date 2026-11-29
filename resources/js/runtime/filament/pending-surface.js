@@ -67,8 +67,9 @@ export function createPendingSurface({ document, window, injectorHooks, resolveP
         overlay.className = ASSETS_SKELETON_CLASS
         overlay.setAttribute('aria-hidden', 'true')
 
-        if (host.getAttribute?.('data-fff-loading-presentation') === 'lightbox') {
-            overlay.classList.add('fff-flex-fields-assets-skeleton--lightbox')
+        const presentation = host.getAttribute?.('data-fff-loading-presentation')
+        if (presentation === 'lightbox' || presentation === 'spinner') {
+            overlay.classList.add(`fff-flex-fields-assets-skeleton--${presentation}`)
             host.appendChild(overlay)
             return
         }

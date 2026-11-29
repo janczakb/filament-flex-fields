@@ -186,11 +186,19 @@
                 "pages": [
                   "docs/flexfileupload-and-fleximageupload",
                   "docs/file-upload-storage-and-validation",
+                  "docs/file-upload-s3",
+                  "docs/file-upload-resumable-uploads",
                   "docs/file-upload-models-and-migration",
                   "docs/file-upload-gallery-recipe",
+                  "docs/file-upload-media-studio",
                   "docs/file-upload-resource-recipe",
                   "docs/file-upload-gallery-api",
                   "docs/file-upload-images-and-sources",
+                  "docs/file-upload-image-editor",
+                  "docs/file-upload-annotations",
+                  "docs/file-upload-ai-image-editor",
+                  "docs/file-upload-avatar-gallery",
+                  "docs/file-upload-avatar-collections",
                   "docs/file-upload-metadata",
                   "docs/file-upload-events-and-recovery",
                   "docs/file-upload-api"
@@ -429,6 +437,15 @@
               "docs/extensions/diagnostics",
               "docs/extensions/troubleshooting"
             ]
+          }
+        ]
+      },
+      {
+        "tab": "FLEX Family",
+        "groups": [
+          {
+            "group": "The FLEX family",
+            "pages": ["docs/flex-family"]
           }
         ]
       },

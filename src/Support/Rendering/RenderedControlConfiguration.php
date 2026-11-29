@@ -16,7 +16,7 @@ final readonly class RenderedControlConfiguration
     /** @param array<string, mixed> $options */
     public function __construct(public string $component, public array $options)
     {
-        if (! in_array($component, ['flex-textarea', 'select-catalog', 'phone-catalog', 'select-configuration'], true) || array_intersect(['statePath', 'initialState', 'configurationId'], array_keys($options)) !== []) {
+        if (! in_array($component, ['flex-textarea', 'select-catalog', 'phone-catalog', 'select-configuration', 'upload-presentation', 'upload-transport', 'upload-row', 'upload-gallery'], true) || array_intersect(['statePath', 'initialState', 'configurationId'], array_keys($options)) !== []) {
             throw new InvalidArgumentException('Expected owner-independent control presentation options.');
         }
         $this->json = json_encode(['format' => 1, 'kind' => 'control-configuration', 'component' => $component, 'options' => $options],

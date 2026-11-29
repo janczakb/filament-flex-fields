@@ -9,7 +9,7 @@ export function bindFormProcessing({ owner, component, pond, message }) {
     }
     component.dispatchFormEvent = filtered
     const refresh = () => {
-        const active = pond.getFiles().some(file => [3, 9].includes(file.status))
+        const active = !!pond.isAdmitting || pond.getFiles().some(file => [3, 9].includes(file.status))
         if (active === processing) return
         processing = active
         dispatch.call(component, active ? 'form-processing-started' : 'form-processing-finished', { message })

@@ -9,11 +9,12 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
 
-it('moves file from temp to final destination on submit via dehydrate', function () {
+it('moves file from temp to final destination on submit via dehydrate', function (string $transport) {
     Storage::fake('public');
 
     TestableTranslatableForm::$formSchema = [
         FlexFileUpload::make('attachment')
+            ->uploadTransport($transport)
             ->disk('public')
             ->directory('test-uploads'),
     ];
@@ -42,4 +43,4 @@ it('moves file from temp to final destination on submit via dehydrate', function
 
     // Upewnijmy się że plik znajduje się we właściwym katalogu
     Storage::disk('public')->assertExists($storedPath);
-});
+})->with(['native', 'livewire']);

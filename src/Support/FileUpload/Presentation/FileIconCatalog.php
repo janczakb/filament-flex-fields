@@ -39,14 +39,20 @@ final class FileIconCatalog
         return self::EXTENSIONS[strtolower(ltrim($extension, '.'))] ?? 'attachment';
     }
 
-    /** @return array{urls: array<string, string>, extensions: array<string, string>, mimeTypes: array<string, string>, mimePrefixes: array<string, string>} */
-    public static function configuration(): array
+    /** @return array{urls: array<string, string>, extensions: array<string, string>, mimeTypes: array<string, string>, mimePrefixes: array<string, string>, baseUrl?: string} */
+    public static function configuration(bool $compact = false): array
     {
         $urls = [];
         foreach (['attachment', 'document', 'page', 'sheet', 'presentation', 'report', 'image', 'audio', 'video', 'code', 'html', 'figma', 'sketch'] as $kind) {
             $urls[$kind] = PublishedResourceUrl::for('flex-file-upload', 'file-icons', 'color-'.$kind.'.svg');
         }
 
-        return ['urls' => $urls, 'extensions' => self::EXTENSIONS, 'mimeTypes' => self::MIME_TYPES, 'mimePrefixes' => self::MIME_PREFIXES];
+        $config = ['urls' => $urls, 'extensions' => self::EXTENSIONS, 'mimeTypes' => self::MIME_TYPES, 'mimePrefixes' => self::MIME_PREFIXES];
+        if ($compact) {
+            $config['baseUrl'] = substr($urls['attachment'], 0, strrpos($urls['attachment'], '/') + 1);
+            $config['urls'] = array_map(basename(...), $urls);
+        }
+
+        return $config;
     }
 }

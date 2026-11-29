@@ -1,6 +1,6 @@
 import { isAbsoluteAssetUrl, resolveAssetUrl } from './asset-url.js'
 import { factoryIdentity } from '../alpine/factory-contract.js'
-import { getRuntimeState } from '../runtime-state.js'
+import { getRuntimeState, metadataDocument } from '../runtime-state.js'
 
 const baseIndependentPlans = new WeakSet()
 
@@ -158,7 +158,8 @@ function dictionaryFor(document) {
 
 export function readReferencedPlan(batch, baseURI) {
     if (!batch?.hasAttribute?.('data-fff-plan-id')) return null
-    return dictionaryFor(batch.ownerDocument ?? globalThis.document).read(batch, baseURI)
+    const document = metadataDocument(batch)
+    return dictionaryFor(document).read(batch, baseURI ?? (document !== batch.ownerDocument ? document.baseURI : undefined))
 }
 
 /** Admit response-local definitions before native morph starts. No owner activation,

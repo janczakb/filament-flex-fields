@@ -148,6 +148,17 @@ final class SpatieUploadBridge
         return app(SpatieMediaUrls::class)->forMedia($media, $intent->policy->visibility ?? 'private', now()->addMinutes(5), $name, ['field' => $field->getName()]);
     }
 
+    /** @return resource Caller closes this freshly authorized original stream. */
+    public function readOriginal(FlexSpatieMediaLibraryFileUpload $field, string $uuid): mixed
+    {
+        $this->readInteraction($field, $uuid);
+        $media = $this->find($field, $uuid) ?? throw new MediaFailure('denied', 'Media ownership could not be proven.');
+        $receipt = $this->receipt($media);
+        $this->media->authorize('ai-edit', $this->readIntent($field, $media), $receipt);
+
+        return $this->registry->adapter('spatie')->read($receipt);
+    }
+
     /** @return array{name: string, size: int, type: string, url: ?string, openableUrl: ?string, downloadableUrl: ?string}|null */
     public function payload(FlexSpatieMediaLibraryFileUpload $field, string $uuid): ?array
     {

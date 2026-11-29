@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Bjanczak\FilamentFlexFields\Filament\Forms\Components\Concerns;
 
+use Bjanczak\FilamentFlexFields\Filament\Forms\Components\Concerns\FlexFileUpload\FlexFileUploadAnnotations;
 use Bjanczak\FilamentFlexFields\Filament\Forms\Components\Concerns\FlexFileUpload\FlexFileUploadAvatar;
+use Bjanczak\FilamentFlexFields\Filament\Forms\Components\Concerns\FlexFileUpload\FlexFileUploadAvatarGallery;
 use Bjanczak\FilamentFlexFields\Filament\Forms\Components\Concerns\FlexFileUpload\FlexFileUploadDisplay;
 use Bjanczak\FilamentFlexFields\Filament\Forms\Components\Concerns\FlexFileUpload\FlexFileUploadEditorial;
 use Bjanczak\FilamentFlexFields\Filament\Forms\Components\Concerns\FlexFileUpload\FlexFileUploadFileClick;
@@ -21,7 +23,9 @@ use Filament\Forms\Components\BaseFileUpload;
  */
 trait InteractsWithFlexFileUpload
 {
+    use FlexFileUploadAnnotations;
     use FlexFileUploadAvatar;
+    use FlexFileUploadAvatarGallery;
     use FlexFileUploadDisplay;
     use FlexFileUploadEditorial;
     use FlexFileUploadFileClick;

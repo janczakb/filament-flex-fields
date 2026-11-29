@@ -12,6 +12,8 @@ use Bjanczak\FilamentFlexFields\Support\Schema\Configuration\BuiltinConfiguratio
 use Filament\FontProviders\GoogleFontProvider;
 use Filament\Panel;
 use Illuminate\Support\Facades\Blade;
+use Bjanczak\FilamentFlexFields\Tests\Support\TestableInitialSchemaForm;
+use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Validator;
 
 it('ships a bounded unique catalog including Noto and supported variants', function () {
@@ -49,6 +51,7 @@ it('supports literal filters and actual available weight fallback', function () 
 
 it('rejects forged stored state instead of persisting metadata or a resource URL', function () {
     $field = FontSelect::make('font')->label('Font')->fonts(['google:inter'])->required();
+    Schema::make(new TestableInitialSchemaForm)->components([$field])->getComponents();
     foreach ([null, 'google:roboto', 'Inter', 'https://fonts.google.com', ['value' => 'google:inter']] as $value) {
         expect(Validator::make(['font' => $value], ['font' => $field->getValidationRules()])->fails())->toBeTrue();
     }
@@ -57,6 +60,7 @@ it('rejects forged stored state instead of persisting metadata or a resource URL
 
 it('allows optional empty state but still rejects wrong scalar shapes', function () {
     $field = FontSelect::make('font');
+    Schema::make(new TestableInitialSchemaForm)->components([$field])->getComponents();
     foreach ([null, ''] as $value) {
         expect(Validator::make(['font' => $value], ['font' => $field->getValidationRules()])->passes())->toBeTrue();
     }

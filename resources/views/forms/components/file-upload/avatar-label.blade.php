@@ -3,6 +3,7 @@
         <img class="fff-flex-file-upload__default-avatar" src="{{ $avatarPlaceholder->url }}" alt="{{ $avatarPlaceholder->alt }}"
             style="object-fit: {{ $avatarPlaceholder->fit }}" referrerpolicy="{{ $avatarPlaceholder->referrerPolicy }}"
             x-init="if ($el.complete && !$el.naturalWidth) { $el.hidden = true; $el.nextElementSibling.hidden = false }"
+            x-on:load="$el.hidden = false; $el.nextElementSibling.hidden = true"
             x-on:error="$el.hidden = true; $el.nextElementSibling.hidden = false" />
         <span hidden><x-filament::icon icon="hugeicons-image-02" /></span>
     @else

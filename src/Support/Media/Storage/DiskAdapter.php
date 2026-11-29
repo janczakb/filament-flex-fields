@@ -11,6 +11,7 @@ use Bjanczak\FilamentFlexFields\Support\Media\Data\MediaWrite;
 use Bjanczak\FilamentFlexFields\Support\Media\Runtime\MediaDefaults;
 use Bjanczak\FilamentFlexFields\Support\Media\Sources\PreparedMedia;
 use DateTimeInterface;
+use Illuminate\Filesystem\AwsS3V3Adapter;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -84,7 +85,16 @@ final class DiskAdapter implements MediaAdapter
     public function commit(MediaReceipt $receipt, MediaWrite $intent): void
     {
         $visibility = ($intent->policy ?? $this->defaults->policy())->visibility;
-        if (Storage::disk($receipt->disk)->setVisibility($receipt->path, $visibility) === false) {
+        $disk = Storage::disk($receipt->disk);
+        if ($disk instanceof AwsS3V3Adapter && ($disk->getConfig()['options']['ACL'] ?? null) === 'bucket-owner-full-control') {
+            // Bucket Owner Enforced permits this ACL on writes and rejects separate PutObjectAcl calls.
+            if ($visibility !== 'private') {
+                throw new MediaFailure('publication_failed', 'An owner-only S3 disk requires private media visibility.');
+            }
+
+            return;
+        }
+        if ($disk->setVisibility($receipt->path, $visibility) === false) {
             throw new MediaFailure('publication_failed', 'Unable to apply media visibility.');
         }
     }

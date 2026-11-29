@@ -8,10 +8,12 @@ use Bjanczak\FilamentFlexFields\Support\Components\ComponentDefinition;
 use Bjanczak\FilamentFlexFields\Support\Components\ComponentKind;
 use Bjanczak\FilamentFlexFields\Support\Components\ComponentRegistry;
 use Bjanczak\FilamentFlexFields\Support\Components\PublishedResource;
+use Bjanczak\FilamentFlexFields\Support\FileUpload\Avatar\FlexAvatarAssets;
 use Filament\Support\Assets\AssetManager;
 use Filament\Support\Assets\Js;
 use Filament\Support\Facades\FilamentAsset;
 use Illuminate\Filesystem\Filesystem;
+use UseFlex\Avatars\Catalog;
 
 beforeEach(function (): void {
     $this->publicationRoot = sys_get_temp_dir().'/fff-publication-'.bin2hex(random_bytes(8));
@@ -40,6 +42,23 @@ it('publishes atomically and leaves an identical publication unchanged', functio
         ->and($this->publisher->publish($this->publicationRoot.'/public'))->toBe(['copied' => 0, 'unchanged' => 1])
         ->and(file_get_contents($this->publicationRoot.'/public/filament-flex-fields-assets/fixture/first.json'))->toBe('{"value":1}')
         ->and(glob($this->publicationRoot.'/public/filament-flex-fields-assets/fixture/.fff-publish-*'))->toBe([]);
+});
+
+it('publishes the Composer avatar catalogue images separately from the core distribution', function (): void {
+    config(['filament.assets_path' => 'custom/assets']);
+    $entry = dirname(__DIR__, 3).'/resources/dist/components/flex-file-upload.js';
+    FilamentAsset::register([Js::make('core-fixture', $entry)], FilamentFlexFieldsPlugin::PACKAGE_NAME);
+    $root = $this->publicationRoot.'/public';
+    $this->publisher->publish($root);
+
+    $avatar = (new Catalog)->find('animals/bear');
+    $release = FlexAvatarAssets::publicDirectory();
+    $directory = $root.'/'.$release;
+    expect($release)->toStartWith('custom/assets/filament-flex-fields-assets/avatars/')
+        ->and(file_get_contents($directory.'/'.$avatar['preview']))->toBe(file_get_contents(Catalog::assetsPath().'/'.$avatar['preview']))
+        ->and(file_get_contents($directory.'/'.$avatar['image']))->toBe(file_get_contents(Catalog::assetsPath().'/'.$avatar['image']))
+        ->and($this->publicationFiles->allFiles($directory))->toHaveCount(192)
+        ->and($this->publisher->publish($root)['copied'])->toBe(0);
 });
 
 it('repairs corrupt destination contents despite unchanged size and timestamp', function (): void {

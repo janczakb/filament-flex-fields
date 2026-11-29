@@ -16,7 +16,7 @@ return new ComponentDefinition(
     stylesFrom: ['camera-surface', 'flex-text-input'],
     entry: 'flex-file-upload',
     uses: ['media-os'],
-    capabilities: ['sources' => ['segment-control'], 'metadata-translations' => ['translatable-fields']],
+    capabilities: ['sources' => ['segment-control'], 'metadata-translations' => ['translatable-fields'], 'avatar' => ['avatar-upload'], 'avatar-gallery' => ['avatar-gallery']],
     publications: [new PublishedResource('file-icons', 'resources/dist/assets/file-upload/icons', 'filament-flex-fields-assets/file-upload/icons')],
     guidance: new ComponentGuidance(
         summary: 'Configure file upload presentation while keeping record and storage ownership explicit.',

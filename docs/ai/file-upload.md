@@ -25,6 +25,10 @@ version. The component discovery report is not a complete upload API listing.
 | --- | --- |
 | Method groups, defaults and inherited options | [Upload API](/docs/file-upload-api) |
 | Disks, filenames, sizes and allowed content | [Storage and validation](/docs/file-upload-storage-and-validation) |
+| Private S3 storage, queued previews or direct Multipart transfers | [Amazon S3 storage and Multipart](/docs/file-upload-s3) |
+| Custom uploader with local chunk sessions and tus | [Resumable chunk uploads](/docs/file-upload-resumable-uploads) |
+| Optional avatar galleries, local DiceBear and custom image providers | [Avatar galleries](/docs/file-upload-avatar-gallery) |
+| Optional Studio workspace, versioned references and shared editor picker | [FLEX Media Studio integration](/docs/file-upload-media-studio) |
 | Image sources, editor, conversions and previews | [Images and sources](/docs/file-upload-images-and-sources) |
 | Alt text, captions, tags and locales | [Metadata](/docs/file-upload-metadata) |
 | Existing models and older upload data | [Models and migration](/docs/file-upload-models-and-migration) |

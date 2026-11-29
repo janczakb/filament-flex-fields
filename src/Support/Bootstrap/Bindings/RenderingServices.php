@@ -8,6 +8,7 @@ use Bjanczak\FilamentFlexFields\Support\Assets\Rendering\AssetPlanDictionary;
 use Bjanczak\FilamentFlexFields\Support\Assets\Rendering\LivewireRenderState;
 use Bjanczak\FilamentFlexFields\Support\Assets\Rendering\ResolvedAssetPlan;
 use Bjanczak\FilamentFlexFields\Support\Assets\Rendering\RuntimeRenderContext;
+use Bjanczak\FilamentFlexFields\Support\FileUpload\Presentation\UploadRenderTransport;
 use Bjanczak\FilamentFlexFields\Support\Rendering\BladePresentation;
 use Bjanczak\FilamentFlexFields\Support\Rendering\CatalogPayloadTransport;
 use Bjanczak\FilamentFlexFields\Support\Rendering\ControlConfigurationDictionary;
@@ -26,6 +27,7 @@ final class RenderingServices
         $app->scoped(AssetPlanDictionary::class);
         $app->scoped(ResolvedAssetPlan::class);
         $app->scoped(RenderedSelectMenu::class);
+        $app->scoped(UploadRenderTransport::class);
         $app->scoped(NativeFieldWrapper::class);
         $app->scoped(BladePresentation::class);
         $app->scoped(ControlConfigurationDictionary::class);

@@ -139,7 +139,7 @@ it('renders upload source tabs and panels when optional sources are enabled', fu
         ->toContain('webcamMirrored')
         ->toContain('webcamGrid')
         ->toContain('fff-segment-track')
-        ->toContain('callSchemaComponentMethod');
+        ->toContain('data-fff-native-upload-config', 'schemaComponentKey');
 
     expect(substr_count($html, '<div'))
         ->toBe(substr_count($html, '</div>'));

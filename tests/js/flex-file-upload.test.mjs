@@ -14,6 +14,7 @@ test('file icons use the shared MIME mapping and safe declared fallback URLs', (
     assert.equal(fileIconUrl({ extension: 'bin', type: 'IMAGE/PNG; charset=binary' }, catalog), '/icons/image.svg')
     assert.equal(fileIconUrl({ extension: '../../outside' }, catalog), '/icons/attachment.svg')
     assert.equal(fileIconUrl({}, {}), null)
+    assert.equal(fileIconUrl({ type: 'application/pdf' }, { ...catalog, baseUrl: '/release/file-icons/', urls: { document: 'document.svg', attachment: 'attachment.svg' } }), '/release/file-icons/document.svg')
 })
 
 test('native files retain their full extension for the artwork catalog', () => {

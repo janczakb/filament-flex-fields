@@ -5,6 +5,8 @@ declare(strict_types=1);
 use Bjanczak\FilamentFlexFields\Filament\Forms\Components\CountryField;
 use Bjanczak\FilamentFlexFields\Support\Countries;
 use Bjanczak\FilamentFlexFields\Support\Playground\CountryFieldPlayground;
+use Bjanczak\FilamentFlexFields\Tests\Support\TestableInitialSchemaForm;
+use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Validator;
 
 it('exposes country field configuration api', function () {
@@ -95,12 +97,14 @@ it('sorts preferred country first when browser locale sort is enabled', function
 
 it('uses native required validation', function () {
     $field = CountryField::make('country')->required();
+    Schema::make(new TestableInitialSchemaForm)->components([$field])->getComponents();
     expect($field->getRequiredValidationRule())->toBe('required')
         ->and($field->getValidationRules())->toContain('required');
 });
 
 it('requires a country when the field is required', function () {
     $field = CountryField::make('country')->required();
+    Schema::make(new TestableInitialSchemaForm)->components([$field])->getComponents();
     $validator = Validator::make(
         ['country' => null], ['country' => $field->getValidationRules()],
     );
@@ -112,6 +116,8 @@ it('rejects countries outside the allowed list', function () {
     $field = CountryField::make('country')
         ->countries(['PL', 'US'])
         ->label('Country');
+
+    Schema::make(new TestableInitialSchemaForm)->components([$field])->getComponents();
 
     $rule = collect($field->getValidationRules())->first(fn (mixed $rule): bool => $rule instanceof Closure);
 

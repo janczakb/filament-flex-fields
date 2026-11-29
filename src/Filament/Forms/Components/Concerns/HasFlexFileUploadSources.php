@@ -10,6 +10,8 @@ use Bjanczak\FilamentFlexFields\Support\FileUpload\FileUploadImportException;
 use Bjanczak\FilamentFlexFields\Support\FileUpload\FileUploadRemoteImporter;
 use Bjanczak\FilamentFlexFields\Support\FileUpload\Media\UploadAdmission;
 use Closure;
+use Filament\Actions\Action;
+use LogicException;
 use Filament\Forms\Components\BaseFileUpload;
 use Filament\Support\Components\Attributes\ExposedLivewireMethod;
 use Illuminate\Support\Facades\URL;
@@ -26,6 +28,62 @@ use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
  */
 trait HasFlexFileUploadSources
 {
+    /** @var list<string> */
+    protected array $uploadSourceActionNames = [];
+
+    protected bool|Closure $fileUploadSourceEnabled = true;
+
+    protected string|Closure|null $fileUploadSourceLabel = null;
+
+    public function fileUploadSourceLabel(string|Closure|null $label): static
+    {
+        $this->fileUploadSourceLabel = $label;
+
+        return $this;
+    }
+
+    public function getFileUploadSourceLabel(): string
+    {
+        return $this->evaluate($this->fileUploadSourceLabel)
+            ?? __('filament-flex-fields::default.file_upload.visual.select');
+    }
+
+    /** Add optional library/provider actions alongside the native file upload button. */
+    public function sourceActions(array $actions): static
+    {
+        foreach ($actions as $action) {
+            if (! $action instanceof Action || in_array($action->getName(), $this->uploadSourceActionNames, true)) {
+                throw new LogicException('Upload source actions require unique Filament Action names.');
+            }
+            $this->uploadSourceActionNames[] = $action->getName();
+            $this->registerActions([$action]);
+        }
+
+        return $this;
+    }
+
+    public function getUploadSourceActions(): array
+    {
+        return array_values(array_filter(array_map(
+            fn (string $name): ?Action => $this->getAction($name),
+            $this->uploadSourceActionNames,
+        ), fn (?Action $action): bool => $action !== null && $action->isVisible()));
+    }
+
+    public function fileUploadSourceEnabled(bool|Closure $enabled = true): static
+    {
+        $this->fileUploadSourceEnabled = $enabled;
+
+        return $this;
+    }
+
+    public function isFileUploadSourceEnabled(): bool
+    {
+        return ! $this->isDisabled() && (bool) $this->evaluate($this->fileUploadSourceEnabled);
+    }
+
+
+
     protected bool|Closure $flexAllowUrlUpload = false;
 
     protected bool|Closure $flexAllowWebcamUpload = false;

@@ -929,7 +929,7 @@ $livewire = Livewire::test(UploadMediaProbeForm::class);
 $field = $livewire->instance()->getSchema('form')->getComponent('attachment');
 $payload = $field->importUploadedFileFromUrl('https://upload.example.test/image.png');
 uploadCheck(($field->getRawState() ?? []) === [], 'Validated remote staging must not mutate native field state before commit.');
-uploadCheck($field->getMaxParallelUploads() === 3 && str_contains($livewire->html(false), 'maxParallelUploads: 3'), 'Configured concurrency must reach the native FilePond transport.');
+uploadCheck($field->getMaxParallelUploads() === 3 && preg_match('/"maxParallelUploads"\\s*:\\s*3(?:,|})/', html_entity_decode($livewire->html(false), ENT_QUOTES | ENT_HTML5)) === 1, 'Configured concurrency must reach the native FilePond transport.');
 $field->minImageDimensions(64, 48);
 try {
     $field->commitAlternateSourceStagingUpload($payload['stagingFilename']);

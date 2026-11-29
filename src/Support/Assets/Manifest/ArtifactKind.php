@@ -31,7 +31,7 @@ enum ArtifactKind: string
             self::Image => ['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif', 'svg'],
             self::Audio => ['mp3', 'wav', 'ogg', 'm4a', 'aac', 'flac'],
             self::Video => ['mp4', 'webm', 'mov'],
-            self::Data => ['json'],
+            self::Data => ['json', 'pdf'],
             self::Binary => ['bin', 'onnx'],
         };
     }

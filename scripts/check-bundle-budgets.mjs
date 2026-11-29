@@ -54,7 +54,7 @@ const JS_BUDGETS = {
     'flex-rich-editor-youtube-extension.js': { rawKb: 10, gzipKb: 4 },
     'flex-date-time-field.js': { rawKb: 48, gzipKb: 13 },
     // File Upload owns multiple upload sources and media actions; keep bounded headroom for its entry.
-    'flex-file-upload.js': { rawKb: 32, gzipKb: 10.5 },
+    'flex-file-upload.js': { rawKb: 32, gzipKb: 11.1 },
     'flex-slider.js': { rawKb: 38, gzipKb: 13 },
     'icon-picker-field.js': { rawKb: 35, gzipKb: 9.2 },
     'select-field.js': { rawKb: 56, gzipKb: 14 },

@@ -1,7 +1,14 @@
 @if ($presentation->layout === \Bjanczak\FilamentFlexFields\Support\FileUpload\Presentation\UploadLayout::Grid)
     @include('filament-flex-fields::forms.components.file-upload.tile')
 @else
-<div class="fff-flex-file-upload__card" @if ($client) x-bind:class="{ 'is-failed': file.failed, 'is-leaving': !!file.leaving }" x-bind:data-fff-upload-id="file.id" @else data-fff-upload-id="{{ $file['id'] }}" @endif>
+<div class="fff-flex-file-upload__card" @if ($client) x-bind:class="{ 'is-failed': file.failed, 'is-leaving': !!file.leaving }" x-bind:data-fff-upload-id="file.id"
+    @if ($isReorderable() && ! $isDisabled)
+        x-bind:tabindex="listUsesMenu(file) ? 0 : null"
+        x-bind:data-fff-sort-row="listUsesMenu(file) ? '' : null"
+        x-bind:aria-keyshortcuts="listUsesMenu(file) ? 'ArrowUp ArrowDown ArrowLeft ArrowRight' : null"
+        x-bind:aria-label="listUsesMenu(file) ? file.name : null"
+    @endif
+    @else data-fff-upload-id="{{ $file['id'] }}" @endif>
     @if (($field->hasUploadedFileClick() || $field->shouldPreviewFileOnClick()))
         <button type="button" class="fff-flex-file-upload__file-content fff-flex-file-upload__file-trigger"
             @if ($client) x-on:click="activateUploadedFile(file)" x-bind:disabled="isDisabled || !file.complete || file.failed || !!file.leaving || !!fileClickPending[file.pondId] || viewerPendingId === file.pondId || (fileClickPreview && !file.preview)" x-bind:aria-busy="!!fileClickPending[file.pondId] || viewerPendingId === file.pondId" @else disabled @endif>

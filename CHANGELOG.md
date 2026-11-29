@@ -5,6 +5,42 @@ All notable changes to `filament-flex-fields` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [4.1.0] - 2026-11-29
+
+### Added
+
+- **Avatar galleries** — choose an avatar from 96 FLEX AVIF images across five collections, optional DiceBear styles or your own image catalogue. The field loads previews on demand and sends the selected image through the configured upload and conversion pipeline. [Avatar gallery setup](https://flex-fields.bjanczak.com/docs/file-upload-avatar-gallery)
+- **AI image editing** — enter a prompt, add reference images when the model supports them, and compare private drafts before choosing which edit to save. Supports Laravel AI SDK providers, a separate fal.ai connection, optional queued generation and a standalone Filament action. [AI image editor](https://flex-fields.bjanczak.com/docs/file-upload-ai-image-editor)
+- **FLEX Media Studio integration** — upload from FLEX FileUpload into a configured Studio workspace or reuse an existing asset by reference. Add the same library to FlexRichEditor with Studio's editor plugin. Configure file types, folder scopes, upload permissions and rendition presets per field. [Integration guide](https://flex-fields.bjanczak.com/docs/file-upload-media-studio)
+- **Resumable uploads** — opt into local tus resumable uploads or S3 Multipart with PHP-configured policies, bounded concurrency, and cleanup for abandoned sessions. [Resumable uploads](https://flex-fields.bjanczak.com/docs/file-upload-resumable-uploads)
+- **Custom avatar placeholders** — use a local image, Gravatar or an application URL provider without creating a stored file or media record.
+
+### Changed
+
+- **Rebuilt avatar upload** — choose an image, zoom and drag to frame it inline, then save the crop. The field shows upload progress, retry and confirmation states with stable dimensions during the transition. [Avatar upload](https://flex-fields.bjanczak.com/docs/file-upload-images-and-sources)
+- **Upload transport** — FLEX upload fields use a lightweight transfer collection over Livewire. Manual uploads, progress, retries, cancellation and shared transfer limits remain available. Cropper.js loads when the editor opens.
+
+- **FLEX Canvas for images and PDFs** — open the same annotation workspace from a file action or a standalone Filament action. The workspace resolves the npm `latest` release on demand and uses that release's styles, fonts and PDF worker. Annotation layers remain in application storage.
+
+- **Annotation drawing and text tools** — point or whole-stroke ink erasing, brush-size cursors, PDF text highlights attached to selected text, inline text/callout editing and independent line/polygon control points. Search results use a floating bar without narrowing the document. Ink gestures finish reliably and undo as complete operations.
+
+- **Annotation translations** — localize the image and PDF actions and their status messages across all bundled languages.
+- **Annotation interaction** — standard pointer cursors, note/pin hover previews, editable numbered-pin messages and dragging existing objects while drawing tools remain active. Added cloudy polygons with bounded outline geometry and contextual controls.
+- **Annotation line controls** — independent start/end markers, visual previews, stroke/fill styling and per-instance allowed endings; joined page navigation without native number spinners and consistent Hugeicons zoom controls.
+- **Image annotation notes** — configurable marker icons and colors, anchored note popups, drag-to-move and outside-click deselection. Draft text stays in the annotation layer until Save annotations. Image/PDF preparation uses a stable skeleton and preserves the original file.
+- **Background preview requests** — pending conversions share bounded status requests within each Livewire component, preserving per-field permissions, stopping when idle and discarding stale attachment responses.
+- **Upload render payload** — reuse identical presentation settings and stock row templates within each response, preserving independent attachment state, custom-view fallbacks and per-field asset ownership.
+- **Avatar gallery previews** — retain skeletons until each visible image has decoded, then fade into the image without changing tile size. Failed previews can be retried and stale results are discarded after closing.
+- **Upload list actions** — keep actions in one stable row on narrow and wide fields, including retry, cancellation and removal.
+- **FLEX Family documentation** — find Media Studio alongside the other FLEX packages and follow the setup guide for choosing or uploading assets from FLEX Fields.
+- **Upload documentation** — dedicated guides for avatar galleries, image editing and the optional resumable upload/S3 Multipart integration API.
+
+### Fixed
+
+- **Filament 5.12 compatibility** — validate calculated text inputs against server-computed values while preserving the configured persistence type.
+
 ## [4.0.16] - 2026-11-03
 
 ### Added

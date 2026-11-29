@@ -27,6 +27,8 @@
                     @include('filament-flex-fields::forms.components.file-upload.actions', ['actionGroup' => 'primary'])
                     <button type="button" class="fff-flex-file-upload__action" x-show="file.uploading" x-on:click="fileAction(file.pondId, 'cancel')" x-bind:disabled="isDisabled" aria-label="{{ __('filament-flex-fields::default.file_upload.visual.cancel') }}"><x-filament::icon icon="hugeicons-multiplication-sign" /></button>
                 </div>
+            @elseif (! $client && $field->getGridActions() === 'menu' && $storedSecondaryActions > 0)
+                @include('filament-flex-fields::forms.components.file-upload.menu-placeholder')
             @else
                 @include('filament-flex-fields::forms.components.file-upload.actions', ['actionGroup' => 'primary'])
             @endif

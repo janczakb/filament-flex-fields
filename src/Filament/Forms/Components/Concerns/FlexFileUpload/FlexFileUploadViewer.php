@@ -7,6 +7,7 @@ namespace Bjanczak\FilamentFlexFields\Filament\Forms\Components\Concerns\FlexFil
 use Bjanczak\FilamentFlexFields\Filament\Actions\Action;
 use Bjanczak\FilamentFlexFields\Filament\Forms\Components\FlexFileUpload;
 use Bjanczak\FilamentFlexFields\Filament\Forms\Components\Spatie\FlexSpatieMediaLibraryFileUpload;
+use Bjanczak\FilamentFlexFields\Http\Controllers\PreviewCanvasPdfController;
 use Bjanczak\FilamentFlexFields\Support\FilamentApi;
 use Bjanczak\FilamentFlexFields\Support\FileUpload\Media\DiskUploadBridge;
 use Bjanczak\FilamentFlexFields\Support\Media\Data\MediaFailure;
@@ -21,8 +22,11 @@ use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 use Filament\Support\Components\Attributes\ExposedLivewireMethod;
 use Filament\Support\Enums\Width;
+use Illuminate\Filesystem\FilesystemAdapter;
 use InvalidArgumentException;
+use League\Flysystem\Local\LocalFilesystemAdapter;
 use Livewire\Attributes\Renderless;
+use Livewire\Features\SupportFileUploads\FileUploadConfiguration;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 /** @mixin BaseFileUpload */
@@ -187,16 +191,37 @@ trait FlexFileUploadViewer
     }
 
     /** @return array{key: string, name: string, type: string, url: string}|null */
-    private function resolveFileViewerItem(string $key): ?array
+    private function resolveFileViewerItem(string $key, bool $original = false, bool $includePdf = false): ?array
     {
+        $types = ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif'];
+        if ($includePdf) {
+            $types[] = 'application/pdf';
+        }
         $file = ($this->getRawState() ?? [])[$key] ?? null;
         if ($file instanceof TemporaryUploadedFile) {
             $type = $file->getMimeType();
-            if (! $file->isPreviewable() || ! in_array($type, ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif'], true)) {
+            if (! in_array($type, $types, true)) {
                 return null;
             }
+            if ($type === 'application/pdf') {
+                $disk = FileUploadConfiguration::storage();
+                if (! $disk instanceof FilesystemAdapter || $file->getSize() > PreviewCanvasPdfController::MAX_BYTES) {
+                    return null;
+                }
+                // Minted only after this field proves ownership; no global Livewire MIME change.
+                $url = $disk->getAdapter() instanceof LocalFilesystemAdapter
+                    ? PreviewCanvasPdfController::signedUrl($file)
+                    : $disk->temporaryUrl(FileUploadConfiguration::path($file->getFilename(), false), now()->addMinutes(15), [
+                        'ResponseContentType' => 'application/pdf', 'ResponseContentDisposition' => 'inline',
+                    ]);
+            } else {
+                if ($type !== 'image/avif' && ! $file->isPreviewable()) {
+                    return null;
+                }
+                $url = $this->resolveTemporaryUploadedFilePreviewUrl($file);
+            }
 
-            return ['key' => $key, 'name' => $file->getClientOriginalName(), 'type' => $type, 'url' => $file->temporaryUrl()];
+            return ['key' => $key, 'name' => $file->getClientOriginalName(), 'type' => $type, 'url' => $url];
         }
         if (! is_string($file)) {
             return null;
@@ -208,19 +233,19 @@ trait FlexFileUploadViewer
             $snapshot instanceof FlexFileUpload => app(DiskUploadBridge::class)->payload($snapshot, $file, $this->getStoredFileNames()),
             default => null,
         };
-        if (! is_array($payload) || ! in_array($payload['type'], ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif'], true) || ! is_string($payload['openableUrl'])) {
+        if (! is_array($payload) || ! in_array($payload['type'], $types, true) || ! is_string($payload['openableUrl'])) {
             return null;
         }
 
         $url = $payload['openableUrl'];
-        if (($conversion = $this->getFileViewerConversion()) !== null) {
+        if (! $original && ($conversion = $this->getFileViewerConversion()) !== null) {
             $url = match (true) {
                 $this instanceof FlexSpatieMediaLibraryFileUpload => app(SpatieUploadBridge::class)->conversionUrl($this, $file, $conversion),
                 $this instanceof FlexFileUpload => app(DiskUploadBridge::class)->conversionUrl($this, $file, $conversion),
                 default => null,
             } ?? $url;
         }
-        if ($this->flexViewerUrl !== null) {
+        if (! $original && $this->flexViewerUrl !== null) {
             $custom = $this->evaluate($this->flexViewerUrl, ['file' => $file, 'defaultUrl' => $url,
                 'component' => $this, 'record' => $this->getRecord()]);
             if ($custom !== null) {

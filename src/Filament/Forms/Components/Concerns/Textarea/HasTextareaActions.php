@@ -22,6 +22,40 @@ trait HasTextareaActions
     /** @var array<int, array<string, mixed>>|Closure */
     protected array|Closure $toolbarSelects = [];
 
+    protected Htmlable|Closure|null $toolbarContent = null;
+
+    protected Htmlable|Closure|null $inputHeaderContent = null;
+
+    /** Trusted application content rendered inside the existing toolbar. */
+    public function toolbarContent(Htmlable|Closure|null $content): static
+    {
+        $this->toolbarContent = $content;
+
+        return $this;
+    }
+
+    public function getToolbarContent(): ?Htmlable
+    {
+        $content = $this->evaluate($this->toolbarContent);
+
+        return $content instanceof Htmlable ? $content : null;
+    }
+
+    /** Attachment trays and other trusted content inside the input shell. */
+    public function inputHeaderContent(Htmlable|Closure|null $content): static
+    {
+        $this->inputHeaderContent = $content;
+
+        return $this;
+    }
+
+    public function getInputHeaderContent(): ?Htmlable
+    {
+        $content = $this->evaluate($this->inputHeaderContent);
+
+        return $content instanceof Htmlable ? $content : null;
+    }
+
     public function toolbarAction(Action|Closure $action): static
     {
         return $this->prefixAction($action);

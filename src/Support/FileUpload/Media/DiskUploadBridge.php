@@ -207,6 +207,20 @@ final class DiskUploadBridge
         return ['name' => $name ?? $receipt->file->originalName, 'type' => $receipt->file->mimeType];
     }
 
+    /** Read the owned original, never a thumbnail/conversion or a browser-supplied URL.
+     * @return resource Caller closes the returned stream.
+     */
+    public function readOriginal(FlexFileUpload $field, string $path): mixed
+    {
+        $this->readInteraction($field, $path, null);
+        $manifest = $this->manifests->read($field->getDiskName(), $path);
+        $receipt = $manifest->original ?? $this->legacy($field, $path);
+        $intent = $this->receiptIntent($field, $receipt, $manifest);
+        $this->media->authorize('ai-edit', $intent, $receipt);
+
+        return $this->registry->adapter($receipt->adapter)->read($this->restore($receipt, $intent));
+    }
+
     /**
      * @param  array<string, string>|string|null  $names
      * @return array{name: string, size: int, type: string, url: ?string, openableUrl: ?string, downloadableUrl: ?string}

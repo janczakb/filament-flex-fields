@@ -4,5 +4,6 @@ export function fileIconUrl(file, catalog = {}) {
     let kind = catalog.mimeTypes?.[mime]
     if (!kind) kind = Object.entries(catalog.mimePrefixes ?? {}).find(([prefix]) => mime.startsWith(prefix))?.[1]
     kind ??= catalog.extensions?.[String(file.extension ?? '').replace(/^\./, '').toLowerCase()] ?? 'attachment'
-    return catalog.urls?.[kind] ?? catalog.urls?.attachment ?? null
+    const url = catalog.urls?.[kind] ?? catalog.urls?.attachment
+    return url ? (catalog.baseUrl ?? '') + url : null
 }

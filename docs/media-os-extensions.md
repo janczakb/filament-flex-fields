@@ -221,3 +221,49 @@ This synchronous-bundle event means all requested variants are ready. Individual
 Use `store(..., finalize: ...)` for a pre-publication veto. Use events for notifications after the operation. Listener failure is reported and does not reverse committed media. If you need guaranteed delivery to another system, use your application's transactional outbox and deduplicate by operation ID.
 
 For upload-specific stored/accepted events and browser progress observations, see [FLEX events](/docs/file-upload-events-and-recovery).
+
+## Edit PDF page order in a Filament action
+
+Enable the document editor when your application can replace the original PDF.
+The editor lets users reorder, rotate, duplicate and delete pages, and insert
+blank pages at a chosen position. Save replaces the file through your callback.
+Install the annotation storage tables with `php artisan fff:annotations:migrate`
+before using the action.
+
+```php
+use App\Media\DocumentRepository;
+use Bjanczak\FilamentFlexFields\Filament\Actions\ImageAnnotationsAction;
+use Bjanczak\FilamentFlexFields\Support\Media\Annotations\ImageAnnotationSource;
+
+ImageAnnotationsAction::make('reviewPdf')
+    ->sourceUsing(fn (array $arguments): ?ImageAnnotationSource =>
+        app(DocumentRepository::class)->authorizedPdfSource($arguments['documentId'] ?? null)
+    )
+    ->pdfDocumentEditor(
+        replaceUsing: fn (ImageAnnotationSource $source, string $bytes): bool =>
+            app(DocumentRepository::class)->replacePdfIfCurrent($source, $bytes),
+        maxBytes: 5 * 1024 * 1024,
+    );
+```
+
+Your repository resolves a PDF source with a versioned annotation target. Before
+committing the replacement, it validates the PDF bytes with your upload policy
+and compares the current target version with the supplied source. Return
+`true` after a successful replacement and expose the new version on the next
+open. The viewer blocks page editing for signed and encrypted PDFs and protects
+saved FLEX annotation layers from losing their page alignment.
+
+### Preserve annotations when pages change
+
+Pass `preserveAnnotations: true` to `pdfDocumentEditor()`. Annotations follow
+their pages when reordered, and annotations from removed pages are absent from
+the replacement. With this option the callback receives `$nextRevision` and
+`$nextTarget`. Publish that revision when you atomically replace the original
+so the next viewer session reads the matching layers. The previous version
+keeps its own layers.
+
+Use `ImageAnnotationProfile(readOnly: true)` to open a reader. Configure
+`ImageAnnotationToolbar(items: ..., tools: ..., properties: ..., theme: ...)`
+to expose the controls you need. For example, set `tools: ['highlight']` and
+`properties: []` for a single highlighter with its default style. Omit
+`print` and `download` from `items` to remove those viewer actions.

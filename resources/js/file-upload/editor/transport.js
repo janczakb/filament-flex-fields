@@ -1,7 +1,9 @@
 import { createMediaOwner } from '../../media/lifecycle/owner.js'
 import { publishOwnerData } from '../../runtime/alpine/owner-data.js'
+import { bindNativeUploadConfig } from '../runtime/native-config.js'
+import { resolveUploadRenderConfig } from '../runtime/render-transport.js'
 
-/** Preserve Filament's transport factory while replacing its editor surface/lifetime. */
+/** The FLEX editor shares the lightweight transfer collection; geometry loads on opening. */
 export default function fileUploadEditorTransport(config) {
     const owner = createMediaOwner()
     let native = null
@@ -17,13 +19,14 @@ export default function fileUploadEditorTransport(config) {
     }
     const removeForEditor = callback => trackRemoval(async fileKey => {
         if (!vm.editorReplacing || fileKey !== vm.editorReplacedKey) return callback(fileKey)
+        if (vm.editorReplacementMetadata) return
         const result = await config.captureImageEditorFileUsing(fileKey)
         owner.assertActive()
         vm.editorReplacementMetadata = result ?? null
     })
     return {
         pond: null, state: config.state, error: null, isInitializing: true,
-        editorReplacing: false, editorOpening: false, editorFileId: null, editorReplacementMetadata: null, editorReplacedKey: null,
+        editorReplacing: false, avatarReplacing: false, editorOpening: false, editorFileId: null, editorReplacementMetadata: null, editorReplacedKey: null,
         get shouldUpdateState() { return nativeStateUpdates && !this.editorReplacing && editorialWrites === 0 },
         set shouldUpdateState(value) { nativeStateUpdates = !!value },
         isEditorOpen: false, isEditorOpenedForAspectRatio: false, editingFile: {}, editor: null,
@@ -33,7 +36,8 @@ export default function fileUploadEditorTransport(config) {
         async init() {
             vm = this
             if (!initialization) initialization = (async () => {
-                const module = await import(/* @vite-ignore */ config.nativeComponentSrc)
+                config = bindNativeUploadConfig(resolveUploadRenderConfig(config, vm.$el, true, true), vm.$wire)
+                const module = await import('../runtime/livewire-transport.js')
                 owner.assertActive()
                 // FLEX owns controls; disable the native numeric-input crop callback.
                 native = module.default({
@@ -93,7 +97,11 @@ export default function fileUploadEditorTransport(config) {
                 }
                 vm.isInitializing = false
                 vm.$dispatch('register-file-pond', { component: vm, pond: vm.pond, ready: !!vm.pond })
-            })()
+            })().catch(error => {
+                initialization = null; vm.isInitializing = false
+                vm.$dispatch('register-file-pond', { component: vm, pond: null, ready: false, error: vm.error })
+                throw error
+            })
             else if (native && !vm.pond && !vm.isInitializing) await native.init.call(vm)
             return initialization
         },
@@ -119,6 +127,47 @@ export default function fileUploadEditorTransport(config) {
             owner.assertActive()
             await this.$nextTick()
         },
+        async replaceAvatar(file, previous, waitForUpload) {
+            const oldKey = previous.origin === 3 ? this.uploadedFileIndex?.[previous.source] : previous.serverId
+            if (!oldKey || this.editorReplacing) return false
+            this.avatarReplacing = this.editorReplacing = true
+            this.editorReplacedKey = oldKey
+            try {
+                const original = await config.captureImageEditorFileUsing(oldKey)
+                owner.assertActive()
+                this.editorReplacementMetadata = original
+                const added = await this.pond.addFile(file, { metadata: { fffEditorReplacement: original } })
+                owner.assertActive()
+                if (!added) throw new Error('Avatar replacement was cancelled')
+                await waitForUpload(added.id)
+                return true
+            } catch (error) {
+                // The server retains the previous association until the new upload commits.
+                const failed = this.pond.getFiles?.().some(item => [6, 8, 10].includes(item.status))
+                if (!owner.disposed && !failed && !this.pond.getFile(previous.id)) this.pond.files = await this.getFiles()
+                if (['upload_cancelled', 'upload_removed'].includes(error.reason)) return false
+                throw error
+            } finally {
+                if (!owner.disposed) {
+                    this.lastState = JSON.stringify(this.state)
+                    this.editorReplacementMetadata = this.editorReplacedKey = null
+                    this.avatarReplacing = this.editorReplacing = false
+                }
+            }
+        },
+        async discardAvatar(file) {
+            this.avatarReplacing = this.editorReplacing = true
+            try {
+                await this.pond.removeFile(file.id, { revert: true })
+                owner.assertActive()
+                this.pond.files = await this.getFiles()
+            } finally {
+                if (!owner.disposed) {
+                    this.lastState = JSON.stringify(this.state)
+                    this.avatarReplacing = this.editorReplacing = false
+                }
+            }
+        },
         async removePendingEditorOriginal(file) {
             const replacement = file.getMetadata('fffEditorReplacement')
             if (config.isDisabled || config.isDeletable === false || file.serverId || !replacement?.fileKey || !this.state?.[replacement.fileKey]) return
@@ -138,6 +187,7 @@ export default function fileUploadEditorTransport(config) {
         saveEditor() { return session?.save() },
         editorCommand(command, value) { session?.command(command, value) },
         destroy() {
+            this.$dispatch?.('register-file-pond', { component: this, pond: null, ready: false })
             ++openGeneration
             session?.dispose()
             native?.destroy.call(this)

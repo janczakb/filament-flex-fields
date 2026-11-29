@@ -8,16 +8,17 @@ import { createUploadActionMenu } from '../presentation/action-menu.js'
 import { createGridMotion } from '../presentation/grid-motion.js'
 import { createUploadSources } from './sources.js'
 import { createSegmentRuntime } from '../../components/segments/runtime.js'
-import { activateUploadedFile, canAddUploadFiles } from './file-click.js'
+import { canAddUploadFiles } from './upload-capacity.js'
 import { startViewerEntry } from '../viewer/motion/entry-preview.js'
 
-/** FLEX presentation surrounds, but never reimplements, native upload transport/state. */
+/** FLEX presentation observes its owned transfer collection; Livewire owns temporary upload state. */
 export default function createFileUpload(config = {}) {
     const owner = createMediaOwner()
     let vm = null
     let initialization = null
     let dragDepth = 0
     let outlineTimer = null
+    let avatarFeedback
     let hadUploadFailure = false
     let clearingErrors = false
     let reorderDirty = false
@@ -75,10 +76,10 @@ export default function createFileUpload(config = {}) {
             if (previousSource === 'webcam' && tab !== 'webcam') this.closeWebcamModal()
             previousSource = tab
         } })
-    const pond = createPondSession({ owner, instantUpload: config.instantUpload !== false, transportOnly: true, uploadingMessage: config.uploadingMessage,
+    const pond = createPondSession({ owner, instantUpload: config.instantUpload !== false, transportOnly: true, customInput: true, uploadingMessage: config.uploadingMessage,
         beforeAdd(file, target) {
             // Initial server files do not represent user replacement.
-            if (config.isDisabled || file.origin === 3 || config.isMultiple || !config.requireReplaceConfirmation) return !config.isDisabled || file.origin === 3
+            if (config.isDisabled || file.origin === 3 || config.isMultiple || !config.requireReplaceConfirmation || pond.snapshot().component?.avatarReplacing) return !config.isDisabled || file.origin === 3
             return !target.getFiles().some(item => item.id !== file.id)
                 || window.confirm(config.replaceConfirmationMessage ?? 'Replace this file?')
         },
@@ -105,8 +106,12 @@ export default function createFileUpload(config = {}) {
                 }
                 if (gridMotion) gridMotion.reconcile(files)
                 else {
-                    vm.avatarExiting = !files.length && (vm.avatarExiting || !!vm.files[0]?.preview) && !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+                    const current = files[0]
                     vm.files = files
+                    if (config.isAvatar) {
+                        if (snapshot.event === 'processfile' && current?.uploaded) avatarFeedback?.updated(current)
+                        vm.syncAvatarPendingPreview?.(current)
+                    }
                 }
             }
             vm.displayReady = snapshot.ready
@@ -119,12 +124,47 @@ export default function createFileUpload(config = {}) {
         },
     })
 
+    async function uploadSelectedFiles(files) {
+        const target = await pond.whenReady()
+        owner.assertActive()
+        if (!vm.canAddFiles()) return false
+        const previous = config.isAvatar && config.instantUpload !== false && files.length === 1 && target.pond.getFiles()[0]
+        if (previous && [2, 5].includes(previous.status) && (previous.origin === 3 || previous.serverId) && target.component.replaceAvatar) {
+            if (config.requireReplaceConfirmation && !window.confirm(config.replaceConfirmationMessage ?? 'Replace this file?')) return false
+            avatarFeedback?.reset()
+            vm.avatarSubmitting = true
+            try { return await target.component.replaceAvatar(files[0], previous, pond.whenProcessed) }
+            finally { if (!owner.disposed) vm.avatarSubmitting = false }
+        }
+        const added = await (config.isAvatar && config.instantUpload !== false ? avatarFeedback.upload(files, pond) : pond.selectFiles(files))
+        owner.assertActive()
+        return added
+    }
+
     return {
         ...segments,
+        ...(config.isAvatar ? {
+            avatarCrop: null, avatarCropMounted: false, avatarCropLoading: false, avatarCropBusy: false, avatarSubmitting: false, avatarPendingPreview: null,
+            avatarCropStyle: () => ({}),
+        } : {}),
         ...createUploadSources({ owner, getPond: () => pond, config: { ...config, createOwner: createMediaOwner } }),
+        avatarGallery: null, avatarGalleryLoading: false,
+        async openAvatarGallery() {
+            if (!config.avatarGallery || this.avatarGalleryLoading || this.avatarGallery || this.avatarCrop || this.avatarCropLoading || !this.canAddFiles()) return
+            this.avatarGalleryLoading = true
+            try {
+                const { mountAvatarGallery } = await import('../presentation/avatar-gallery.js')
+                owner.assertActive()
+                mountAvatarGallery(vm, owner, config, uploadSelectedFiles)
+            } catch (error) {
+                if (!owner.disposed) this.actionError = this.sourceError(error, config.avatarGallery.labels.error)
+            } finally {
+                if (!owner.disposed) this.avatarGalleryLoading = false
+            }
+        },
         tab: config.defaultUploadSource ?? 'file',
         labels: config.labels ?? {}, isDisabled: !!config.isDisabled,
-        files: config.initialFiles ?? [], avatarExiting: false, displayReady: false, presentationMounted: false, isDragging: false, outlineActive: false,
+        files: config.initialFiles ?? [], avatarSettled: null, avatarNotice: null, displayReady: false, presentationMounted: false, isDragging: false, outlineActive: false,
         summaryLabel: '', remainingSlotsLabel: '', actionError: null, transportError: null,
         queuePaused: false, queueBusy: false,
         viewerPendingId: null, fileClickPreview: !!config.fileClickPreview,
@@ -142,6 +182,11 @@ export default function createFileUpload(config = {}) {
             }
             owner.defer(() => segments.destroy.call(this))
             initialization = (async () => {
+                if (config.isAvatar) {
+                    const { createAvatarFeedback } = await import('../presentation/avatar-feedback.js')
+                    owner.assertActive()
+                    avatarFeedback = createAvatarFeedback(owner, this)
+                }
                 await refreshProcessing()
                 if (transportEnabled) {
                     const { createUploadTransportEvents } = await import('./transport-events.js')
@@ -181,6 +226,12 @@ export default function createFileUpload(config = {}) {
                 queuePaused: this.queuePaused })
                 .some(action => action !== 'remove' && action !== 'cancel')
         },
+        listUsesMenu(file) {
+            if (!file.complete || file.failed || file.leaving) return false
+            const actions = fileMenuActions(file, config, { canEditImage: this.canEditImage(file), queuePaused: this.queuePaused })
+            const canSort = config.isReorderable && !config.isDisabled && this.files.filter(item => !item.leaving).length > 1
+            return actions.length + Number(!!canSort) > 3
+        },
         canEditImage(file) {
             return !!config.hasImageEditor && !config.isDisabled && !!file?.editableImage
                 && !file.failed && !file.uploading && !file.loading && !file.leaving && !file.paused
@@ -205,7 +256,8 @@ export default function createFileUpload(config = {}) {
             if (config.isDisabled && action !== 'viewer') return
             if (viewerMountPending) return
             if (action === 'viewer') { viewerMountPending = true; this.viewerPendingId = typeof selected === 'string' ? selected : selected?.pondId }
-            const fieldRoot = this.$el?.closest?.('[data-fff-viewer-owner]') ?? this.$el
+            // Overflow actions execute inside a portal outside the field boundary.
+            const fieldRoot = vm?.$el ?? this.$el?.closest?.('[data-fff-viewer-owner]') ?? this.$el
             const intent = action === 'viewer' ? String(++viewerIntent) : null
             let viewerWasMounted = false
             let releaseMounted = () => {}, releaseRetired = () => {}
@@ -270,15 +322,21 @@ export default function createFileUpload(config = {}) {
                     entry?.mounted()
                     return
                 }
-                if (action === 'metadata' && config.hasFileMetadataEditor) {
+                if ((action === 'metadata' && config.hasFileMetadataEditor) || (action === 'ai-edit' && config.hasAiImageEditor)
+                    || (action === 'annotate' && config.hasImageAnnotations)) {
                     const fileKey = file.origin === 3 ? target.component.uploadedFileIndex?.[file.source] : file.serverId
                     if (!fileKey) return
-                    await this.$wire.mountAction('editFileMetadata', { fileKey }, { schemaComponent: config.schemaComponentKey })
+                    const modal = { 'ai-edit': 'editImageWithAi', annotate: 'annotateImage', metadata: 'editFileMetadata' }[action]
+                    await this.$wire.mountAction(modal, { fileKey }, { schemaComponent: config.schemaComponentKey })
                     return
                 }
                 if (action === 'remove' && config.isDeletable !== false) {
                     await target.component.removePendingEditorOriginal?.(file)
                     await target.pond.removeFile(file.id, { revert: true })
+                    if (config.isAvatar && !owner.disposed && !target.pond.getFiles().length) avatarFeedback?.removed()
+                }
+                else if (config.isAvatar && (action === 'cancel' || (action === 'discard' && selected?.failed && file.origin !== 3))) {
+                    await avatarFeedback.discard(file, target.component)
                 }
                 else if (action === 'cancel') await file.abortProcessing()
                 else if (action === 'retry') { transport.record('retried', file); await pond.retry(file.id) }
@@ -331,18 +389,79 @@ export default function createFileUpload(config = {}) {
                 if (file?.complete && file.preview && !file.failed && !file.leaving) return this.fileAction(file, 'viewer')
                 return
             }
-            return activateUploadedFile({vm:this,file,config,owner,pond,requests:fileClickRequests})
+            if (!config.hasUploadedFileClick) return
+            return import('./file-click.js')
+                .then(({ activateUploadedFile }) => activateUploadedFile({ vm: this, file, config, owner, pond, requests: fileClickRequests }))
+                .catch(error => { if (!owner.disposed) this.actionError = this.sourceError(error, config.labels?.actionFailed) })
         },
         browse() {
             if (!this.canAddFiles()) return
             this.$refs.flexPicker.click()
+        },
+        avatarIsUploading() {
+            return this.avatarSubmitting || !!this.files[0]?.uploading
+        },
+        avatarActions() {
+            const file = this.files[0]
+            const uploading = this.avatarIsUploading()
+            const actions = []
+
+            if (!uploading && !file?.failed && !file?.paused) actions.push('browse')
+            if (config.instantUpload === false && file && !file.complete && !file.failed && !uploading && !file.loading && !file.paused) actions.push('process')
+            if (config.avatarGallery && actions.includes('browse')) actions.push('gallery')
+            if (config.hasFileViewer && file?.complete && file.preview && !file.failed && !uploading) actions.push('viewer')
+            if (file?.failed) {
+                actions.push('retry')
+                if (file.nativeKey == null) actions.push('discard')
+            }
+            if (file?.uploading) actions.push(config.isPausable ? 'pause' : 'cancel')
+            if (config.isPausable && file?.paused) actions.push('resume')
+            if (!uploading && this.canEditImage(file)) actions.push('edit')
+            if (config.hasAiImageEditor && !config.isDisabled && !uploading && file?.complete && file.preview
+                && !file.failed && !file.loading && !file.paused && !file.leaving
+                && ['image/jpeg', 'image/png', 'image/webp', 'image/avif'].includes(file.type)) actions.push('ai-edit')
+            if (config.isDeletable && file && !uploading && !file.paused && !file.failed && !file.loading) actions.push('remove')
+
+            return actions
+        },
+        avatarShowsAction(action, overflow = false) {
+            const actions = this.avatarActions()
+            const index = actions.indexOf(action)
+            const inMenu = actions.length > 3 && index >= 2
+            return index >= 0 && inMenu === overflow
+        },
+        avatarRingPhase: () => 'idle',
+        avatarMessage() {
+            if (this.actionError || this.transportError || this.files[0]?.failed) return 'error'
+            if (this.avatarIsUploading() || (!this.avatarNotice && this.avatarRingPhase() === 'settling')) return 'uploading'
+            return this.avatarNotice ?? 'hint'
+        },
+        async receiveSelectedFiles(files) {
+            const file = files[0]
+            if (!file || !this.canAddFiles()) return
+            if (config.isAvatar && (this.avatarCrop || this.avatarCropLoading || this.avatarCropBusy || this.avatarIsUploading() || this.files[0]?.failed || this.files[0]?.paused)) return
+            avatarFeedback?.reset()
+            if (config.avatarInlineCrop && files.length === 1 && file.size <= config.maxBytes) {
+                this.avatarCropLoading = true
+                try {
+                    const { prepareAvatarCrop } = await import('../presentation/avatar-crop.js')
+                    owner.assertActive()
+                    // The event's $el is a child button or drop target. Lazy
+                    // methods must be published on the uploader's own scope.
+                    await prepareAvatarCrop(vm, owner, config, uploadSelectedFiles, file)
+                } finally {
+                    if (!owner.disposed) this.avatarCropLoading = false
+                }
+                return
+            }
+            await uploadSelectedFiles(files)
         },
         async selectPickedFiles(input) {
             const files = [...input.files ?? []]
             input.value = ''
             if (!this.canAddFiles() || !files.length) return
             this.actionError = null
-            try { await pond.whenReady(); owner.assertActive(); if (!this.canAddFiles()) return; await pond.selectFiles(files); owner.assertActive() }
+            try { await this.receiveSelectedFiles(files) }
             catch (error) { if (!owner.disposed) this.actionError = this.sourceError(error, config.labels?.actionFailed) }
         },
         dragEnter(event) {
@@ -359,11 +478,7 @@ export default function createFileUpload(config = {}) {
             this.finishDrag()
             if (!this.canAddFiles()) return
             try {
-                await pond.whenReady()
-                owner.assertActive()
-                if (!this.canAddFiles()) return
-                await pond.selectFiles([...event.dataTransfer?.files ?? []])
-                owner.assertActive()
+                await this.receiveSelectedFiles([...event.dataTransfer?.files ?? []])
             } catch (error) { if (!owner.disposed) this.actionError = this.sourceError(error, config.labels?.actionFailed ?? 'Unable to add these files.') }
         },
         previewFileOrder(id, destination) {

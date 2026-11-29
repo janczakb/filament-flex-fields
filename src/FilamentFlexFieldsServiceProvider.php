@@ -14,6 +14,8 @@ use Bjanczak\FilamentFlexFields\Assets\FlexFieldsAlpineComponent;
 use Bjanczak\FilamentFlexFields\Assets\FlexFieldsCss;
 use Bjanczak\FilamentFlexFields\Filament\Livewire\CodeExamples;
 use Bjanczak\FilamentFlexFields\Filament\Livewire\ScheduleDisplayExamples;
+use Bjanczak\FilamentFlexFields\Http\Controllers\DiscardImageEditsController;
+use Bjanczak\FilamentFlexFields\Http\Controllers\PreviewCanvasPdfController;
 use Bjanczak\FilamentFlexFields\Models\FlexFieldGroup;
 use Bjanczak\FilamentFlexFields\Policies\FlexFieldGroupPolicy;
 use Bjanczak\FilamentFlexFields\Support\Assets\InitialSchemaLayout;
@@ -27,6 +29,8 @@ use Bjanczak\FilamentFlexFields\Support\Bootstrap\ServiceBindings;
 use Bjanczak\FilamentFlexFields\Support\FileUpload\Media\Lifecycle\UploadModelSavedRegistration;
 use Bjanczak\FilamentFlexFields\Support\FileUpload\Media\Lifecycle\UploadRecordSaved;
 use Bjanczak\FilamentFlexFields\Support\FlexFieldAssets;
+use Bjanczak\FilamentFlexFields\Support\Media\ImageEditing\Fal\FalImageRegistration;
+use Bjanczak\FilamentFlexFields\Support\Media\Uploads\Http\UploadHttpRoutes;
 use Bjanczak\FilamentFlexFields\Support\RichEditorFlexIcons;
 use Bjanczak\FilamentFlexFields\Support\Translatable\RegistersTranslatableFieldMacros;
 use Filament\Resources\Events\RecordSaved;
@@ -39,6 +43,7 @@ use Illuminate\Contracts\Foundation\CachesConfiguration;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
 
@@ -61,6 +66,7 @@ class FilamentFlexFieldsServiceProvider extends ServiceProvider
         $this->loadTranslationsFrom(__DIR__.'/../resources/lang', 'filament-flex-fields');
 
         ServiceBindings::register($this->app);
+        FalImageRegistration::register($this->app);
 
         IconRegistration::register($this->app);
 
@@ -101,6 +107,11 @@ class FilamentFlexFieldsServiceProvider extends ServiceProvider
         ], package: FilamentFlexFieldsPlugin::PACKAGE_NAME);
 
         ConsoleIntegration::register($this->app, fn () => $this->publishStalePackageAssets());
+        UploadHttpRoutes::register();
+        Route::post('/filament-flex-fields/media/ai-image-edits/discard', DiscardImageEditsController::class)
+            ->middleware(['web', 'throttle:60,1'])->name('filament-flex-fields.media.ai-image-edits.discard');
+        Route::get('/filament-flex-fields/media/canvas/temporary-pdf/{filename}', PreviewCanvasPdfController::class)
+            ->middleware(['web', 'signed:relative', 'throttle:120,1'])->name(PreviewCanvasPdfController::ROUTE);
 
         if (! $this->app->runningInConsole()
             && $this->app->environment('local', 'testing')

@@ -250,16 +250,20 @@ test('pause retains its native item, blocks submit and resumes through a fresh p
 
 test('transport-only sessions disable duplicate previews and simulated minimum duration with owned restoration', () => {
     const owner = createMediaOwner(), pond = nativePond()
-    Object.assign(pond, { allowMinimumUploadDuration: true, allowImagePreview: true, allowVideoPreview: true, allowAudioPreview: true, itemInsertInterval: 75 })
+    Object.assign(pond, { allowBrowse: true, allowDrop: true, allowMinimumUploadDuration: true, allowImagePreview: true, allowVideoPreview: true, allowAudioPreview: true, itemInsertInterval: 75 })
     const set = pond.setOptions
     pond.setOptions = options => { set(options); Object.assign(pond, Object.fromEntries(Object.entries(options).filter(([key]) => key !== 'beforeAddFile'))) }
-    const session = createPondSession({ owner, transportOnly: true })
+    const session = createPondSession({ owner, transportOnly: true, customInput: true })
     session.register({ component: {}, pond, ready: true })
     assert.equal(pond.allowMinimumUploadDuration, false)
+    assert.equal(pond.allowBrowse, false)
+    assert.equal(pond.allowDrop, false)
     assert.equal(pond.allowImagePreview, false)
     assert.equal(pond.itemInsertInterval, 0)
     owner.dispose()
     assert.equal(pond.allowMinimumUploadDuration, true)
+    assert.equal(pond.allowBrowse, true)
+    assert.equal(pond.allowDrop, true)
     assert.equal(pond.allowImagePreview, true)
     assert.equal(pond.itemInsertInterval, 75)
 })

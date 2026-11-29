@@ -1,0 +1,16 @@
+.fff-annotations-window.fi-modal-window {
+    position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none;
+    margin: 0; border-radius: 0; overflow: hidden;
+}
+.fi-modal-window-ctn:has(> .fff-annotations-window) { padding: 0; }
+.fff-annotations-window > .fi-modal-content { flex: 1; min-height: 0; padding: 0; overflow: hidden; }
+.fff-annotations-window > .fi-modal-content > .fi-sc,
+.fff-annotations-window > .fi-modal-content > .fi-sc > .fi-grid-col,
+.fff-annotations-window > .fi-modal-content > .fi-sc > .fi-grid-col > .fi-sc-component { height: 100%; min-height: 0; }
+
+.fff-image-annotations, .fff-image-annotations__mount { height: 100%; min-height: 0; }
+
+/* Canvas 0.1 has no option for individual PDF sidebar entries. */
+:host .fm [role="menuitemradio"]:is([data-key="bookmarks"], [data-key="signatures"]) {
+    display: none;
+}

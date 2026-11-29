@@ -138,14 +138,23 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - name: Install native dependencies and build sealed assets
+      # Browser evidence must describe the committed assets. The quality job
+      # rebuilds them twice in isolated snapshots and verifies byte parity.
+      - name: Install dependencies and verify committed sealed assets
         run: |
           composer install --no-interaction --prefer-dist
           npm ci
-          npm run build
+          php scripts/assets/validate-build.php
           npx playwright install --with-deps ${{ matrix.browser }}
       - name: Verify field themes, selected values and mobile suggestions
         run: npm run test:e2e:theme -- --project=${{ matrix.browser }}
+      - name: Require a clean checkout before recording browser evidence
+        run: |
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git status --short
+            echo "::error::Browser acceptance must use the unmodified committed checkout."
+            exit 1
+          fi
       - name: Execute the entire browser contract matrix
         run: node scripts/core/release-acceptance.mjs --phase=browser --browser=${{ matrix.browser }}
       - name: Execute independent Composer install, composition, update and rollback

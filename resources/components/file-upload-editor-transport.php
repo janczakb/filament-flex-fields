@@ -8,7 +8,6 @@ use Bjanczak\FilamentFlexFields\Support\Components\ComponentKind;
 return new ComponentDefinition(
     id: 'file-upload-editor-transport',
     kind: ComponentKind::Field,
-    styles: ['file-upload-image-editor'],
-    stylesFrom: [],
     entry: 'file-upload-editor-transport',
+    capabilities: ['image-editor' => ['file-upload-image-editor']],
 );

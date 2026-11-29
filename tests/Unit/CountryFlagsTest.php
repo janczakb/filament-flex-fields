@@ -12,6 +12,8 @@ use Bjanczak\FilamentFlexFields\Support\FormBuilder\Configurators\CountryFieldCo
 use Bjanczak\FilamentFlexFields\Support\PhoneCountries;
 use Illuminate\Support\Facades\Validator;
 use libphonenumber\PhoneNumberUtil;
+use Bjanczak\FilamentFlexFields\Tests\Support\TestableInitialSchemaForm;
+use Filament\Schemas\Schema;
 
 it('ships a safe materialized SVG for every ISO and supported phone region', function () {
     $directory = dirname(__DIR__, 2).'/resources/images/country-flags';
@@ -75,6 +77,9 @@ it('keeps ISO membership stable across locales and adds only explicitly enabled 
         ->and($extended->getCountryPool())->toBe(CountryRegistry::POOL_EXTENDED)
         ->and($extended->getCountryFilterKey())->not->toBeNull()
         ->and(CountryField::make('country')->locale('ar')->getResolvedCountryCodes())->toBe($base->getResolvedCountryCodes());
+
+    Schema::make(new TestableInitialSchemaForm)->components([$base])->getComponents();
+    Schema::make(new TestableInitialSchemaForm)->components([$extended])->getComponents();
 
     expect(Validator::make(['country' => 'XK'], ['country' => $base->getValidationRules()])->passes())->toBeFalse()
         ->and(Validator::make(['country' => 'XK'], ['country' => $extended->getValidationRules()])->passes())->toBeTrue();

@@ -35,7 +35,7 @@ export function createFileList({ owner, previewable = true, thumbnailSize = null
         return items.map(file => {
             const mime = file.fileType ?? file.file?.type ?? ''
             const image = previewable && /^image\/(?:png|jpeg|webp|avif|gif)$/.test(mime)
-            let preview = image ? url(file.source) : null
+            let preview = image ? url(file.previewUrl ?? file.source) : null
             if (image && file.file instanceof Blob) {
                 const previous = previews.get(file.id)
                 if (previous?.file !== file.file) {
@@ -65,6 +65,7 @@ export function createFileList({ owner, previewable = true, thumbnailSize = null
                 progress: Math.round(fraction * 100), progressValue: fraction * 100,
                 progressVisible: uploading && fraction > 0, remaining,
                 processingStatus: component?.fileKeyIndex?.[nativeKey]?.processingStatus,
+                processingRevision: component?.fileKeyIndex?.[nativeKey]?.processingRevision ?? component?.fileKeyIndex?.[nativeKey]?.correlationId,
                 openUrl: url(file.getMetadata?.('openableUrl')), downloadUrl: url(file.getMetadata?.('downloadableUrl')) }
         })
     }

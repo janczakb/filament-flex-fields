@@ -34,6 +34,7 @@
 <p align="center">
   <a href="#component-catalog"><strong>Explore all components</strong></a> &nbsp;·&nbsp;
   <a href="#installation"><strong>Installation</strong></a> &nbsp;·&nbsp;
+  <a href="#the-flex-family"><strong>FLEX Family</strong></a> &nbsp;·&nbsp;
   <a href="#licensing"><strong>Licensing</strong></a>
 </p>
 
@@ -126,6 +127,12 @@ Add product photos through file selection, URL import or camera capture. Configu
 For application-specific workflows, configure **staging, recovery and cleanup**, custom filenames, PHP lifecycle callbacks, processors and scanner hooks. You can attach your own scanning service; FLEX does not bundle an antivirus engine.
 
 [Media OS guide](https://flex-fields.bjanczak.com/docs/media-capture-os) · [Image conversions & workers](https://flex-fields.bjanczak.com/docs/media-os-images) · [File information](https://flex-fields.bjanczak.com/docs/file-upload-metadata) · [Events & recovery](https://flex-fields.bjanczak.com/docs/file-upload-events-and-recovery)
+
+### Avatars, AI edits and a shared media library
+
+- **Avatar upload and gallery.** Crop inline by zooming and dragging, or choose an avatar from the FLEX AVIF collections, local DiceBear styles or your own catalogue. [Avatar galleries](https://flex-fields.bjanczak.com/docs/file-upload-avatar-gallery)
+- **AI image editing.** Open an upload action, describe the edit, compare draft images and explicitly choose the version to save. [AI image editor](https://flex-fields.bjanczak.com/docs/file-upload-ai-image-editor)
+- **FLEX Media Studio.** Configure `FlexFileUpload::mediaStudio()` to upload to a shared workspace or reuse existing assets without a second upload. Add the Studio picker to FlexRichEditor to insert approved library images. [Connect FLEX Fields to Media Studio](https://flex-fields.bjanczak.com/docs/file-upload-media-studio)
 
 ### Automatic media cleanup schedules
 
@@ -412,6 +419,21 @@ Prices are USD, excluding applicable taxes. Standard paid plans provide perpetua
 **Free also covers qualifying internal tools for your own company.** It is not limited to students or non-profit organizations. A commercial software product or SaaS needs the appropriate commercial grant. Standard plans include subsequent official updates, including major versions of FLEX Fields; separate packages such as FLEX Forms are not included. Previously issued licenses retain their agreed terms.
 
 [Compare plans](COMMERCIAL.md) · [Full license terms](LICENSE) · [Buy a standard license](https://shop.bjanczak.com/checkout/buy/9035f5b4-c5a2-4b03-867d-109b48d49134) · [License guide / Custom enquiries](https://flex-fields.bjanczak.com/docs/request-license)
+
+## The FLEX Family
+
+Use FLEX Fields for your Laravel forms, **FLEX Media Studio** for the shared media library, and FLEX Theme for the Filament panel design.
+
+<p class="filament-hidden">
+  <a href="https://studio.bjanczak.com/"><img src="https://raw.githubusercontent.com/janczakb/media-studio/main/art/media-studio-product.webp" width="100%" alt="FLEX Media Studio, the self-hosted media library for Laravel and Filament"></a>
+</p>
+
+| Product | What it adds |
+| --- | --- |
+| **[FLEX Media Studio](https://studio.bjanczak.com/)** | Self-hosted media management with team workspaces, private storage, browser capture and optional AI search. Connect it to FLEX FileUpload and FlexRichEditor to reuse assets across your panel. |
+| **[FLEX Theme](https://flex-theme.bjanczak.com/)** | A visual theme editor and coordinated light and dark styles for your Filament panel. |
+
+[Explore the FLEX Family](https://flex-fields.bjanczak.com/docs/flex-family) · [Connect FLEX Fields and Media Studio](https://flex-fields.bjanczak.com/docs/file-upload-media-studio)
 
 ## Build your next Filament form with FLEX
 

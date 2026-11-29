@@ -194,6 +194,7 @@ export default function fileUploadViewer({ items = [], selected, schemaComponent
         },
         imageFailed() {
             if (owner.disposed || closing) return
+            this.imageUrl = null
             this.previewVisible = false; this.loading = false; this.animating = false; this.busy = !!navigation; this.error = labels.failed; motion?.reveal()
         },
         async navigate(step) {

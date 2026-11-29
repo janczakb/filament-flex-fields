@@ -78,3 +78,17 @@ test('public snapshot refuses symlinked build inputs', t => {
     execFileSync('git', ['add', 'alias.json'], { cwd: f.root })
     assert.throws(() => copyPublicBuildSnapshot(f.root, path.join(f.directory, 'isolated')), /regular files/)
 })
+
+
+test('browser CI verifies committed assets without rebuilding in its evidence checkout', () => {
+    const root = path.resolve(import.meta.dirname, '../..')
+    const workflow = fs.readFileSync(path.join(root, '.github/workflows/flex-fields-ci.yml'), 'utf8')
+    const browserJob = workflow.match(/^  core-browsers:\n([\s\S]*?)(?=^  [a-z][a-z-]*:\n)/m)?.[1]
+    assert.ok(browserJob, 'Browser acceptance job is missing')
+    assert.doesNotMatch(browserJob, /npm\s+run\s+build(?:\s|$)/)
+    assert.match(browserJob, /php scripts\/assets\/validate-build\.php/)
+    assert.match(browserJob, /git status --porcelain/)
+    assert.ok(browserJob.indexOf('git status --porcelain') < browserJob.indexOf('--phase=browser'))
+    const qualityJob = workflow.match(/^  quality:\n([\s\S]*?)(?=^  [a-z][a-z-]*:\n)/m)?.[1]
+    assert.match(qualityJob, /--phase=reproducibility/)
+})

@@ -109,6 +109,10 @@ Wait until the video has a decoded frame before calling. Supported browser outpu
 
 ## Existing FilePond integration
 
+Use this adapter when your application already owns a FilePond instance. Standard
+FLEX upload fields use their own lightweight transfer collection and do not load
+FilePond. You do not need this integration to configure a FLEX upload field.
+
 ```js
 const session = createPondSession({
     owner,
@@ -142,7 +146,7 @@ Individual controls use `pause(fileId)`, `resume(fileId)` and `retry(fileId)`. P
 | `createPondSession()` | `register`, `snapshot`, `whenReady`, `whenProcessed`, `selectFiles`, `add`, `retry`, `pause`, `resume`, `pauseAll`, `resumeAll`, `refresh`, `pending`, `processPending` |
 | `MediaClientFailure` | Error with a stable `reason` and optional cause |
 
-`owner.wait(check, { subscribe, timeoutMs })` waits for your readiness condition; `subscribe` returns a cleanup function. Deadlines are 1–120,000 ms. FilePond readiness defaults to 15 seconds, processing to 120 seconds. `transportOnly` in `createPondSession()` disables native preview presentation for an integration that renders its own file UI.
+`owner.wait(check, { subscribe, timeoutMs })` waits for your readiness condition; `subscribe` returns a cleanup function. Deadlines are 1–120,000 ms. FilePond readiness defaults to 15 seconds, processing to 120 seconds. `transportOnly` in `createPondSession()` disables native preview presentation for an integration that renders its own file UI. When your controls also handle file selection and drag-and-drop, add `customInput: true` to disable the duplicate native browse/drop controls for that session. Their original options are restored when the session is released.
 
 ## Cleanup and errors
 

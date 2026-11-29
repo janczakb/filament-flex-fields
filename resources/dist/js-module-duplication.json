@@ -18,9 +18,9 @@
     },
     {
       "id": "components",
-      "inputs": 1339,
-      "outputs": 185,
-      "outputBytes": 2133797
+      "inputs": 1355,
+      "outputs": 201,
+      "outputBytes": 2254551
     },
     {
       "id": "flex-rich-editor-block-image-extension",
@@ -58,7 +58,7 @@
   "extraAttributedBytes": 0,
   "duplicates": [],
   "coverage": {
-    "attributedJavascript": 191,
+    "attributedJavascript": 207,
     "opaqueDistributedJavascript": 0,
     "sourceAttributionComplete": true,
     "opaque": [

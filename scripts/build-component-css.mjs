@@ -62,7 +62,15 @@ await withComponentOutputLock(packageRoot, async lease => {
         const scopedInput = path.join(entriesRoot, `.scoped-build.${entry}`);
         const output = path.join(distRoot, `${name}.css`);
 
-        fs.writeFileSync(scopedInput, buildScopedEntrySource(fs.readFileSync(input, 'utf8')));
+        let scopedSource = buildScopedEntrySource(fs.readFileSync(input, 'utf8'));
+        if (name === 'file-upload-image-editor') {
+            // Standalone crop geometry must not depend on Filament's bundled
+            // uploader stylesheet or leak third-party selectors into native fields.
+            const cropperCss = fs.readFileSync(path.join(packageRoot, 'node_modules/cropperjs/dist/cropper.css'), 'utf8')
+                .replace(/^@charset[^;]+;/gm, '');
+            scopedSource = `.fff-image-editor {\n${cropperCss}\n}\n${scopedSource}`;
+        }
+        fs.writeFileSync(scopedInput, scopedSource);
 
         try {
             await runCompiler(process.execPath, [cliPath, '-i', scopedInput, '-o', output, '--minify'], {

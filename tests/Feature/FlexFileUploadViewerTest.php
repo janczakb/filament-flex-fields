@@ -121,13 +121,25 @@ it('provides navigation without a submit action when metadata is read only', fun
         ->and($field->readFileEditorialMetadata('first'))->toBe([]);
 });
 
-it('renders a separate avatar preview hit target only when the viewer is configured', function () {
+it('renders the avatar preview action beside its controls only when the viewer is configured', function () {
     TestableFileViewerForm::$formSchema = [FlexFileUpload::make('photos')->avatar()];
-    expect(Livewire::test(TestableFileViewerForm::class)->html())->not->toContain('fff-flex-file-upload__avatar-viewer');
+    expect(Livewire::test(TestableFileViewerForm::class)->html())->not->toContain("fileAction(files[0], 'viewer')");
     TestableFileViewerForm::$formSchema = [FlexFileUpload::make('photos')->avatar()->fileViewer()->imageEditor()];
     $html = Livewire::test(TestableFileViewerForm::class)->html();
-    expect($html)->toContain('fff-flex-file-upload__avatar-viewer')->toContain('View image')
-        ->toContain('fff-flex-file-upload__avatar-action--center');
+    expect($html)->toContain("fileAction(files[0], 'viewer')", 'View image', 'fff-flex-file-upload__avatar-pencil');
+    $document = new DOMDocument;
+    $previous = libxml_use_internal_errors(true);
+    try {
+        $document->loadHTML($html);
+        $xpath = new DOMXPath($document);
+        $action = $xpath->query('//button[@*[name()="x-on:click" and contains(., "viewer")]]')->item(0);
+        expect($action)->not->toBeNull()
+            ->and($xpath->query('ancestor::div[contains(@class, "fff-flex-file-upload__avatar-controls")]', $action)->length)->toBe(1)
+            ->and($xpath->query('ancestor::div[contains(@class, "fff-flex-file-upload__avatar-shell")]', $action)->length)->toBe(0);
+    } finally {
+        libxml_clear_errors();
+        libxml_use_internal_errors($previous);
+    }
 });
 
 it('uses a separate viewer conversion while retaining the thumbnail and original download', function () {

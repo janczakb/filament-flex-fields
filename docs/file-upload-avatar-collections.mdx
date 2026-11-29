@@ -1,0 +1,45 @@
+---
+title: "Avatar collections"
+description: "Browse 96 illustrated avatars across the five FLEX Fields gallery collections."
+icon: "images"
+canonical: "https://flex-fields.bjanczak.com/docs/file-upload-avatar-collections"
+---
+
+Preview the five FLEX collections available in the avatar picker. Choose a collection to see its artwork.
+
+<Tabs>
+  <Tab title="Animals" id="animals">
+    <img src="/docs/assets/avatar-collections/kolaz-animals.webp" alt="Collage of the 31 illustrated avatars in the Animals collection" width="1920" height="960" />
+  </Tab>
+  <Tab title="Art" id="art">
+    <img src="/docs/assets/avatar-collections/kolaz-art.webp" alt="Collage of the 20 illustrated avatars in the Art collection" width="1680" height="720" loading="lazy" />
+  </Tab>
+  <Tab title="Olympus" id="greek">
+    <img src="/docs/assets/avatar-collections/kolaz-greek.webp" alt="Collage of the 20 illustrated avatars in the Olympus collection" width="1680" height="720" loading="lazy" />
+  </Tab>
+  <Tab title="Slavia" id="slavic">
+    <img src="/docs/assets/avatar-collections/kolaz-slavic.webp" alt="Collage of the 12 illustrated avatars in the Slavia collection" width="1600" height="960" loading="lazy" />
+  </Tab>
+  <Tab title="Nile" id="egypt">
+    <img src="/docs/assets/avatar-collections/kolaz-egypt.webp" alt="Collage of the 13 illustrated avatars in the Nile collection" width="2240" height="640" loading="lazy" />
+  </Tab>
+</Tabs>
+
+## Use a collection in your form
+
+Call `avatarGallery()` to enable all five FLEX collections. To show only one collection, pass it to the gallery configuration.
+
+```php
+use Bjanczak\FilamentFlexFields\Filament\Forms\Components\FlexImageUpload;
+use Bjanczak\FilamentFlexFields\Support\FileUpload\Avatar\AvatarCollection;
+use Bjanczak\FilamentFlexFields\Support\FileUpload\Avatar\AvatarGallery;
+
+FlexImageUpload::make('avatar')
+    ->imagesOnly()
+    ->avatar()
+    ->avatarGallery(new AvatarGallery([
+        AvatarCollection::flexPack(category: 'slavic'),
+    ]));
+```
+
+For custom collections, optional DiceBear styles and storage examples, see the [avatar gallery guide](/docs/file-upload-avatar-gallery). The illustrations are also available for other frameworks in the [FLEX Avatars package](https://github.com/janczakb/flex-avatars).

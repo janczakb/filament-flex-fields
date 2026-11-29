@@ -15,6 +15,8 @@
     $toolbarActions = $presentation->prefix;
     $suffixActions = $presentation->suffix;
     $toolbarSelects = $presentation->selects;
+    $toolbarContent = $getToolbarContent();
+    $inputHeaderContent = $getInputHeaderContent();
     $shouldEnableSpeechDictation = $options['speechDictation'];
     $shouldEnableEmojiPicker = $options['emojiPicker'];
     $initialTextareaValue = $presentation->value;
@@ -74,6 +76,7 @@
             <div class="fff-flex-textarea__measure-host" data-textarea-measure-host wire:ignore inert aria-hidden="true"></div>
         @endif
         <div class="fff-flex-textarea__shell">
+            {{ $inputHeaderContent }}
             <div wire:ignore.self class="fff-flex-textarea__content">
                 <textarea
                     x-ref="input"
@@ -110,7 +113,7 @@
 
             @if ($hasToolbar)
                 <div class="fff-flex-textarea__toolbar">
-                    @if (count($toolbarActions) > 0 || count($toolbarSelects) > 0 || $shouldEnableEmojiPicker)
+                    @if (count($toolbarActions) > 0 || count($toolbarSelects) > 0 || $toolbarContent !== null || $shouldEnableEmojiPicker)
                         <div class="fff-flex-textarea__toolbar-start">
                             @if ($shouldEnableEmojiPicker)
                                 @include('filament-flex-fields::forms.components.partials.flex-textarea-emoji-picker')
@@ -133,6 +136,7 @@
                                     @include('filament-flex-fields::forms.components.partials.flex-textarea-toolbar-select', ['select' => $select])
                                 @endforeach
                             @endif
+                            {{ $toolbarContent }}
                         </div>
                     @endif
 

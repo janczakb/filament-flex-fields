@@ -27,7 +27,7 @@ const expected = [
     ...manifest.__shared_chunks__.map(chunk => `resources/dist/components/${chunk}`),
 ].sort()
 if (JSON.stringify(Object.keys(builds[0].outputs).sort()) !== JSON.stringify(expected)) throw new Error('Component analysis does not cover the active build graph.')
-for (const build of builds.slice(1)) {
+for (const build of builds.filter(build => Object.hasOwn(singleOutputs, build.id))) {
     if (JSON.stringify(Object.keys(build.outputs)) !== JSON.stringify([`resources/dist/${singleOutputs[build.id]}`])) throw new Error('Auxiliary analysis has missing or unexpected outputs.')
 }
 const report = analyseModuleBuilds(builds)

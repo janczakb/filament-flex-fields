@@ -4,14 +4,18 @@ declare(strict_types=1);
 
 namespace Bjanczak\FilamentFlexFields\Support\Playground;
 
+use Bjanczak\FilamentFlexFields\Filament\Actions\EditImageWithAiAction;
 use Bjanczak\FilamentFlexFields\Filament\Forms\Components\FlexFileUpload;
 use Bjanczak\FilamentFlexFields\Filament\Forms\Components\FlexImageUpload;
 use Bjanczak\FilamentFlexFields\Filament\Forms\Components\FlexTextInput;
 use Bjanczak\FilamentFlexFields\Filament\Forms\Components\TagsField;
+use Bjanczak\FilamentFlexFields\Support\Assets\Publication\BuiltInAssetRelease;
+use Bjanczak\FilamentFlexFields\Support\FileUpload\Avatar\AvatarGallery;
 use Bjanczak\FilamentFlexFields\Support\FileUpload\FileUploadMimePresets;
+use Bjanczak\FilamentFlexFields\Support\Translations;
 use Filament\Notifications\Notification;
+use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Component;
-use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 
 class FlexFileUploadPlayground
@@ -48,82 +52,124 @@ class FlexFileUploadPlayground
     public function components(): array
     {
         return [
-            Section::make('File upload')
-                ->description('FlexFileUpload with security defaults, MIME presets, summaries, and optional metadata sidecars.')
+            Section::make('Avatar · small')
                 ->extraAttributes(['class' => 'fff-playground-section'])
                 ->schema([
-                    Grid::make(['default' => 1, 'sm' => 3])
-                        ->schema([
-                            FlexImageUpload::make('file_upload__avatar_small')
-                                ->label('Avatar · small')
-                                ->helperText('96 px · actions stay on the circle.')
-                                ->withRecommendedDefaults()
-                                ->avatar()
-                                ->avatarSize('sm')
-                                ->fileViewer()
-                                ->imageEditor()
-                                ->circleCropper()
-                                ->disk('local')
-                                ->directory('playground/uploads/avatars'),
-                            FlexImageUpload::make('file_upload__avatar')
-                                ->label('Avatar · medium')
-                                ->helperText('128 px · manual upload, image editor and 1:1 crop.')
-                                ->withRecommendedDefaults()
-                                ->avatar()
-                                ->avatarSize('md')
-                                ->fileViewer()
-                                ->instantUpload(false)
-                                ->imageEditor()
-                                ->circleCropper()
-                                ->disk('local')
-                                ->directory('playground/uploads/avatars')
-                                ->optimizeImages()
-                                ->maxImageWidth(512)
-                                ->maxImageHeight(512),
-                            FlexImageUpload::make('file_upload__avatar_large')
-                                ->label('Avatar · large')
-                                ->helperText('160 px · choose a custom pixel size through the API.')
-                                ->withRecommendedDefaults()
-                                ->avatar()
-                                ->avatarSize('lg')
-                                ->fileViewer()
-                                ->imageEditor()
-                                ->circleCropper()
-                                ->disk('local')
-                                ->directory('playground/uploads/avatars'),
-                        ]),
-                    Grid::make(['default' => 1, 'lg' => 2])
-                        ->schema([
-                            FlexFileUpload::make('file_upload__documents')
-                                ->label('Documents')
-                                ->documentsOnly()
-                                ->helperText('Recommended defaults with documentsOnly(), replace confirmation, and upload summary.')
-                                ->withRecommendedDefaults()
-                                ->disk('local')
-                                ->directory('playground/uploads/documents')
-                                ->uploadSummary()
-                                ->requireReplaceConfirmation()
-                                ->remainingSlotsLabel()
-                                ->multiple()
-                                ->maxFiles(5)
-                                ->showFileIcon()
-                                ->compactList(),
-                            FlexImageUpload::make('file_upload__images')
-                                ->label('Images')
-                                ->fileViewer()->fileViewerMetadata(false)
-                                ->imageEditor()
-                                ->imageEditorAspectRatios([null, '16:9', '4:3', '1:1'])
-                                ->imageEditorViewportWidth(1920)
-                                ->imageEditorViewportHeight(1080)
-                                ->helperText('Image preset with optimization hooks enabled.')
-                                ->withRecommendedDefaults()
-                                ->disk('local')
-                                ->directory('playground/uploads/images')
-                                ->imagePreviewHeight('150')
-                                ->optimizeImages()
-                                ->maxImageWidth(1600)
-                                ->uploadSummary(),
-                        ]),
+                    FlexImageUpload::make('file_upload__avatar_small')
+                        ->label('Avatar · small')
+                        ->withRecommendedDefaults()
+                        ->avatar()
+                        ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp'])
+                        ->maxSize(5120)
+                        ->avatarSize(88)
+                        ->columnSpanFull()
+                        ->fileViewer()
+                        ->imageEditor()
+                        ->circleCropper()
+                        ->disk('local')
+                        ->directory('playground/uploads/avatars'),
+                ])->columnSpanFull(),
+            Section::make('Avatar · medium · gallery')
+                ->extraAttributes(['class' => 'fff-playground-section'])
+                ->schema([
+                    FlexImageUpload::make('file_upload__avatar')
+                        ->label('Avatar · medium')
+                        ->helperText('128 px · gallery selections upload immediately.')
+                        ->withRecommendedDefaults()
+                        ->avatar()
+                        ->avatarSize('md')
+                        ->avatarGallery()
+                        ->aiImageEditor()
+                        ->fileViewer()
+                        ->imageEditor()
+                        ->circleCropper()
+                        ->disk('local')
+                        ->directory('playground/uploads/avatars')
+                        ->optimizeImages()
+                        ->maxImageWidth(512)
+                        ->maxImageHeight(512),
+                ])->columnSpanFull(),
+            Section::make('Avatar · large · custom placeholder')
+                ->extraAttributes(['class' => 'fff-playground-section'])
+                ->schema([
+                    FlexImageUpload::make('file_upload__avatar_large')
+                        ->label('Avatar · large')
+                        ->helperText('160 px · choose a custom pixel size through the API.')
+                        ->withRecommendedDefaults()
+                        ->avatar()
+                        ->avatarSize('lg')
+                        ->defaultAvatar(asset(app(BuiltInAssetRelease::class)->publicDirectory().'/assets/nps-field/emojis/4.webp'))
+                        ->avatarGallery(new AvatarGallery(
+                            collections: AvatarGallery::defaults()->collections,
+                            cropOnSelect: true,
+                        ))
+                        ->fileViewer()
+                        ->imageEditor()
+                        ->circleCropper()
+                        ->disk('local')
+                        ->directory('playground/uploads/avatars'),
+                ])->columnSpanFull(),
+            Section::make('Documents and images')
+                ->columns(['default' => 1, 'lg' => 2])
+                ->extraAttributes(['class' => 'fff-playground-section'])
+                ->schema([
+                    FlexFileUpload::make('file_upload__documents')
+                        ->label('Documents')
+                        ->documentsOnly()
+                        ->helperText('Recommended defaults with documentsOnly(), replace confirmation, and upload summary.')
+                        ->withRecommendedDefaults()
+                        ->disk('local')
+                        ->directory('playground/uploads/documents')
+                        ->uploadSummary()
+                        ->requireReplaceConfirmation()
+                        ->remainingSlotsLabel()
+                        ->multiple()
+                        ->maxFiles(5)
+                        ->showFileIcon()
+                        ->compactList(),
+                    FlexImageUpload::make('file_upload__images')
+                        ->label('Images')
+                        ->fileViewer()->fileViewerMetadata(false)
+                        ->aiImageEditor(static fn (EditImageWithAiAction $action): EditImageWithAiAction => AiImageEditorPlayground::configure($action, accept: true))
+                        ->imageEditor()
+                        ->imageEditorAspectRatios([null, '16:9', '4:3', '1:1'])
+                        ->imageEditorViewportWidth(1920)
+                        ->imageEditorViewportHeight(1080)
+                        ->helperText('Image preset with optimization hooks enabled.')
+                        ->withRecommendedDefaults()
+                        ->disk('local')
+                        ->directory('playground/uploads/images')
+                        ->imagePreviewHeight('150')
+                        ->optimizeImages()
+                        ->maxImageWidth(1600)
+                        ->uploadSummary(),
+                ])->columnSpanFull(),
+            Section::make('AI image editing')
+                ->extraAttributes(['class' => 'fff-playground-section'])
+                ->schema([
+                    Actions::make([AiImageEditorPlayground::action()]),
+                ])->columnSpanFull(),
+            Section::make(Translations::get('filament-flex-fields::image-annotations.demo_title'))
+                ->description(Translations::get('filament-flex-fields::image-annotations.demo_description'))
+                ->id('image-annotations')
+                ->extraAttributes(['class' => 'fff-playground-section'])
+                ->schema([
+                    Actions::make([ImageAnnotationsPlayground::action(), ImageAnnotationsPlayground::pdfAction()]),
+                    FlexImageUpload::make('file_upload__annotation_photo')
+                        ->label(Translations::get('filament-flex-fields::image-annotations.demo_upload'))
+                        ->withRecommendedDefaults()
+                        ->disk('local')
+                        ->imageAnnotations(ImageAnnotationsPlayground::uploadTarget(...)),
+                    FlexFileUpload::make('file_upload__annotation_pdf')
+                        ->label(Translations::get('filament-flex-fields::image-annotations.demo_upload_pdf'))
+                        ->acceptedFileTypes(['application/pdf'])
+                        ->maxSize(10240)
+                        ->disk('local')
+                        ->imageAnnotations(ImageAnnotationsPlayground::uploadTarget(...)),
+                ])->columnSpanFull(),
+            Section::make('Multiple files')
+                ->extraAttributes(['class' => 'fff-playground-section'])
+                ->schema([
                     FlexFileUpload::make('file_upload__multi')
                         ->label('Multiple files')
                         ->compactList()
@@ -141,6 +187,10 @@ class FlexFileUploadPlayground
                         ->remainingSlotsLabel()
                         ->uploadSummary()
                         ->columnSpanFull(),
+                ])->columnSpanFull(),
+            Section::make('Metadata and translations')
+                ->extraAttributes(['class' => 'fff-playground-section'])
+                ->schema([
                     FlexFileUpload::make('file_upload__metadata')
                         ->label('With metadata sidecar')
                         ->compactList()
@@ -159,6 +209,10 @@ class FlexFileUploadPlayground
                         ->fileMetadataTranslations(['en' => 'English', 'pl' => 'Polski', 'de' => 'Deutsch'], fields: ['alt'])
                         ->fileMetadataDefaultLocale('pl')->fileMetadataRequiredInDefaultLocale(['alt'])->fileMetadataFallback()
                         ->columnSpanFull(),
+                ])->columnSpanFull(),
+            Section::make('Attachment grid · standard')
+                ->extraAttributes(['class' => 'fff-playground-section'])
+                ->schema([
                     FlexFileUpload::make('file_upload__grid')
                         ->label('Attachment grid · standard · actions menu')
                         ->gridSize('md')->gridActions('menu')
@@ -185,49 +239,60 @@ class FlexFileUploadPlayground
                         ->disk('local')
                         ->directory('playground/uploads/grid')
                         ->columnSpanFull(),
-                    Grid::make(['default' => 1, 'lg' => 3])
-                        ->schema([
-                            FlexImageUpload::make('file_upload__grid_small')
-                                ->label('Attachment grid · small · actions menu')
-                                ->helperText('96 px tiles · 17% smaller · click an image for preview · menu contains available actions.')
-                                ->withRecommendedDefaults()->multiple()->maxFiles(8)->imagesOnly()
-                                ->disk('local')->directory('playground/uploads/grid-small')
-                                ->uploadLayout('grid')->gridColumns(6)->gridSize('sm')->gridActions('menu')
-                                ->compactHeader()->reorderable()->fileClickPreview()
-                                ->imageEditor()->fileMetadataEditor()->fileMetadataStatePath('file_upload__grid_small_editorial')
-                                ->fileMetadataSchema([FlexTextInput::make('alt')->label('Alternative text')->maxLength(250)])
-                                ->columnSpanFull(),
-                            FlexFileUpload::make('file_upload__variant_primary')
-                                ->label('Primary')
-                                ->variant('primary')
-                                ->documentsOnly()
-                                ->disk('local')
-                                ->directory('playground/uploads/variants')
-                                ->emptyStateHint('Drop a PDF here')
-                                ->maxFiles(1)
-                                ->compactList()
-                                ->showFileIcon(),
-                            FlexFileUpload::make('file_upload__variant_secondary')
-                                ->label('Secondary')
-                                ->variant('secondary')
-                                ->size('sm')
-                                ->documentsOnly()
-                                ->disk('local')
-                                ->directory('playground/uploads/variants')
-                                ->maxFiles(1)
-                                ->compactList()
-                                ->showFileIcon(),
-                            FlexFileUpload::make('file_upload__variant_flat')
-                                ->label('Flat')
-                                ->variant('flat')
-                                ->size('lg')
-                                ->documentsOnly()
-                                ->disk('local')
-                                ->directory('playground/uploads/variants')
-                                ->maxFiles(1)
-                                ->compactList()
-                                ->showFileIcon(),
-                        ]),
+                ])->columnSpanFull(),
+            Section::make('Attachment grid · small')
+                ->extraAttributes(['class' => 'fff-playground-section'])
+                ->schema([
+                    FlexImageUpload::make('file_upload__grid_small')
+                        ->label('Attachment grid · small · actions menu')
+                        ->helperText('96 px tiles · 17% smaller · click an image for preview · menu contains available actions.')
+                        ->withRecommendedDefaults()->multiple()->maxFiles(8)->imagesOnly()
+                        ->disk('local')->directory('playground/uploads/grid-small')
+                        ->uploadLayout('grid')->gridColumns(6)->gridSize('sm')->gridActions('menu')
+                        ->compactHeader()->reorderable()->fileClickPreview()
+                        ->aiImageEditor(static fn (EditImageWithAiAction $action): EditImageWithAiAction => AiImageEditorPlayground::configure($action, accept: true))
+                        ->imageEditor()->fileMetadataEditor()->fileMetadataStatePath('file_upload__grid_small_editorial')
+                        ->fileMetadataSchema([FlexTextInput::make('alt')->label('Alternative text')->maxLength(250)])
+                        ->columnSpanFull(),
+                ])->columnSpanFull(),
+            Section::make('Sizes and variants')
+                ->columns(['default' => 1, 'lg' => 3])
+                ->extraAttributes(['class' => 'fff-playground-section'])
+                ->schema([
+                    FlexFileUpload::make('file_upload__variant_primary')
+                        ->label('Primary')
+                        ->variant('primary')
+                        ->documentsOnly()
+                        ->disk('local')
+                        ->directory('playground/uploads/variants')
+                        ->emptyStateHint('Drop a PDF here')
+                        ->maxFiles(1)
+                        ->compactList()
+                        ->showFileIcon(),
+                    FlexFileUpload::make('file_upload__variant_secondary')
+                        ->label('Secondary')
+                        ->variant('secondary')
+                        ->size('sm')
+                        ->documentsOnly()
+                        ->disk('local')
+                        ->directory('playground/uploads/variants')
+                        ->maxFiles(1)
+                        ->compactList()
+                        ->showFileIcon(),
+                    FlexFileUpload::make('file_upload__variant_flat')
+                        ->label('Flat')
+                        ->variant('flat')
+                        ->size('lg')
+                        ->documentsOnly()
+                        ->disk('local')
+                        ->directory('playground/uploads/variants')
+                        ->maxFiles(1)
+                        ->compactList()
+                        ->showFileIcon(),
+                ])->columnSpanFull(),
+            Section::make('Upload sources')
+                ->extraAttributes(['class' => 'fff-playground-section'])
+                ->schema([
                     FlexImageUpload::make('file_upload__sources')
                         ->label('Upload sources')
                         ->helperText('Optional segment tabs for file, URL, and webcam image capture. Shares segment-control CSS with SegmentTabs.')
@@ -238,7 +303,7 @@ class FlexFileUploadPlayground
                         ->directory('playground/uploads/sources')
                         ->maxFiles(1)
                         ->columnSpanFull(),
-                ]),
+                ])->columnSpanFull(),
         ];
     }
 }

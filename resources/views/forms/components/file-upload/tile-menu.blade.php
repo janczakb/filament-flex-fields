@@ -1,3 +1,4 @@
+@php($listOverflow = $listOverflow ?? false)
 <div x-data="createFileMenu()" x-id="['fff-upload-actions']" class="fff-flex-file-upload__tile-menu"
     x-effect="if (!hasFileMenu(file)) close()" data-fff-no-sort>
     <button type="button" class="fff-flex-file-upload__action" x-ref="actionTrigger"
@@ -17,13 +18,25 @@
             <button role="menuitem" tabindex="-1" type="button" class="fff-upload-menu-panel__item" x-show="fileMenuHas(file, 'resume')" x-on:click="close(); fileAction(file.pondId, 'resume')">{{ __('filament-flex-fields::default.file_upload.visual.resume') }}</button>
         @endif
         <button role="menuitem" tabindex="-1" type="button" class="fff-upload-menu-panel__item" x-show="fileMenuHas(file, 'process')" x-on:click="close(); fileAction(file.pondId, 'process')">{{ __('filament-flex-fields::default.file_upload.visual.upload') }}</button>
-        <button role="menuitem" tabindex="-1" type="button" class="fff-upload-menu-panel__item" x-show="fileMenuHas(file, 'cancel')" x-on:click="close(); fileAction(file.pondId, 'cancel')">{{ __('filament-flex-fields::default.file_upload.visual.cancel') }}</button>
+        @unless ($listOverflow)
+            <button role="menuitem" tabindex="-1" type="button" class="fff-upload-menu-panel__item" x-show="fileMenuHas(file, 'cancel')" x-on:click="close(); fileAction(file.pondId, 'cancel')">{{ __('filament-flex-fields::default.file_upload.visual.cancel') }}</button>
+        @endunless
         @if ($field->hasFileViewer())
             <button role="menuitem" tabindex="-1" type="button" class="fff-upload-menu-panel__item" x-show="fileMenuHas(file, 'viewer')" x-on:click="close(); fileAction(file, 'viewer')"
                 x-bind:disabled="viewerPendingId !== null">{{ __('filament-flex-fields::default.file_upload.viewer.open') }}</button>
         @endif
         @if ($field->hasFileMetadataEditor())
             <button role="menuitem" tabindex="-1" type="button" class="fff-upload-menu-panel__item" x-show="fileMenuHas(file, 'metadata')" x-on:click="close(); fileAction(file.pondId, 'metadata')" x-bind:disabled="isDisabled">{{ __('filament-flex-fields::default.file_upload.metadata.edit') }}</button>
+        @endif
+        @if ($field->hasImageAnnotations())
+            <button role="menuitem" tabindex="-1" type="button" class="fff-upload-menu-panel__item"
+                x-show="fileMenuHas(file, 'annotate')" x-on:click="close(); fileAction(file.pondId, 'annotate')"
+                x-bind:disabled="isDisabled">{{ __('filament-flex-fields::image-annotations.open') }}</button>
+        @endif
+        @if ($field->hasAiImageEditor())
+            <button role="menuitem" tabindex="-1" type="button" class="fff-upload-menu-panel__item"
+                x-show="fileMenuHas(file, 'ai-edit')" x-on:click="close(); fileAction(file.pondId, 'ai-edit')"
+                x-bind:disabled="isDisabled">{{ __('filament-flex-fields::ai-image-editor.open') }}</button>
         @endif
         @if ($isImageEditorExplicitlyEnabled && ! $isDisabled)
             <button role="menuitem" tabindex="-1" type="button" class="fff-upload-menu-panel__item" x-show="fileMenuHas(file, 'edit')" x-on:click="close(); fileAction(file.pondId, 'edit')" x-bind:disabled="isDisabled">{{ __('filament-flex-fields::default.file_upload.visual.edit') }}</button>
@@ -36,7 +49,7 @@
             <a role="menuitem" tabindex="-1" class="fff-upload-menu-panel__item" download
                 x-show="fileMenuHas(file, 'download')" x-bind:href="file.downloadUrl" x-on:click="close()">{{ __('filament-flex-fields::default.file_upload.visual.download') }}</a>
         @endif
-        @if ($isDeletable())
+        @if ($isDeletable() && ! $listOverflow)
             <button role="menuitem" tabindex="-1" type="button" class="fff-upload-menu-panel__item fff-upload-menu-panel__item--danger" x-show="fileMenuHas(file, 'remove')" x-on:click="close(); fileAction(file.pondId, 'remove')" x-bind:disabled="isDisabled">{{ __('filament-flex-fields::default.file_upload.visual.remove') }}</button>
         @endif
         </div>

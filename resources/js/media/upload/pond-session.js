@@ -4,7 +4,7 @@ import { MediaClientFailure } from '../lifecycle/owner.js'
 const changeEvents = ['updatefiles', 'reorderfiles', 'addfilestart', 'addfileprogress', 'addfile', 'removefile', 'processfilestart', 'processfileprogress', 'processfile', 'processfileabort', 'processfilerevert', 'error']
 
 /** Adapt native FilePond without maintaining a second Livewire state or upload engine. */
-export function createPondSession({ owner, onChange = () => {}, beforeAdd = () => true, instantUpload, transportOnly = false, uploadingMessage } = {}) {
+export function createPondSession({ owner, onChange = () => {}, beforeAdd = () => true, instantUpload, transportOnly = false, customInput = false, uploadingMessage } = {}) {
     if (!owner) throw new MediaClientFailure('invalid_configuration', 'FilePond needs a media owner.')
     let component = null
     let pond = null
@@ -43,6 +43,8 @@ export function createPondSession({ owner, onChange = () => {}, beforeAdd = () =
                 const previousBeforeAdd = current.beforeAddFile
                 const previousInstantUpload = current.instantUpload
                 const presentationOptions = transportOnly ? {
+                    allowBrowse: current.allowBrowse,
+                    allowDrop: current.allowDrop,
                     allowMinimumUploadDuration: current.allowMinimumUploadDuration,
                     allowImagePreview: current.allowImagePreview,
                     allowVideoPreview: current.allowVideoPreview,
@@ -56,7 +58,7 @@ export function createPondSession({ owner, onChange = () => {}, beforeAdd = () =
                     return typeof previousBeforeAdd === 'function' ? previousBeforeAdd(file) : true
                 }
                 current.setOptions({ beforeAddFile: guard, ...(typeof instantUpload === 'boolean' ? { instantUpload } : {}),
-                    ...(transportOnly ? { allowMinimumUploadDuration: false, allowImagePreview: false, allowVideoPreview: false, allowAudioPreview: false, itemInsertInterval: 0 } : {}) })
+                    ...(transportOnly ? { ...(customInput ? { allowBrowse: false, allowDrop: false } : {}), allowMinimumUploadDuration: false, allowImagePreview: false, allowVideoPreview: false, allowAudioPreview: false, itemInsertInterval: 0 } : {}) })
                 const releaseForm = transportOnly ? bindFormProcessing({ owner, component, pond: current, message: uploadingMessage }) : () => {}
                 const handlers = new Map(changeEvents.map(event => [event, (...args) => emit(event, args)]))
                 for (const [event, handler] of handlers) current.on(event, handler)
@@ -89,7 +91,7 @@ export function createPondSession({ owner, onChange = () => {}, beforeAdd = () =
     function selectFiles(files) {
         owner.assertActive()
         if (!ready || !pond || pond.disabled) throw new MediaClientFailure('upload_unavailable', 'Uploader is not ready.')
-        if (!transportOnly || !pond.allowMultiple) return pond.addFiles(files)
+        if (!transportOnly || !pond.allowMultiple || pond.kind === 'livewire') return pond.addFiles(files)
         const existing = pond.getFiles().map(file => file.source)
         // Reusing the identical sources retains native identities, active
         // requests and validation. FilePond still admits/validates each new file.
@@ -221,11 +223,13 @@ export function createPondSession({ owner, onChange = () => {}, beforeAdd = () =
     }
 
     function pending() {
-        return !!pond?.getFiles().some(file => file.origin !== 3 && file.status !== 5)
+        return !!pond?.isAdmitting || !!pond?.getFiles().some(file => file.origin !== 3 && file.status !== 5)
     }
 
     async function processPending() {
         const target = await whenReady()
+        if (target.pond.whenAdmitted) await target.pond.whenAdmitted()
+        owner.assertActive()
         const files = target.pond.getFiles().filter(file => file.origin !== 3 && file.status !== 5)
         // Invalid/load-failed files need correction, not an upload retry.
         if (queuePaused || files.some(file => paused.has(file.id))) throw new MediaClientFailure('upload_paused', 'Resume paused uploads before submitting.')

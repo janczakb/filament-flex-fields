@@ -1,7 +1,7 @@
 import { bindEditorRuler } from './ruler.js'
 import { adjustmentRange, defaultAdjustments, normalizeAdjustment } from './adjustments.js'
 
-/** UI sessions are cancellable; Cropper and FilePond retain native image/transport semantics. */
+/** UI sessions are cancellable; the editor and transfer collection have separate lifetimes. */
 export function createImageEditorSession({ owner, config, native, instance }) {
     let revision = 0
     let editingItem = null
@@ -93,7 +93,7 @@ export function createImageEditorSession({ owner, config, native, instance }) {
                 ruler = bindEditorRuler({ owner, input: rulerInput, read: () => ({ ...adjustmentRange(vm.editorAdjustment), value: vm.editorAdjustments[vm.editorAdjustment] || 0 }), change: value => command('adjust', { name: vm.editorAdjustment, value }) })
                 releaseEvents.push(ruler.dispose)
             }
-            native().initEditor.call(vm)
+            await native().initEditor.call(vm)
         } catch { if (active(generation)) fail() }
     }
 

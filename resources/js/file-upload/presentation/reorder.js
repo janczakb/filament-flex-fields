@@ -124,7 +124,7 @@ export function bindUploadReorder({ owner, root, getFiles, move, persist, report
     owner.listen(root, 'click', event => { if (event.target.closest('[data-fff-sort-handle]')) event.preventDefault() })
     owner.listen(root, 'keydown', event => {
         if (drag && event.key === 'Escape') { event.preventDefault(); finish({ pointerId: drag.pointerId }, true); return }
-        if (!event.target.closest('[data-fff-sort-handle]') || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return
+        if ((!event.target.matches('[data-fff-sort-row]') && !event.target.closest('[data-fff-sort-handle]')) || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return
         const row = event.target.closest('[data-fff-upload-id]'), file = find(row?.dataset.fffUploadId)
         if (!file) return
         event.preventDefault()

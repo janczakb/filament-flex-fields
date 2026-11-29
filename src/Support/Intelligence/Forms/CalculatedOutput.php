@@ -8,6 +8,7 @@ use Bjanczak\FilamentFlexFields\Support\Intelligence\Calculation\CalculationResu
 use Bjanczak\FilamentFlexFields\Support\Intelligence\Validation\CalculationOutputRule;
 use Closure;
 use Filament\Forms\Components\Field;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Validation\ValidationException;
 
@@ -22,6 +23,16 @@ final class CalculatedOutput
 
             return $result !== null && $asString ? (string) $result : $result;
         };
+
+        if ($field instanceof TextInput) {
+            // Filament validates text inputs as strings. Use the computed value
+            // for validation while keeping the declared type for persistence.
+            $field->mutateStateForValidationUsing(static function (Get $get, Field $component) use ($value): ?string {
+                $computed = $value($get, $component);
+
+                return $computed === null ? null : (string) $computed;
+            });
+        }
 
         $field->disabled()->dehydrated()
             ->rule(fn (Get $get, Field $component): CalculationOutputRule => new CalculationOutputRule(fn (): CalculationResult => $calculate($get, $component)))

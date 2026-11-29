@@ -5,9 +5,9 @@
     <x-filament-flex-fields::assets component="file-upload-viewer" :consumer="$viewerField->getLivewireKey().'.viewer'" />
     @include('filament-flex-fields::forms.components.file-upload.viewer-chrome', ['pending' => false])
     <div class="fff-upload-viewer__stage" x-ref="stage" tabindex="0" role="group" aria-label="{{ __('filament-flex-fields::default.file_upload.viewer.open') }}">
-        <img x-ref="image" x-bind:src="imageUrl" x-bind:alt="current()?.name ?? ''" decoding="async" draggable="false"
+        <img x-ref="image" x-bind:src="imageUrl" x-bind:alt="current()?.name ?? ''" data-image-loaded="false" x-bind:data-image-loaded="!loading && !!imageUrl" decoding="async" draggable="false"
             x-on:load="imageReady()" x-on:error="imageFailed()" />
-        <div class="fff-upload-viewer__loading" x-show="loading && !previewVisible" role="status"><span></span></div>
+        <div class="fff-upload-viewer__loading" x-cloak x-show="loading && !previewVisible" role="status"><span></span></div>
         @include('filament-flex-fields::forms.components.file-upload.viewer-navigation', ['pending' => false])
     </div>
     <div class="fff-upload-viewer__error" x-show="error" role="alert" x-text="error"></div>

@@ -70,6 +70,6 @@ final readonly class TextareaRenderState
         $identity = hash('xxh128', serialize([$configuration, $selectIdentity, $field->getWrapperClasses(), $field->getRows(), $field->getCols(), $field->getPlaceholder(), $field->getMinLength(), $field->getMaxLength(), $field->isRequired(), $field->getAutocomplete(), $field->getExtraInputAttributes()]));
 
         return new self($value, $configuration, $prefix, $suffix, $selects, $capabilities, $identity,
-            $prefix !== [] || $suffix !== [] || $selects !== [] || $configuration['showCharacterCounter'] || $configuration['speechDictation'] || $configuration['emojiPicker']);
+            $prefix !== [] || $suffix !== [] || $selects !== [] || $field->getToolbarContent() !== null || $configuration['showCharacterCounter'] || $configuration['speechDictation'] || $configuration['emojiPicker']);
     }
 }

@@ -8,7 +8,7 @@ function fixture() {
     const files = [{ id: 'a', pondId: 'native-a' }, { id: 'b', pondId: 'native-b' }]
     root.classList = { remove() {} }
     root.releasePointerCapture = () => {}
-    const target = { closest(selector) {
+    const target = { matches: () => false, closest(selector) {
         if (selector === '[data-fff-sort-handle]') return this
         if (selector === '[data-fff-upload-id]') return { dataset: { fffUploadId: 'a' } }
         return null

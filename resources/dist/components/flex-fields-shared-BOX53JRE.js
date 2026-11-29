@@ -1,0 +1,1 @@
+import{a,b,c,d,e}from"./flex-fields-file-upload-runtime-image-transforms-E2J4C5WD.js";export{a as hasAutomaticImageTransforms,d as imageOrientationTransform,b as imageTransformGeometry,c as inspectUploadImageDimensions,e as transformUploadImage};

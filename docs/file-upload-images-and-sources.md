@@ -173,6 +173,12 @@ Off by default. Permanent source validation/storage completes first. After the r
 
 Before completion, existing files remain visible with their original preview. Lists display a processing caption; grid tiles retain their transfer/delete presentation with an accessible processing status. When ready, the selected preview changes without replacing the file or refreshing the whole page. Failed conversion jobs retain the original.
 
+Pending previews share status requests within the same Livewire component, in
+batches of up to 100 fields. Each field retains its own file permissions and
+attachment identity. Polling stops when nothing is pending and pauses while the
+browser tab is hidden; reopening a saved record reads the persisted conversion
+status. A failed status request does not mark the conversion itself as failed.
+
 ```bash
 php artisan queue:work database --queue=media-conversions
 ```
@@ -217,6 +223,8 @@ Shortcuts create an `optimized` derivative. Do not also declare an explicit conv
 
 ## Image editor
 
+See the dedicated [Image editor guide](/docs/file-upload-image-editor) for Crop and Adjust, aspect ratios, export dimensions, circular output, resource limits, private disks and Spatie examples.
+
 ```php
 FlexImageUpload::make('photo')->imagesOnly()
     ->imageEditor()
@@ -232,6 +240,8 @@ FlexImageUpload::make('avatar')->imagesOnly()->avatar()->imageEditor()->circleCr
 Editor transformations affect the file selected for transfer. The optional information editor changes alt/title/caption metadata separately.
 
 ## Static default avatar
+
+Looking for selectable avatars? Enable the optional [avatar gallery](/docs/file-upload-avatar-gallery) for DiceBear styles, disk collections or your own provider.
 
 ```php
 FlexImageUpload::make('avatar')->imagesOnly()->avatar()
@@ -254,6 +264,29 @@ FlexImageUpload::make('avatar')->imagesOnly()->avatar()
 ```
 
 `AvatarUrlProvider` is your own service: DiceBear, a local generator or another provider can supply the URL. Cache expensive generation in that service. Use relative or HTTP(S) image URLs. On delivery failure the field returns to its centered icon; provider exceptions use the configured fallback.
+
+### Gravatar
+
+Use a callback to build a Gravatar URL from the current record. This example uses Gravatar's [SHA-256 identifier](https://docs.gravatar.com/rest/hash/) and a local image when the record has no email:
+
+```php
+use Illuminate\Database\Eloquent\Model;
+
+FlexImageUpload::make('avatar')
+    ->imagesOnly()
+    ->avatar()
+    ->defaultAvatarUsing(function (?Model $record): string {
+        $email = strtolower(trim((string) $record?->getAttribute('email')));
+
+        return $email === ''
+            ? asset('images/default-avatar.png')
+            : 'https://www.gravatar.com/avatar/'.hash('sha256', $email).'?s=256&d=identicon';
+    });
+```
+
+The browser loads this image directly from Gravatar. You can use your own image proxy URL instead. The same placeholder methods work with `FlexSpatieMediaLibraryFileUpload`.
+
+Use `defaultAvatar()` for an empty-state image, rather than Filament's `default()`: `default()` sets the actual file value. A placeholder does not satisfy `required()`, create a media record, run conversions or change the model's avatar. An uploaded file takes precedence; removing it reveals the placeholder again.
 
 Conditional/default-free avatar:
 

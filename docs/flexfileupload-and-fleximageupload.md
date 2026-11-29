@@ -342,6 +342,10 @@ Configure your model's normal fillable/save policy. Spatie fields manage a media
 
 - [Validation, disks, filenames and cleanup](/docs/file-upload-storage-and-validation)
 - [Image conversions, avatars, URL and camera](/docs/file-upload-images-and-sources)
+- [Optional avatar galleries and custom collections](/docs/file-upload-avatar-gallery)
+- [Image editor, Crop and Adjust](/docs/file-upload-image-editor)
+- [Resumable chunk uploads](/docs/file-upload-resumable-uploads)
+- [Amazon S3 storage and Multipart uploads](/docs/file-upload-s3)
 - [Optional information editor and translations](/docs/file-upload-metadata)
 - [PHP events, save hooks and recovery](/docs/file-upload-events-and-recovery)
 - [Complete field configuration reference](/docs/file-upload-api)
@@ -352,6 +356,10 @@ Configure your model's normal fillable/save policy. Spatie fields manage a media
 <CardGroup cols={2}>
   <Card title="Storage and validation" icon="shield-check" href="/docs/file-upload-storage-and-validation">Choose accepted formats, limits, naming, disks and cleanup.</Card>
   <Card title="Images and sources" icon="images" href="/docs/file-upload-images-and-sources">Configure conversions, default avatars, URL import and capture.</Card>
+  <Card title="Avatar galleries" icon="user" href="/docs/file-upload-avatar-gallery">Add DiceBear, the FLEX pack or your own categorized image collections.</Card>
+  <Card title="Image editor" icon="crop" href="/docs/file-upload-image-editor">Configure Crop, Adjust, ratios, resizing and edited-image conversions.</Card>
+  <Card title="Resumable chunk uploads" icon="cloud-arrow-up" href="/docs/file-upload-resumable-uploads">Set up private chunk sessions, tus, checksums and resume.</Card>
+  <Card title="S3 storage and Multipart" icon="cloud" href="/docs/file-upload-s3">Store private media, queue conversions and send large files directly to S3.</Card>
   <Card title="Metadata editor" icon="file-pen-line" href="/docs/file-upload-metadata">Choose exactly which fields and languages your users can edit.</Card>
   <Card title="Events and recovery" icon="workflow" href="/docs/file-upload-events-and-recovery">React to storage, acceptance, errors and interrupted operations.</Card>
 </CardGroup>

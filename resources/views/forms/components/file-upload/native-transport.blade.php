@@ -1,125 +1,80 @@
 @php
     use Filament\Support\Enums\Alignment;
+    $usesImageReplacementTransport = ! $isDisabled && ($hasImageEditor || ($isAvatar && ! $isMultiple && $flexConfig['instantUpload']));
+    $nativeMaxFiles = $getMaxFiles();
+    $nativeMaxSize = $getMaxSize();
+    $nativeMinSize = $getMinSize();
+    $nativeConfig = [
+        'transport' => $field->getFlexUploadTransport(),
+        'uploadFailureMessage' => __('filament-flex-fields::default.file_upload.visual.failed'),
+        'schemaComponentKey' => $key,
+        'statePath' => $statePath,
+        'initialIndex' => $initialIndex,
+        'editorFailureMessage' => __('filament-flex-fields::default.file_upload.editor.failure'),
+        'imageEditorMaxPixels' => min($field->getImageLimits()->sourcePixels, intdiv($field->getImageLimits()->workingBytes, 32)),
+        'imageEditorMaxOutputPixels' => min($field->getImageLimits()->outputPixels, intdiv($field->getImageLimits()->workingBytes, 32)),
+        'acceptedFileTypes' => $getAcceptedFileTypes(),
+        'automaticallyCropImagesAspectRatio' => $automaticallyCropImagesAspectRatio,
+        'automaticallyOpenImageEditorForAspectRatio' => $getAutomaticallyOpenImageEditorForAspectRatio(),
+        'automaticallyResizeImagesMode' => $getAutomaticallyResizeImagesMode(),
+        'automaticallyResizeImagesHeight' => $automaticallyResizeImagesHeight,
+        'automaticallyResizeImagesWidth' => $automaticallyResizeImagesWidth,
+        'canEditSvgs' => $canEditSvgs(),
+        'confirmSvgEditingMessage' => __('filament-forms::components.file_upload.editor.svg.messages.confirmation'),
+        'disabledSvgEditingMessage' => __('filament-forms::components.file_upload.editor.svg.messages.disabled'),
+        'hasCircleCropper' => $hasCircleCropper,
+        'hasImageEditor' => $hasImageEditor,
+        'imageEditorEmptyFillColor' => $getImageEditorEmptyFillColor(),
+        'imageEditorMode' => $getImageEditorMode(),
+        'imageEditorViewportHeight' => $getImageEditorViewportHeight(),
+        'imageEditorViewportWidth' => $getImageEditorViewportWidth(),
+        'imagePreviewHeight' => $getImagePreviewHeight(),
+        'isAvatar' => false,
+        'isDeletable' => $isDeletable(),
+        'isDisabled' => $isDisabled,
+        'isDownloadable' => false,
+        'isImageEditorExplicitlyEnabled' => $isImageEditorExplicitlyEnabled,
+        'isMultiple' => $isMultiple,
+        'isOpenable' => false,
+        'isPasteable' => $isPasteable(),
+        'isPreviewable' => false,
+        'isReorderable' => $isReorderable(),
+        'isSvgEditingConfirmed' => $isSvgEditingConfirmed(),
+        'itemPanelAspectRatio' => $getItemPanelAspectRatio(),
+        'loadingIndicatorPosition' => $getLoadingIndicatorPosition(),
+        'locale' => app()->getLocale(),
+        'maxFiles' => $nativeMaxFiles,
+        'maxFilesValidationMessage' => $nativeMaxFiles ? trans_choice('validation.max.array', $nativeMaxFiles, ['attribute' => $getValidationAttribute(), 'max' => $nativeMaxFiles]) : null,
+        'maxParallelUploads' => $getMaxParallelUploads(),
+        'maxSize' => $nativeMaxSize ? "{$nativeMaxSize}KB" : null,
+        'mimeTypeMap' => $getMimeTypeMap(),
+        'minSize' => $nativeMinSize ? "{$nativeMinSize}KB" : null,
+        'panelAspectRatio' => $getPanelAspectRatio(),
+        'panelLayout' => $getPanelLayout(),
+        'placeholder' => '',
+        'removeUploadedFileButtonPosition' => $getRemoveUploadedFileButtonPosition(),
+        'shouldAppendFiles' => $shouldAppendFiles(),
+        'shouldAutomaticallyUpscaleImagesWhenResizing' => $shouldAutomaticallyUpscaleImagesWhenResizing(),
+        'shouldOrientImageFromExif' => $shouldOrientImagesFromExif(),
+        'shouldTransformImage' => (bool) ($automaticallyCropImagesAspectRatio || $automaticallyResizeImagesHeight || $automaticallyResizeImagesWidth),
+        'uploadButtonPosition' => $getUploadButtonPosition(),
+        'uploadingMessage' => $getUploadingMessage(),
+        'uploadProgressIndicatorPosition' => $getUploadProgressIndicatorPosition(),
+    ];
+    $nativeRenderConfig = app(\Bjanczak\FilamentFlexFields\Support\FileUpload\Presentation\UploadRenderTransport::class)->configuration($nativeConfig, native: true);
+    $transportFingerprint = hash('sha256', json_encode(array_diff_key($nativeConfig, ['initialIndex' => true]), JSON_THROW_ON_ERROR));
 @endphp
-{{-- One native Filament transport; optional FLEX editor composes its image engine. --}}
+{{-- Each field selects one temporary transport; permanent persistence stays in PHP. --}}
             <div
             x-fff-load
-            x-fff-load-src="{{ $hasImageEditor && ! $isDisabled
+            x-fff-load-src="{{ $usesImageReplacementTransport
                 ? \Filament\Support\Facades\FilamentAsset::getAlpineComponentSrc('file-upload-editor-transport', \Bjanczak\FilamentFlexFields\FilamentFlexFieldsPlugin::PACKAGE_NAME)
                 : \Filament\Support\Facades\FilamentAsset::getAlpineComponentSrc('file-upload-transport', \Bjanczak\FilamentFlexFields\FilamentFlexFieldsPlugin::PACKAGE_NAME) }}"
-            x-data="{{ $hasImageEditor && ! $isDisabled ? 'fileUploadEditorTransport' : 'fileUploadTransport' }}({
-                        nativeComponentSrc: @js(\Filament\Support\Facades\FilamentAsset::getAlpineComponentSrc('file-upload', 'filament/forms')),
-                        editorFailureMessage: @js(__('filament-flex-fields::default.file_upload.editor.failure')),
-                        imageEditorMaxPixels: @js(min($field->getImageLimits()->sourcePixels, intdiv($field->getImageLimits()->workingBytes, 32))),
-                        imageEditorMaxOutputPixels: @js(min($field->getImageLimits()->outputPixels, intdiv($field->getImageLimits()->workingBytes, 32))),
-                        getImageEditorSourceUsing: (fileKey) => $wire.callSchemaComponentMethod(@js($key), 'getImageEditorSource', { fileKey }),
-                        captureImageEditorFileUsing: (fileKey) => $wire.callSchemaComponentMethod(@js($key), 'captureImageEditorFile', { fileKey }),
-                        completeImageEditorReplacementUsing: (fileKey, replacedKey, metadata) => $wire.callSchemaComponentMethod(@js($key), 'completeImageEditorReplacement', { fileKey, replacedKey, metadata }),
-                        reconcileImageEditorReplacementUsing: (fileKey, replacedKey) => $wire.callSchemaComponentMethod(@js($key), 'reconcileImageEditorReplacement', { fileKey, replacedKey }),
-                        acceptedFileTypes: @js($getAcceptedFileTypes()),
-                        automaticallyCropImagesAspectRatio: @js($automaticallyCropImagesAspectRatio),
-                        automaticallyOpenImageEditorForAspectRatio: @js($getAutomaticallyOpenImageEditorForAspectRatio()),
-                        automaticallyResizeImagesMode: @js($getAutomaticallyResizeImagesMode()),
-                        automaticallyResizeImagesHeight: @js($automaticallyResizeImagesHeight),
-                        automaticallyResizeImagesWidth: @js($automaticallyResizeImagesWidth),
-                        cancelUploadUsing: (fileKey) => {
-                            $wire.cancelUpload(`{{ $statePath }}.${fileKey}`)
-                        },
-                        canEditSvgs: @js($canEditSvgs()),
-                        confirmSvgEditingMessage: @js(__('filament-forms::components.file_upload.editor.svg.messages.confirmation')),
-                        deleteUploadedFileUsing: async (fileKey) => {
-                            return await $wire.callSchemaComponentMethod(
-                                @js($key),
-                                'deleteUploadedFile',
-                                { fileKey },
-                            )
-                        },
-                        disabledSvgEditingMessage: @js(__('filament-forms::components.file_upload.editor.svg.messages.disabled')),
-                        getUploadedFilesUsing: (() => {
-                            let initial = @js($initialIndex);
-                            return async () => {
-                            if (initial !== null) { const files = initial; initial = null; return files }
-                            return await Livewire.fireAction(
-                                $wire.__instance,
-                                'callSchemaComponentMethod',
-                                [@js($key), 'getUploadedFiles'],
-                                { async: true },
-                            )
-                            }
-                        })(),
-                        hasCircleCropper: @js($hasCircleCropper),
-                        hasImageEditor: @js($hasImageEditor),
-                        imageEditorEmptyFillColor: @js($getImageEditorEmptyFillColor()),
-                        imageEditorMode: @js($getImageEditorMode()),
-                        imageEditorViewportHeight: @js($getImageEditorViewportHeight()),
-                        imageEditorViewportWidth: @js($getImageEditorViewportWidth()),
-                        imagePreviewHeight: @js($getImagePreviewHeight()),
-                        isAvatar: false,
-                        isDeletable: @js($isDeletable()),
-                        isDisabled: @js($isDisabled),
-                        isDownloadable: false,
-                        isImageEditorExplicitlyEnabled: @js($isImageEditorExplicitlyEnabled),
-                        isMultiple: @js($isMultiple),
-                        isOpenable: false,
-                        isPasteable: @js($isPasteable()),
-                        isPreviewable: false,
-                        isReorderable: @js($isReorderable()),
-                        isSvgEditingConfirmed: @js($isSvgEditingConfirmed()),
-                        itemPanelAspectRatio: @js($getItemPanelAspectRatio()),
-                        loadingIndicatorPosition: @js($getLoadingIndicatorPosition()),
-                        locale: @js(app()->getLocale()),
-                        maxFiles: @js($maxFiles = $getMaxFiles()),
-                        maxFilesValidationMessage: @js($maxFiles ? trans_choice('validation.max.array', $maxFiles, ['attribute' => $getValidationAttribute(), 'max' => $maxFiles]) : null),
-                        maxParallelUploads: @js($getMaxParallelUploads()),
-                        maxSize: @js(($size = $getMaxSize()) ? "{$size}KB" : null),
-                        mimeTypeMap: @js($getMimeTypeMap()),
-                        minSize: @js(($size = $getMinSize()) ? "{$size}KB" : null),
-                        panelAspectRatio: @js($getPanelAspectRatio()),
-                        panelLayout: @js($getPanelLayout()),
-                        placeholder: '',
-                        removeUploadedFileButtonPosition: @js($getRemoveUploadedFileButtonPosition()),
-                        removeUploadedFileUsing: async (fileKey) => {
-                            return await $wire.callSchemaComponentMethod(
-                                @js($key),
-                                'removeUploadedFile',
-                                { fileKey },
-                            )
-                        },
-                        reorderUploadedFilesUsing: async (fileKeys) => {
-                            return await $wire.callSchemaComponentMethod(
-                                @js($key),
-                                'reorderUploadedFiles',
-                                { fileKeys },
-                            )
-                        },
-                        shouldAppendFiles: @js($shouldAppendFiles()),
-                        shouldAutomaticallyUpscaleImagesWhenResizing: @js($shouldAutomaticallyUpscaleImagesWhenResizing()),
-                        shouldOrientImageFromExif: @js($shouldOrientImagesFromExif()),
-                        shouldTransformImage: @js($automaticallyCropImagesAspectRatio || $automaticallyResizeImagesHeight || $automaticallyResizeImagesWidth),
-                        state: $wire.{{ $applyStateBindingModifiers("\$entangle('{$statePath}')") }},
-                        uploadButtonPosition: @js($getUploadButtonPosition()),
-                        uploadingMessage: @js($getUploadingMessage()),
-                        uploadProgressIndicatorPosition: @js($getUploadProgressIndicatorPosition()),
-                        uploadUsing: (fileKey, file, success, error, progress) => {
-                            $wire.upload(
-                                `{{ $statePath }}.${fileKey}`,
-                                file,
-                                () => {
-                                    success(fileKey)
-                                },
-                                error,
-                                (progressEvent) => {
-                                    progress(true, progressEvent.detail.progress, 100)
-                                },
-                            )
-                        },
-                    })"
+            @if (isset($nativeRenderConfig['renderConfigurationId'])) data-fff-control-configuration-id="{{ $nativeRenderConfig['renderConfigurationId'] }}" @endif
+            data-fff-native-upload-config="{{ json_encode($nativeRenderConfig, JSON_THROW_ON_ERROR) }}"
+            x-data="{{ $usesImageReplacementTransport ? 'fileUploadEditorTransport' : 'fileUploadTransport' }}({ ...JSON.parse($el.dataset.fffNativeUploadConfig), state: $wire.{{ $applyStateBindingModifiers("\$entangle('{$statePath}')") }} })"
             wire:ignore
-            wire:key="{{ $livewireKey }}.upload.{{
-                substr(md5(serialize([
-                    $isDisabled,
-                ])), 0, 64)
-            }}"
+            wire:key="{{ $livewireKey }}.upload.{{ $transportFingerprint }}"
             {{
                 $attributes
                     ->merge([
@@ -134,11 +89,11 @@
                         ($alignment instanceof Alignment) ? "fi-align-{$alignment->value}" : $alignment,
                     ])
             }}
-            x-effect="$dispatch('register-file-pond', { component: $data, pond: pond, ready: !!pond && !isInitializing, error: error })"
         >
             <x-filament-flex-fields::assets
-                :component="$hasImageEditor && ! $isDisabled ? 'file-upload-editor-transport' : 'file-upload-transport'"
-                :consumer="$livewireKey.'.transport'" :schema-component="$field" />
+                :component="$usesImageReplacementTransport ? 'file-upload-editor-transport' : 'file-upload-transport'"
+                :consumer="$livewireKey.'.transport'" :schema-component="$field"
+                :capabilities="$hasImageEditor && ! $isDisabled ? ['image-editor'] : []" />
             <div class="fi-fo-file-upload-input-ctn fff-flex-file-upload__transport" aria-hidden="true" inert>
                 <input
                     x-ref="input"

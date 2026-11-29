@@ -23,6 +23,32 @@ This reference lists the customer configuration surface. Use [the usage guide](/
 
 [Validation examples](/docs/file-upload-storage-and-validation).
 
+## Temporary transport
+
+FLEX Upload uses its own lightweight transfer collection and Livewire's upload
+API by default. It does not mount FilePond. Disk storage, model persistence,
+server validation and optional Spatie integration keep their existing configuration.
+No transport setting is required:
+
+```php
+FlexFileUpload::make('attachments')
+    ->disk('private')
+    ->directory('documents')
+    ->multiple();
+```
+
+The image editor loads Cropper.js geometry when opened; FLEX owns its interface,
+adjustments and upload lifecycle. Automatic crop/resize preparation loads only
+when configured and an image is actually transferred. Avatar cropping uses the
+separate lightweight inline workspace.
+
+`uploadTransport('livewire')` explicitly selects the default. The earlier `native`
+value is a compatibility alias for that same transport; it does not load FilePond.
+The field currently sends whole files; pause/resume restarts the request. This
+setting alone does not enable chunked or S3 Multipart uploads.
+
+For a custom upload interface, follow [resumable chunk uploads](/docs/file-upload-resumable-uploads) or [direct uploads with S3 Multipart](/docs/file-upload-s3#direct-uploads-with-s3-multipart).
+
 ## Layout and presentation
 
 | Method | Options / default |
@@ -127,6 +153,14 @@ FlexFileUpload::make('attachments')->multiple()->uploadLayout(UploadLayout::Grid
 
 [Avatar examples](/docs/file-upload-images-and-sources#any-avatar-provider).
 
+## Avatar gallery
+
+| Method | Purpose |
+| --- | --- |
+| `avatarGallery(AvatarGallery\|bool\|Closure\|null $gallery = true)` | Optional avatar browser. `true` shows the five FLEX collections. Pass a custom gallery to choose collections and add optional DiceBear styles. |
+
+[Avatar gallery examples and every configuration option](/docs/file-upload-avatar-gallery).
+
 ## Information editor
 
 | Method | Purpose |
@@ -170,7 +204,7 @@ The field extends Filament FileUpload and retains its normal form/validation API
 | Images | `avatar`, `imageEditor`, `circleCropper`, `imageEditorAspectRatios`, `imageCropAspectRatio`, `imageResizeMode`, `imageResizeTargetWidth`, `imageResizeTargetHeight` |
 | Form | `label`, `helperText`, `disabled`, `hidden`, `visible`, `columnSpan` |
 
-Replacing inherited low-level storage callbacks such as `saveUploadedFileUsing()` means your callback owns persistence and may bypass the Media OS lifecycle. Prefer `mediaWriteUsing()`, processors and finalizers when retaining Media OS behavior. Native FilePond panel/button-position options chiefly apply to its avatar/editor UI; FLEX lists/grids own their presentation layout.
+Replacing inherited low-level storage callbacks such as `saveUploadedFileUsing()` means your callback owns persistence and may bypass the Media OS lifecycle. Prefer `mediaWriteUsing()`, processors and finalizers when retaining Media OS behavior. Inherited FilePond panel/button-position options do not control FLEX layout; use the FLEX presentation settings above.
 
 ## Optional Spatie field
 
@@ -253,7 +287,7 @@ Import `Filament\Notifications\Notification` in the example above. A callback ma
 
 `compactHeader()` removes file-header illustrations and puts the description and Select files control in a short row; narrow containers stack them. It works with both list and grid and does not change tile size or file-row density. URL/camera source controls retain their source-specific presentation. `compactList()` remains a separate option for smaller file rows. JSON configuration supports `compact_header: true`.
 
-For multiple uploads, `maxFiles(5)` disables Select files and further browsing/drop additions once five active rows occupy the slots. Queued, uploading and failed files reserve slots until removed. Removing a row enables adding again. Native FilePond admission and server validation remain authoritative if client state is forged or several files are chosen at once. A single-file field retains replacement behavior; the limit lock applies to multiple fields.
+For multiple uploads, `maxFiles(5)` disables Select files and further browsing/drop additions once five active rows occupy the slots. Queued, uploading and failed files reserve slots until removed. Removing a row enables adding again. FLEX admission checks the complete selection, and server validation remains authoritative if client state is forged or several files are chosen at once. A single-file field retains replacement behavior; the limit lock applies to multiple fields.
 
 
 ## Grid sizes and actions

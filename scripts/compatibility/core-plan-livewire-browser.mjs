@@ -29,6 +29,14 @@ window.probeResult = (async () => {
     for (const batch of full.querySelectorAll('[data-fff-asset-batch]')) assert(readReferencedPlan(batch) === oldPlan, 'Native full response was not admitted before morph')
     assert(readReferencedPlan(first) === oldPlan, 'Removing an old template invalidated a retained owner')
     proofs.push('full response admission precedes native DOM replacement and preserves existing owner projections')
+    const inertTemplate = document.createElement('template')
+    inertTemplate.innerHTML = fixture.full
+    inertTemplate.content.querySelector('[data-fff-plan-definition]').remove()
+    for (const batch of inertTemplate.content.querySelectorAll('[data-fff-asset-batch]')) {
+        assert(batch.ownerDocument !== document && batch.ownerDocument.defaultView === null, 'Fixture must use a native inert template document')
+        assert(readReferencedPlan(batch) === oldPlan, 'Native inert template lost response-admitted metadata before adoption')
+    }
+    proofs.push('native template-owned markers resolve admitted metadata before Livewire adopts their document')
     const island = parse(fixture.island), comments = [...island.childNodes].filter(node => node.nodeType === Node.COMMENT_NODE)
     assert(comments.length === 2 && island.querySelector('br'), 'Native island boundaries changed')
     island.querySelector('[data-fff-plan-definition]').remove(); document.body.append(island)

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjanczak\FilamentFlexFields\Filament\Forms\Components\Concerns\FlexFileUpload;
 
 use Bjanczak\FilamentFlexFields\Filament\Forms\Components\Spatie\FlexSpatieMediaLibraryFileUpload;
+use Bjanczak\FilamentFlexFields\Support\FileUpload\Media\Processing\ProcessingStatusBatch;
 use Bjanczak\FilamentFlexFields\Support\Media\Images\Queue\ConversionQueueOptions;
 use Closure;
 use Filament\Forms\Components\BaseFileUpload;
@@ -62,5 +63,16 @@ trait FlexFileUploadConversionQueue
     public function getMediaProcessingFiles(): array
     {
         return $this->getUploadedFiles() ?? [];
+    }
+
+    /** @param array<array-key, mixed> $componentKeys
+     * @return array<string, array{files: array<array-key, mixed>|null, error: string|null}>
+     */
+    #[ExposedLivewireMethod]
+    #[Renderless]
+    public function getMediaProcessingBatch(array $componentKeys): array
+    {
+        return app(ProcessingStatusBatch::class)
+            ->read($this->getLivewire(), $componentKeys);
     }
 }

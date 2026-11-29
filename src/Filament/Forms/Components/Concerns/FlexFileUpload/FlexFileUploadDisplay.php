@@ -18,6 +18,27 @@ use InvalidArgumentException;
 /** Presentation options are independent of native transport and persistence. @mixin FileUpload */
 trait FlexFileUploadDisplay
 {
+    protected string|Closure $flexUploadTransport = 'livewire';
+
+    /** Select the explicitly configured temporary transport; permanent storage is unchanged. */
+    public function uploadTransport(string|Closure $transport): static
+    {
+        $this->flexUploadTransport = $transport;
+
+        return $this;
+    }
+
+    public function getFlexUploadTransport(): string
+    {
+        $transport = $this->evaluate($this->flexUploadTransport);
+        if (! in_array($transport, ['native', 'livewire'], true)) {
+            throw new InvalidArgumentException('Upload transport must be native or livewire.');
+        }
+
+        // The early preview name remains an alias; no branch loads the former FilePond engine.
+        return 'livewire';
+    }
+
     protected string|Closure $flexFileUploadVariant = 'primary';
 
     protected bool|Closure $flexRemainingSlotsLabel = false;
@@ -351,6 +372,7 @@ trait FlexFileUploadDisplay
                 ? Translations::get('filament-flex-fields::default.file_upload.remaining_slots') : null,
             'maxFiles' => $this->getMaxFiles(), 'showFileIcon' => $this->shouldShowFileIcon(),
             'isAvatar' => $this->isAvatar(),
+            'avatarGallery' => $this->getAvatarGalleryConfiguration(),
             'previewThumbnailSize' => $this->getPreviewThumbnailSize(),
             'previewThumbnailMaxPixels' => min($this->getImageLimits()->sourcePixels, intdiv($this->getImageLimits()->workingBytes, 16)),
             'transportEvents' => $this->getUploadTransportConfiguration(),
@@ -359,6 +381,8 @@ trait FlexFileUploadDisplay
             'fileClickPreview' => $this->shouldPreviewFileOnClick(),
             'hasFileViewerMetadata' => $this->hasFileViewerMetadata(),
             'hasFileMetadataEditor' => $this->hasFileMetadataEditor(),
+            'hasAiImageEditor' => $this->hasAiImageEditor(),
+            ...($this->hasImageAnnotations() ? ['hasImageAnnotations' => true] : []),
             'fileIcons' => FileIconCatalog::configuration(),
             'hasImageEditor' => $this->isImageEditorExplicitlyEnabled() && ! $this->isDisabled(),
             'canEditSvgs' => $this->canEditSvgs(), 'maxBytes' => ($this->getMaxSize() ?? 25600) * 1024,

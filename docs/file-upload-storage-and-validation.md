@@ -113,7 +113,7 @@ FlexFileUpload::make('attachments')
     ->multiple()->disk('s3')->directory('customer-documents')->visibility('private');
 ```
 
-Configure Laravel disk credentials, permissions, signing and browser delivery. Private signing failure does not fall back to public links.
+Private signing failure does not fall back to public links. For disk credentials, buckets with ACLs disabled, signed previews and large-file transfers, follow the [Amazon S3 guide](/docs/file-upload-s3).
 
 ## Scoped directories
 

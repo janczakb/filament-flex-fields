@@ -13,6 +13,7 @@ use Bjanczak\FilamentFlexFields\Support\Assets\Publication\PublicationLock;
 use Bjanczak\FilamentFlexFields\Support\Assets\Publication\ReleaseDirectoryPublisher;
 use Bjanczak\FilamentFlexFields\Support\Assets\Publication\ReleaseInventory;
 use Bjanczak\FilamentFlexFields\Support\Components\ComponentRegistry;
+use Bjanczak\FilamentFlexFields\Support\FileUpload\Avatar\FlexAvatarAssets;
 use Filament\Support\Facades\FilamentAsset;
 use Illuminate\Filesystem\Filesystem;
 use RuntimeException;
@@ -58,13 +59,24 @@ final class ComponentAssetPublisher
         $inventory = $builtin->inventory();
         $builtinDirectory = $builtin->publicDirectory($prefix);
         $ownsBuiltin = $this->ownsBuiltinAssets($builtin, $inventory->sourceRoot);
+        $avatars = $ownsBuiltin ? FlexAvatarAssets::inventory() : null;
+        $avatarDirectory = $avatars === null ? null : FlexAvatarAssets::publicDirectory();
         if ($ownsBuiltin) {
             $releasePublisher->preflight($inventory, $root, $builtinDirectory);
+        }
+        if ($avatars !== null && $avatarDirectory !== null) {
+            $releasePublisher->preflight($avatars, $root, $avatarDirectory);
         }
         $reserved = $root.'/'.ReleaseInventory::prefix($prefix).'filament-flex-fields-assets/core';
         foreach ($files as [, $destination]) {
             if ($destination === $reserved || str_starts_with($destination, $reserved.'/') || str_starts_with($reserved, $destination.'/')) {
                 throw new RuntimeException('Legacy asset overlaps the reserved builtin release tree.');
+            }
+            if ($avatarDirectory !== null) {
+                $directory = $root.'/'.$avatarDirectory;
+                if ($destination === $directory || str_starts_with($destination, $directory.'/') || str_starts_with($directory, $destination.'/')) {
+                    throw new RuntimeException('Legacy asset overlaps the FLEX Avatars release.');
+                }
             }
         }
         $packages = $this->registry->packageAssets()->packages;
@@ -85,6 +97,11 @@ final class ComponentAssetPublisher
         }
         if ($ownsBuiltin) {
             $published = $releasePublisher->publish($inventory, $root, $builtinDirectory);
+            $result['copied'] += $published['copied'];
+            $result['unchanged'] += $published['unchanged'];
+        }
+        if ($avatars !== null && $avatarDirectory !== null) {
+            $published = $releasePublisher->publish($avatars, $root, $avatarDirectory);
             $result['copied'] += $published['copied'];
             $result['unchanged'] += $published['unchanged'];
         }

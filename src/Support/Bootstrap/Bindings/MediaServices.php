@@ -30,6 +30,7 @@ final class MediaServices
 {
     public static function register(Application $app): void
     {
+        UploadServices::register($app);
         $app->scoped(MediaIngress::class);
         $app->scoped(MediaExtensionState::class);
         $app->scoped(MediaRegistry::class);

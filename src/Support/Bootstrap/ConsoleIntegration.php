@@ -9,14 +9,18 @@ use Bjanczak\FilamentFlexFields\Console\AssetsDoctorCommand;
 use Bjanczak\FilamentFlexFields\Console\AssetsExplainCommand;
 use Bjanczak\FilamentFlexFields\Console\ComponentRemovalImpactCommand;
 use Bjanczak\FilamentFlexFields\Console\DescribeComponentsCommand;
+use Bjanczak\FilamentFlexFields\Console\InstallResumableUploadsCommand;
 use Bjanczak\FilamentFlexFields\Console\InstallWhisperRuntimeCommand;
 use Bjanczak\FilamentFlexFields\Console\MakeFlexComponentPackageCommand;
 use Bjanczak\FilamentFlexFields\Console\MakeFlexFieldSchemaMigrationCommand;
 use Bjanczak\FilamentFlexFields\Console\MediaDoctorCommand;
 use Bjanczak\FilamentFlexFields\Console\MediaProbeCommand;
+use Bjanczak\FilamentFlexFields\Console\MigrateImageAnnotationsCommand;
 use Bjanczak\FilamentFlexFields\Console\PruneCaptureMediaCommand;
+use Bjanczak\FilamentFlexFields\Console\PruneImageEditsCommand;
 use Bjanczak\FilamentFlexFields\Console\PruneMediaConversionJournalsCommand;
 use Bjanczak\FilamentFlexFields\Console\PruneMediaStagingCommand;
+use Bjanczak\FilamentFlexFields\Console\PruneResumableUploadsCommand;
 use Bjanczak\FilamentFlexFields\Console\PublishComponentAssetsCommand;
 use Bjanczak\FilamentFlexFields\Console\WhisperRuntimeStatusCommand;
 use Bjanczak\FilamentFlexFields\Support\Assets\Build\AssetBuildValidator;
@@ -51,6 +55,10 @@ final class ConsoleIntegration
                 MakeFlexComponentPackageCommand::class,
                 PublishComponentAssetsCommand::class,
                 InstallWhisperRuntimeCommand::class,
+                InstallResumableUploadsCommand::class,
+                MigrateImageAnnotationsCommand::class,
+                PruneResumableUploadsCommand::class,
+                PruneImageEditsCommand::class,
                 WhisperRuntimeStatusCommand::class,
                 PruneCaptureMediaCommand::class,
                 PruneMediaStagingCommand::class,

@@ -132,6 +132,9 @@ The field inherits the document features and configuration of [Filament Rich Edi
 
 ---
 
+
+To insert images from a shared Studio workspace, add the optional [FLEX Media Studio picker](/docs/file-upload-media-studio#insert-library-images-with-flexricheditor).
+
 ## Quick start
 
 ```php
