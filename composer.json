@@ -68,7 +68,7 @@
         "useflex/avatars": "^0.1.1"
     },
     "require-dev": {
-        "dicebear/core": "^10.7",
+        "dicebear/core": "^11.1",
         "dicebear/styles": "^10.6",
         "filament/spatie-laravel-media-library-plugin": "^5.6",
         "laravel/ai": "^1.3",
