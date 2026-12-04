@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9a6760c0369908f8b06daa7bbe788c87",
+    "content-hash": "ec7ad4142a1d70df9527c6f8772293d3",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -8945,16 +8945,16 @@
         },
         {
             "name": "dicebear/styles",
-            "version": "v10.6.0",
+            "version": "v11.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dicebear/styles.git",
-                "reference": "22a9abebc54ed68275da811573204ad83db646b8"
+                "reference": "5e0ecf9b325c3bbfaae192451232aa491bdff454"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dicebear/styles/zipball/22a9abebc54ed68275da811573204ad83db646b8",
-                "reference": "22a9abebc54ed68275da811573204ad83db646b8",
+                "url": "https://api.github.com/repos/dicebear/styles/zipball/5e0ecf9b325c3bbfaae192451232aa491bdff454",
+                "reference": "5e0ecf9b325c3bbfaae192451232aa491bdff454",
                 "shasum": ""
             },
             "type": "library",
@@ -8962,9 +8962,9 @@
             "description": "Official DiceBear avatar styles.",
             "support": {
                 "issues": "https://github.com/dicebear/styles/issues",
-                "source": "https://github.com/dicebear/styles/tree/v10.6.0"
+                "source": "https://github.com/dicebear/styles/tree/v11.1.0"
             },
-            "time": "2026-08-26T20:01:26+00:00"
+            "time": "2026-12-01T07:37:13+00:00"
         },
         {
             "name": "doctrine/deprecations",
