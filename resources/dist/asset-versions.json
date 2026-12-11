@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "release": "0efaf2ba29c15b9cdcb946d0a2dfa1bfb81672fb1e61176d87f757237790a9ab",
+  "release": "a145a4172f06e893131f0c4d1afb16c4e6c93ad3bb928057792b18ea23674118",
   "assets": {
     "assets/barcode-scanner-field/barcode-scan-success.mp3": "fef38e83de67a096494b3b0ae7fc0e5a5a84df59cfa1e3ea65fd5d06595e9f8a",
     "assets/country-flags/ac.svg": "3acc0d1b3156debe149d1ea086c7eda3dfd5ecd7fd14b7a3e385ae63cd71ab64",
@@ -525,7 +525,7 @@
     "css/checklist-indicator.css": "63b09a26f76842b57293ec35bbd7deb0bea53e64183737bb4844787d9f5f5738",
     "css/choice-cards.css": "f6d724e73012fcd2caed086371eedcf03fb1caf81bce524e50084faac2c7c101",
     "css/color-swatch.css": "7f5a91ef8bebc9717c47e5a4b286d69d5b5e4125809c70d7fe4dc74c073ecac7",
-    "css/core.css": "acbd6b0281a1555f8c2d5b97b3a0a6a81ff2f027ad817ede4cef68e7450c65c8",
+    "css/core.css": "852bb1e77c53dbe390474574695fef176826ff695a337941477ea3618bd0fb60",
     "css/country-map-field.css": "931cfb59b8f5eaa6b354ca7a2456741533e4d1ef4e1d718e278b9c5ed20c3da6",
     "css/cover-card.css": "4d4f408459149d08c9bfecc4c6ef2ba46d35df84c644a05265fb5743501e458a",
     "css/credit-card.css": "88efa760d85db3700a599d7b216e333c10026a1b939f0b126d40c3a8ed7ce937",
@@ -1129,7 +1129,7 @@
     "css/checklist-indicator.css": 1423,
     "css/choice-cards.css": 22145,
     "css/color-swatch.css": 2922,
-    "css/core.css": 27800,
+    "css/core.css": 27810,
     "css/country-map-field.css": 3825,
     "css/cover-card.css": 4600,
     "css/credit-card.css": 12132,

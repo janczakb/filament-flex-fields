@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { build } from 'esbuild'
+import { compile } from '@tailwindcss/node'
 import { createServer } from 'node:http'
 import { launchCoreBrowser } from './browser-profile.mjs'
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
@@ -39,6 +40,13 @@ const resources = {
     a: '.cascade-image { color: rgb(10, 20, 30) }',
     b: '.cascade-image { color: rgb(40, 50, 60) }',
 }
+const hostTheme = await compile(`
+    @layer theme, base, components, utilities;
+    @import "tailwindcss/theme" layer(theme);
+    @import "tailwindcss/utilities" layer(utilities) source(none);
+    @theme { --spacing: 5px; }
+`, { base: resolve('resources/css'), onDependency() {} })
+resources['host-theme'] = hostTheme.build(['flex', 'hidden', 'sm:contents', 'sm:flex', 'mt-4'])
 resources['foundation-core'] = await readFile('resources/dist/css/core.css', 'utf8')
 resources['foundation-catalog'] = await readFile('resources/dist/css/playground.css', 'utf8')
 const baselinePath = process.argv.find(argument => argument.startsWith('--baseline-playground='))?.slice('--baseline-playground='.length)
@@ -74,6 +82,41 @@ const browser = await launchCoreBrowser({ headless: true })
 const page = await browser.newPage()
 page.on('pageerror', error => errors.push(error.message))
 try {
+    // Issue #298: native markup can carry both a base and responsive utility,
+    // even on routes without any FLEX component.
+    for (const files of [['host-theme', 'foundation-core'], ['foundation-core', 'host-theme'], ['foundation-core']]) {
+        await page.goto(origin)
+        const compiledRules = await page.evaluate(async files => {
+            document.body.innerHTML = '<div class="flex sm:contents"></div><div class="hidden sm:flex"></div>'
+                + '<div class="mt-4"></div><div class="grid"></div>'
+            for (const file of files) {
+                await new Promise((resolve, reject) => {
+                    const link = document.createElement('link')
+                    link.rel = 'stylesheet'
+                    link.href = `/${file}.css`
+                    link.onload = resolve
+                    link.onerror = reject
+                    document.head.appendChild(link)
+                })
+            }
+            const core = [...document.styleSheets].find(sheet => sheet.href?.endsWith('/foundation-core.css'))
+            const fallback = [...core.cssRules].find(rule => rule.name === 'utilities.flex-fields')
+            const containsImportant = rules => [...rules].some(rule =>
+                (rule.style && [...rule.style].some(name => rule.style.getPropertyPriority(name) === 'important'))
+                || (rule.cssRules && containsImportant(rule.cssRules)))
+            return { fallback: !!fallback, important: !!fallback && containsImportant(fallback.cssRules) }
+        }, files)
+        assert.deepEqual(compiledRules, { fallback: true, important: false })
+        const display = () => page.locator('body > div').evaluateAll(elements => elements.map(el => getComputedStyle(el).display))
+        await page.setViewportSize({ width: 390, height: 800 })
+        assert.deepEqual(await display(), ['flex', 'none', 'block', 'grid'])
+        await page.setViewportSize({ width: 900, height: 800 })
+        assert.deepEqual(await display(), files.includes('host-theme') ? ['contents', 'flex', 'block', 'grid'] : ['flex', 'none', 'block', 'grid'])
+        if (files.includes('host-theme')) {
+            assert.equal(await page.locator('.mt-4').evaluate(el => getComputedStyle(el).marginTop), '20px')
+        }
+        proofs.push(`host responsive utilities and tokens take priority when present: ${files.join(', ')}`)
+    }
     for (const reverse of [false, true]) for (const activation of ['ab', 'ba', 'concurrent']) {
         requests.clear()
         await page.goto(`${origin}/?reverse=${reverse}`)

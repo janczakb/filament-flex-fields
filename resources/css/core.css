@@ -1,5 +1,9 @@
-@import "tailwindcss/theme";
-@import "tailwindcss/utilities" source(none);
+/* Keep Filament's layer order even when this stylesheet loads first.
+ * Normal rules in the host's parent layers outrank FLEX's fallback sublayers.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme.flex-fields);
+@import "tailwindcss/utilities" layer(utilities.flex-fields) source(none);
 @import "./base.css";
 @import "./core/tailwind-foundation.css";
 
@@ -14,6 +18,11 @@
 @source "../../src/**/*.php";
 @source "../views/**/*.blade.php";
 @source "../js/**/*.js";
+
+/* These are extracted from a comment and JS expressions, not class attributes.
+ * Important declarations reverse layer precedence, so do not emit them globally.
+ */
+@source not inline("!visible max-w-[14rem]!");
 
 @import "./core/hint-icon.css";
 @import "./core/hint-tooltips.css";

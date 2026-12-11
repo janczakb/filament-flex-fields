@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.2] - 2026-12-11
+
+### Fixed
+
+- **Filament custom themes** — responsive Tailwind utilities such as `sm:contents` and `sm:flex` now take precedence over FLEX Fields fallback utilities in either stylesheet load order. ([#298](https://github.com/janczakb/filament-flex-fields/issues/298))
+
 ## [4.1.1] - 2026-11-29
 
 ### Fixed
