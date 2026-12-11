@@ -53,7 +53,7 @@ if (phase === 'contracts') {
     add('native-startup-lifecycle', [node, 'scripts/core/measure-startup.mjs', '--samples=1', '--verify-dynamic=true', '--cycles=100',
         '--output=' + path.join(output, 'reports/native-startup-lifecycle.json')])
 } else if (phase === 'composer') {
-    probe('core-author-tooling.php', ['--composer-install', '--composer-browser', '--filament-floor'])
+    probe('core-author-tooling.php', ['--composer-install', '--composer-browser', '--filament-current-series'])
 } else if (phase === 'performance') {
     assert.equal(engine, 'chromium', 'CPU/heap performance budgets use the documented Chromium CDP profile')
     add('registry-performance', [php, 'scripts/core/registry-benchmark.php'])

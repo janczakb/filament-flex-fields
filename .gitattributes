@@ -49,3 +49,4 @@
 
 # Maintainer compiler boundary; Composer consumers use the sealed browser release.
 /tsconfig.json export-ignore
+/.agents/ export-ignore

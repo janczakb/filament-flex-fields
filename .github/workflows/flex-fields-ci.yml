@@ -346,12 +346,15 @@ jobs:
           - php: '8.3'
             filament: '5.9.0'
             label: '5.9.0'
+            legacy: true
           - php: '8.4'
             filament: '5.9.0'
             label: '5.9.0'
+            legacy: true
           - php: '8.5'
             filament: '5.9.0'
             label: '5.9.0'
+            legacy: true
           - php: '8.3'
             filament: '^5.9'
             label: 'latest-5.x'
