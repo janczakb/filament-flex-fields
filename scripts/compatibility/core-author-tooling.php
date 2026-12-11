@@ -241,8 +241,9 @@ PHP, $providerSource, $compositionChanges);
     file_put_contents($application.'/composer.json', json_encode([
         'name' => 'acceptance/isolated-application', 'type' => 'project',
         'require' => ['janczakb/filament-flex-fields' => '4.0.0', 'acceptance/summary' => '1.0.0', 'acceptance/status' => '1.0.0',
-            'filament/filament' => in_array('--filament-floor', $_SERVER['argv'] ?? [], true)
-                ? '5.9.0' : InstalledVersions::getPrettyVersion('filament/filament'),
+            // Historical exact-version coverage belongs to the dedicated compatibility matrix.
+            'filament/filament' => in_array('--filament-current-series', $_SERVER['argv'] ?? [], true)
+                ? '^5.9' : InstalledVersions::getPrettyVersion('filament/filament'),
             'orchestra/testbench' => InstalledVersions::getPrettyVersion('orchestra/testbench')],
         'repositories' => [$package('janczakb/filament-flex-fields', '4.0.0', $archives['core']), $package('acceptance/summary', '1.0.0', $archives['extension']), $package('acceptance/status', '1.0.0', $archives['status'])],
         'config' => ['allow-plugins' => false, 'platform' => ['php' => '8.3.33']], 'minimum-stability' => 'stable', 'prefer-stable' => true,
