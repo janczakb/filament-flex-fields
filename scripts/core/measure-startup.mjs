@@ -255,7 +255,8 @@ try {
         page.on('requestfailed', request => errors.push(request.url() + ': ' + request.failure()?.errorText))
         page.on('response', response => { if (response.status() >= 400) errors.push(response.status() + ': ' + response.url()) })
         page.on('request', request => { if (request.method() === 'POST' && /\/livewire-[a-z0-9]+\/update$/.test(new URL(request.url()).pathname)) browserNativeRequests++ })
-        await page.route('**/components/flex-core-runtime.js', async route => { runtimeRequested = true; await held; await route.continue() })
+        const runtimeModule = '**/components/flex-core-runtime.js'
+        await page.route(runtimeModule, async route => { runtimeRequested = true; await held; await route.continue() })
         try {
             await page.goto(origin + '/cost?case=dynamic', { waitUntil: 'networkidle' })
             assert.equal(runtimeRequested, false, 'Empty panel eagerly imported runtime.')
@@ -279,6 +280,8 @@ try {
             assert.equal(await input.inputValue(), 'First dynamic owner is ready')
             assert.equal(nativeRequests, 1)
             assert.equal(browserNativeRequests, 1)
+            await nativeRequestsTracker.drain()
+            await page.unroute(runtimeModule)
             assert.deepEqual(errors, [])
             dynamicMount = { passed: true, nativeRequests, browserNativeRequests, errors, proof: 'An initially empty native panel defers the original Action while runtime import is held; after release its real Livewire request renders the first FLEX field in a native modal and awaits factory readiness before interaction.' }
             await page.getByRole('button', { name: 'Open child FLEX field', exact: true }).click()

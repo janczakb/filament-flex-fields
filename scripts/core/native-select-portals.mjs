@@ -6,13 +6,13 @@ export async function verifyNativeSelectPortals(page, origin, waitForRequests) {
     // deliberately replaces its document; keep all request-failure assertions.
     assert.equal(typeof waitForRequests, 'function')
     await waitForRequests()
+    const trigger = page.getByRole('button', {name: 'Page select 1', exact: true})
     let release, requested = false
     const held = new Promise(resolve => { release = resolve })
     const holdModule = async route => { requested = true; await held; await route.continue() }
     await page.route('**/components/select-field.js', holdModule)
     try {
         await page.goto(origin + '/cost?case=portal-page', {waitUntil: 'domcontentloaded'})
-        const trigger = page.getByRole('button', {name: 'Page select 1', exact: true})
         await trigger.waitFor({state: 'visible'})
         await page.waitForFunction(() => !!window.FffAssetInjector)
         assert.equal(await page.evaluate(() => [...document.querySelectorAll('.fff-select-field__interactive')]
@@ -26,12 +26,13 @@ export async function verifyNativeSelectPortals(page, origin, waitForRequests) {
         release()
         await page.getByRole('listbox', {name: 'Page select 1', exact: true}).waitFor({state: 'visible'})
         assert.equal(requested, true)
-        await page.getByRole('option', {name: 'Beta', exact: true}).click()
-        assert.match(await trigger.innerText(), /Beta/)
     } finally {
         release()
         await page.unroute('**/components/select-field.js', holdModule)
     }
+    // End browser interception before the interaction can schedule a Livewire update.
+    await page.getByRole('option', {name: 'Beta', exact: true}).click()
+    assert.match(await trigger.innerText(), /Beta/)
     await waitForRequests()
     await page.goto(origin + '/cost?case=portal')
     await page.getByRole('button', {name: 'Open first FLEX field', exact: true}).click()
