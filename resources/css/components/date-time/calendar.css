@@ -4,7 +4,7 @@
     --fff-dt-hover: oklch(96% 0 0);
     --fff-dt-selection: var(--primary-600, #2563eb);
     --fff-dt-selected-ink: #fff;
-    --fff-select-menu-radius: 26px;
+    --fff-select-menu-radius: var(--fff-menu-radius-override, var(--fff-radius-control, var(--radius-lg, 26px)));
     --fff-select-menu-bg: #fff;
     --fff-select-menu-blur: none;
     --fff-select-menu-shadow: 0 20px 48px oklch(0% 0 0 / .105), 0 3px 10px oklch(0% 0 0 / .045);
@@ -61,7 +61,7 @@
 .fff-dt-calendar__day[aria-current="date"] .fff-dt-calendar__number::after { content:""; position:absolute; width:4px; height:4px; border-radius:50%; background:currentColor; top:calc(100% + 4px); left:calc(50% - 2px); }
 .fff-dt-calendar__selection { position:absolute; border-radius:50%; background:var(--fff-dt-selection); pointer-events:none; visibility:hidden; will-change:transform; }
 .fff-dt-calendar__periods { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
-.fff-dt-calendar__period { position:relative; z-index:1; border:0; padding:0; background:transparent; color:inherit; font:inherit; height:44px; border-radius:12px; cursor:pointer; font-size:14px; }
+.fff-dt-calendar__period { position:relative; z-index:1; border:0; padding:0; background:transparent; color:inherit; font:inherit; height:44px; border-radius:var(--fff-radius-pill, var(--radius-md, 12px)); cursor:pointer; font-size:14px; }
 .fff-dt-calendar__period:hover { background:var(--fff-dt-hover); }
 .fff-dt-calendar__period[aria-selected="true"] { background:transparent; color:var(--fff-dt-selected-ink); }
 .fff-dt-calendar__period:disabled { opacity:.2; cursor:default; }
@@ -73,7 +73,7 @@
 .fff-dt-calendar__footer > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-inline-start:auto; }
 .fff-dt-calendar__status { margin-block-start:12px; font-size:12px; line-height:1.5; color:var(--fff-dt-muted); }
 .fff-dt-calendar__retry { font-size:12px; padding:8px 0 0; text-decoration:underline; }
-.fff-dt-calendar--inline { position:relative!important; visibility:visible!important; opacity:1!important; transform:none!important; width:min(100%,362px); margin-block-start:8px; border:1px solid oklch(93.5% 0 0); border-radius:26px; background:var(--fff-select-menu-bg); }
+.fff-dt-calendar--inline { position:relative!important; visibility:visible!important; opacity:1!important; transform:none!important; width:min(100%,362px); margin-block-start:8px; border:1px solid oklch(93.5% 0 0); border-radius:var(--fff-select-menu-radius); background:var(--fff-select-menu-bg); }
 .fff-dt-error { font-size:12px; line-height:1.5; margin-block-start:4px; color:var(--danger-600,#dc2626); }
 @container (max-width:259px) { .fff-dt-calendar__header > * { grid-column:1 / -1; } .fff-dt-calendar__navigation { justify-self:end; } }
 @media (max-width:360px) { .fff-dt-calendar { padding:12px; } }
@@ -84,7 +84,7 @@
 .fff-dt-range { display:flex; flex-direction:column; --fff-range-cell:36px; width:min(712px,calc(100vw - 32px)); padding:10px; }
 .fff-dt-range__body { display:flex; gap:10px; min-height:0; overflow-y:auto; overscroll-behavior-y:contain; }
 .fff-dt-range__presets { position:relative; display:flex; flex-direction:column; gap:2px; width:148px; flex:none; padding-inline-end:10px; border-inline-end:1px solid oklch(95% 0 0); }
-.fff-dt-range__preset { position:relative; z-index:1; height:32px; flex:none; padding:0 12px; border:0; border-radius:12px; background:transparent; color:var(--fff-dt-ink); font:inherit; text-align:start; white-space:nowrap; cursor:pointer; }
+.fff-dt-range__preset { position:relative; z-index:1; height:32px; flex:none; padding:0 12px; border:0; border-radius:var(--fff-radius-pill, var(--radius-md, 12px)); background:transparent; color:var(--fff-dt-ink); font:inherit; text-align:start; white-space:nowrap; cursor:pointer; }
 .fff-dt-range__preset:hover, .fff-dt-range__preset:focus-visible { background:var(--fff-dt-hover); }
 .fff-dt-range__calendars { position:relative; min-width:0; padding:0 2px; flex:1; }
 .fff-dt-range__previous, .fff-dt-range__next { position:absolute; z-index:2; top:0; }
@@ -112,7 +112,7 @@
 .fff-dt-range__summary > small { min-height:1.4em; color:var(--fff-dt-muted); font-size:12px; font-weight:400; }
 .fff-dt-range__summary > small:empty { display:none; }
 .fff-dt-range__actions { display:flex; flex:none; gap:6px; }
-.fff-dt-range__actions > button { height:36px; padding:0 14px; border:0; border-radius:18px; background:transparent; color:var(--fff-dt-ink); font:inherit; font-weight:500; cursor:pointer; }
+.fff-dt-range__actions > button { height:36px; padding:0 14px; border:0; border-radius:var(--fff-radius-pill, var(--radius-md, 18px)); background:transparent; color:var(--fff-dt-ink); font:inherit; font-weight:500; cursor:pointer; }
 .fff-dt-range__actions > button:hover { background:var(--fff-dt-hover); }
 .fff-dt-range__actions > .fff-dt-range__apply { min-width:76px; background:var(--fff-dt-selection); color:var(--fff-dt-selected-ink); }
 .fff-dt-range__actions > button:disabled { opacity:.45; cursor:default; }
@@ -134,7 +134,7 @@
 .fff-dt-range__thumb { z-index:1; }
 .fff-dt-range__day { z-index:2; }
 
-.fff-dt-calendar__selection.is-period { border-radius:12px; }
+.fff-dt-calendar__selection.is-period { border-radius:var(--fff-radius-pill, var(--radius-md, 12px)); }
 .fff-dt-calendar__title > button[hidden], .fff-dt-calendar__today[hidden] { display:none; }
 .fff-dt-range-material { position:fixed; overflow:clip; contain:layout style; border:1px solid; box-sizing:border-box; }
 .fff-dt-range-material > .fff-dt-range { margin:-1px; }
@@ -145,7 +145,7 @@
 [data-range-surface-active] .fff-date-value,
 [data-range-surface-active] .fff-flex-text-input__input { visibility:hidden!important; transition:none!important; }
 
-.fff-dt-range__preset-marker { position:absolute; border-radius:12px; pointer-events:none; visibility:hidden; background:var(--fff-dt-hover); }
+.fff-dt-range__preset-marker { position:absolute; border-radius:var(--fff-radius-pill, var(--radius-md, 12px)); pointer-events:none; visibility:hidden; background:var(--fff-dt-hover); }
 .fff-dt-range.is-compact .fff-dt-range__summary > span { white-space:normal; overflow-wrap:anywhere; }
 
 .fff-dt-range-value-flight { position:fixed; pointer-events:none; white-space:pre; line-height:1; }

@@ -12,7 +12,7 @@
 @endphp
 <x-dynamic-component :component="$getFieldWrapperView()" :field="$field">
     @include('filament-flex-fields::partials.load-stylesheet', ['component' => 'flex-matrix-table', 'livewireKey' => $getLivewireKey()])
-    <div {{ \Filament\Support\prepare_inherited_attributes($getExtraAttributeBag())->class([...$getWrapperClasses(), 'is-disabled' => $disabled])->style(array_map(fn ($value, $key) => $key.': '.$value, $styles, array_keys($styles))) }}>
+    <div {{ \Filament\Support\prepare_inherited_attributes($getExtraAttributeBag())->class([...$getWrapperClasses(), 'fff-matrix-choice--theme-rounding' => $getThemeRounding() === 'native', 'is-disabled' => $disabled])->style(array_map(fn ($value, $key) => $key.': '.$value, $styles, array_keys($styles))) }}>
         <x-filament-flex-fields::matrix.frame>
             <x-slot:header>
                 @foreach ($fields as $cellField)

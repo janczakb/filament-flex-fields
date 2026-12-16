@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjanczak\FilamentFlexFields\Filament\Forms\Components;
 
 use Bjanczak\FilamentFlexFields\Concerns\HasControlSize;
+use Bjanczak\FilamentFlexFields\Concerns\HasFieldRounding;
 use Bjanczak\FilamentFlexFields\Filament\Forms\Components\Concerns\SwitchField\ConfiguresSwitch;
 use Bjanczak\FilamentFlexFields\Filament\Forms\Components\Concerns\SwitchField\PresentsSwitch;
 use Bjanczak\FilamentFlexFields\StateCasts\SwitchStateCast;
@@ -23,6 +24,7 @@ class SwitchField extends Field
     use CanFixIndistinctState;
     use ConfiguresSwitch;
     use HasControlSize;
+    use HasFieldRounding;
     use HasExtraAlpineAttributes;
     use HasToggleColors;
     use HasToggleIcons;

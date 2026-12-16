@@ -44,7 +44,10 @@ final class ComponentRegistry
         static $definitions = null;
         if ($definitions === null) {
             $candidateDefinitions = [];
-            foreach (glob(dirname(__DIR__, 3).'/resources/components/*.php') ?: [] as $path) {
+            $paths = glob(dirname(__DIR__, 3).'/resources/components/*.php', GLOB_NOSORT) ?: [];
+            // The generated stylesheet projection preserves definition order.
+            sort($paths, SORT_STRING);
+            foreach ($paths as $path) {
                 $definition = require $path;
                 if (! $definition instanceof ComponentDefinition || basename($path, '.php') !== $definition->id) {
                     throw new LogicException('Invalid component definition file: '.$path);

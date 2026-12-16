@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bjanczak\FilamentFlexFields\Filament\Schemas\Components;
 
+use Bjanczak\FilamentFlexFields\Concerns\HasFieldRounding;
 use Bjanczak\FilamentFlexFields\Concerns\ResolvesConfiguredIcons;
 use Bjanczak\FilamentFlexFields\Filament\Schemas\Components\Concerns\ItemCard\HasCardAppearance;
 use Bjanczak\FilamentFlexFields\Filament\Schemas\Components\Concerns\ItemCard\HasCardInteraction;
@@ -23,6 +24,7 @@ class ItemCard extends Component
     use HasCardInteraction;
     use HasCardMedia;
     use HasDescription;
+    use HasFieldRounding;
     use HasHeading;
     use ResolvesConfiguredIcons;
 

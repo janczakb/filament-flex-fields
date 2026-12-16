@@ -82,6 +82,44 @@ const browser = await launchCoreBrowser({ headless: true })
 const page = await browser.newPage()
 page.on('pageerror', error => errors.push(error.message))
 try {
+    // Keep token resolution local to each component, including calendar portals.
+    await page.goto(origin)
+    for (const name of ['core', 'choice-cards', 'item-card', 'matrix-choice-field', 'switch', 'date-time-calendar']) {
+        await page.addStyleTag({ content: await readFile(`resources/dist/css/${name}.css`, 'utf8') })
+    }
+    await page.locator('body').evaluate(body => {
+        body.innerHTML = `
+            <div id="radius-theme" style="--radius-md: 4px; --radius-lg: 6px; --radius-xl: 9px">
+                <div class="fff-choice-cards fff-choice-cards--sm fff-rounding-native">
+                    <div class="fff-choice-cards__item" data-radius></div>
+                </div>
+                <div class="item-card--context-standalone fff-rounding-native" data-radius></div>
+                <div class="fff-matrix-choice fff-matrix-choice--md fff-rounding-md fff-matrix-choice--theme-rounding">
+                    <div class="fff-matrix-choice__frame" data-radius></div>
+                </div>
+                <div class="fff-switch--layout-card fff-rounding-native">
+                    <div class="fff-switch__track" data-radius></div>
+                </div>
+                <div class="fff-dt-calendar fff-dt-calendar--inline fff-rounding-native" data-radius>
+                    <div class="fff-dt-range__actions"><button data-radius></button></div>
+                    <button class="fff-dt-calendar__day" data-radius></button>
+                </div>
+                <div class="fff-choice-cards fff-choice-cards--lg fff-rounding-sm">
+                    <div class="fff-choice-cards__item" data-radius></div>
+                    <div class="item-card--context-standalone fff-rounding-native" data-radius></div>
+                </div>
+                <div class="fff-dt-calendar fff-dt-calendar--inline fff-rounding-full" data-radius></div>
+            </div>`
+    })
+    const radii = () => page.locator('[data-radius]').evaluateAll(elements =>
+        elements.map(element => getComputedStyle(element).borderTopLeftRadius))
+    assert.deepEqual(await radii(), ['9px', '9px', '6px', '9px', '6px', '4px', '50%', '6px', '9px', '24px'])
+    await page.locator('#radius-theme').evaluate(theme => {
+        for (const size of ['md', 'lg', 'xl']) theme.style.setProperty(`--radius-${size}`, '0px')
+    })
+    assert.deepEqual(await radii(), ['0px', '0px', '0px', '0px', '0px', '0px', '50%', '6px', '0px', '24px'])
+    proofs.push('panel-scoped rounding tokens, explicit presets and circular calendar days')
+
     // Issue #298: native markup can carry both a base and responsive utility,
     // even on routes without any FLEX component.
     for (const files of [['host-theme', 'foundation-core'], ['foundation-core', 'host-theme'], ['foundation-core']]) {

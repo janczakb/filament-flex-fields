@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjanczak\FilamentFlexFields\Filament\Forms\Components;
 
 use Bjanczak\FilamentFlexFields\Concerns\HasChoiceCardOptions;
+use Bjanczak\FilamentFlexFields\Concerns\HasFieldRounding;
 use Bjanczak\FilamentFlexFields\Support\ChoiceCards\Validation\CardSelection;
 use Bjanczak\FilamentFlexFields\Support\ChoiceLists\State\RadioStateCast;
 use Bjanczak\FilamentFlexFields\Support\ChoiceLists\Validation\SelectionLimits;
@@ -15,6 +16,7 @@ use Filament\Schemas\Components\StateCasts\Contracts\StateCast;
 class ChoiceCards extends Field
 {
     use HasChoiceCardOptions;
+    use HasFieldRounding;
 
     protected string $view = 'filament-flex-fields::forms.components.choice-cards';
 

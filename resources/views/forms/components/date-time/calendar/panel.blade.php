@@ -1,4 +1,4 @@
-<div class="fff-teleported-menu fff-dt-calendar" role="dialog" aria-label="{{ $getLabel() }}"
+<div class="fff-teleported-menu fff-dt-calendar fff-rounding-{{ $getThemeRounding() }}" role="dialog" aria-label="{{ $getLabel() }}"
     dir="{{ $configuration['direction'] }}" data-fff-calendar-panel>
     <div class="fff-dt-calendar__header">
         <div class="fff-dt-calendar__title">

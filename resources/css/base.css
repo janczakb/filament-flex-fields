@@ -224,8 +224,25 @@
 }
 
 .fff-rounding-native {
-    --fff-global-radius: 0.5rem;
-    --fff-global-menu-radius: 0.5rem;
+    --fff-global-radius: var(--radius-lg, 0.5rem);
+    --fff-global-menu-radius: var(--radius-lg, 0.5rem);
+    --fff-radius-override: initial;
+    --fff-menu-radius-override: initial;
+}
+
+.fff-rounding-none {
+    --fff-radius-override: 0px;
+    --fff-menu-radius-override: 0px;
+}
+
+.fff-rounding-sm {
+    --fff-radius-override: 0.375rem;
+    --fff-menu-radius-override: 0.375rem;
+}
+
+:where(.fff-rounding-md, .fff-rounding-lg, .fff-rounding-xl, .fff-rounding-full) {
+    --fff-radius-override: var(--fff-global-radius);
+    --fff-menu-radius-override: var(--fff-global-menu-radius);
 }
 
 .fff-rounding-full {

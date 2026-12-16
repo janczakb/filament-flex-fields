@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjanczak\FilamentFlexFields\Filament\Forms\Components;
 
 use Bjanczak\FilamentFlexFields\Concerns\HasChoiceCardOptions;
+use Bjanczak\FilamentFlexFields\Concerns\HasFieldRounding;
 use Bjanczak\FilamentFlexFields\Filament\Forms\Components\Concerns\ChoiceLists\HasChecklistLimits;
 use Bjanczak\FilamentFlexFields\Support\ChoiceCards\Validation\CardSelection;
 use Bjanczak\FilamentFlexFields\Support\ChoiceLists\State\ChecklistStateCast;
@@ -16,6 +17,7 @@ class ChoiceCheckboxCards extends Field
 {
     use HasChecklistLimits;
     use HasChoiceCardOptions;
+    use HasFieldRounding;
 
     protected string $view = 'filament-flex-fields::forms.components.choice-checkbox-cards';
 

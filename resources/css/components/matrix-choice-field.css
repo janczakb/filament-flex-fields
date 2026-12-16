@@ -75,8 +75,12 @@
     --fff-matrix-choice-accent: var(--danger-500, rgb(239 68 68));
 }
 
+.fff-matrix-choice--theme-rounding {
+    --fff-radius-override: initial;
+}
+
 .fff-matrix-choice__frame {
-    border-radius: var(--fff-matrix-choice-radius);
+    border-radius: var(--fff-radius-override, var(--fff-radius-control, var(--radius-lg, var(--fff-matrix-choice-radius))));
     background: var(--fff-matrix-choice-frame-bg);
     padding: 0 var(--fff-matrix-choice-frame-padding) var(--fff-matrix-choice-frame-padding);
 }
@@ -123,7 +127,7 @@
 
 .fff-matrix-choice__body {
     overflow: hidden;
-    border-radius: calc(var(--fff-matrix-choice-radius) - 0.125rem);
+    border-radius: max(0px, calc(var(--fff-radius-override, var(--fff-radius-control, var(--radius-lg, var(--fff-matrix-choice-radius)))) - 0.125rem));
     background: var(--fff-matrix-choice-body-bg);
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
 }

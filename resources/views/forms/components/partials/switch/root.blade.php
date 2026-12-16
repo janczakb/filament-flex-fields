@@ -8,6 +8,7 @@
         'fff-switch--'.$presentation['variant'] => ! $presentation['inline'],
         'fff-switch--inline' => $presentation['inline'],
         'fff-switch--layout-'.$presentation['layout'] => ! $presentation['inline'],
+        'fff-rounding-'.$getThemeRounding() => ! $presentation['inline'] && $presentation['layout'] === 'card',
         'fff-switch--label-end' => $presentation['labelPosition'] === 'end',
         'fff-switch--has-description' => filled($presentation['description']),
         'fff-switch--compact' => $presentation['compact'],

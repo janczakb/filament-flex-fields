@@ -20,14 +20,25 @@ trait HasFieldRounding
 
     public function getRounding(): string
     {
+        return $this->resolveFieldRounding('md');
+    }
+
+    /** Defaults to the active Filament theme for token-aware surfaces. */
+    public function getThemeRounding(): string
+    {
+        return $this->resolveFieldRounding('native');
+    }
+
+    private function resolveFieldRounding(string $fallback): string
+    {
         $rounding = $this->evaluate($this->rounding);
 
         if (filled($rounding)) {
-            return (string) $rounding;
+            return $rounding === 'default' && $fallback === 'native' ? $fallback : (string) $rounding;
         }
 
-        $default = FlexFieldsConfig::getUiDefault('field_rounding', 'md');
+        $default = FlexFieldsConfig::getUiDefault('field_rounding', $fallback);
 
-        return $default === 'default' ? 'md' : (string) $default;
+        return $default === 'default' ? $fallback : (string) $default;
     }
 }

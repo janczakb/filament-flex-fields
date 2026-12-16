@@ -5,6 +5,7 @@
         ->merge($getExtraAttributes(), escape: false)
         ->class([
             'item-card',
+            'fff-rounding-'.$getThemeRounding(),
             'item-card--'.$card->variant,
             'item-card--context-'.$card->context,
             'item-card--pressable' => $card->pressable,
@@ -37,6 +38,7 @@
 @endphp
 @include('filament-flex-fields::partials.load-stylesheet', [
     'component' => 'item-card',
+            'fff-rounding-'.$getThemeRounding(),
     'capabilities' => $card->pressable ? ['pressable'] : [],
     'assetSchemaComponent' => $schemaComponent,
     'livewireKey' => $getLivewireKey(),

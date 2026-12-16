@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.3] - 2026-12-16
+
+### Fixed
+
+- **Asset publication** — component definitions now load in a deterministic order across locales, so the `filament:assets` preflight works with regional Linux settings. ([#311](https://github.com/janczakb/filament-flex-fields/issues/311))
+- **Filament themes** — choice cards, item cards, matrix fields, switch cards and calendar panels now follow the panel's border radius tokens by default. Explicit rounding settings still take precedence. ([#314](https://github.com/janczakb/filament-flex-fields/issues/314))
+
 ## [4.1.2] - 2026-12-11
 
 ### Fixed

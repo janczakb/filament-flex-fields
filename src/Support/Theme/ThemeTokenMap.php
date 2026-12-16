@@ -15,6 +15,8 @@ final class ThemeTokenMap
         'primary' => '--fff-field-focus-border', 'primary_color' => '--fff-field-focus-border',
         'radius' => '--fff-global-radius', 'field_radius' => '--fff-global-radius',
         'menu_radius' => '--fff-global-menu-radius', 'field_bg' => '--fff-field-bg',
+        'radius_control' => '--fff-radius-control', 'radius_surface' => '--fff-radius-surface',
+        'radius_pill' => '--fff-radius-pill',
         'field_border' => '--fff-field-border', 'field_focus_ring' => '--fff-field-focus-ring',
         'field_focus_ring_width' => '--fff-field-focus-ring-width',
     ];

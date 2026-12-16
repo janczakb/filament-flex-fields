@@ -19,8 +19,8 @@
     $cardComponent = $image ? 'image-choice-cards' : ($multiple ? 'choice-checkbox-cards' : 'choice-cards');
     $entry = $image ? 'image-choice-cards' : 'choice-cards';
     $classes = [$prefix, $prefix.'--'.$getSize(), $prefix.'--'.$getVariant(), $prefix.'--indicator-'.$indicator, $prefix.'--color-'.$getColor(), 'is-disabled' => $disabled];
-    if ($image) $classes[] = 'fff-rounding-'.$getRounding();
-    else {
+    $classes[] = 'fff-rounding-'.($image ? $getRounding() : $getThemeRounding());
+    if (! $image) {
         $classes[] = $prefix.'--'.$layout;
         if ($layout === 'grid' || ($layout === 'media' && max($columns) > 1)) $classes[] = $prefix.'--grid';
     }

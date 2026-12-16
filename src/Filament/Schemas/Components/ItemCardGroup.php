@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bjanczak\FilamentFlexFields\Filament\Schemas\Components;
 
+use Bjanczak\FilamentFlexFields\Concerns\HasFieldRounding;
 use Bjanczak\FilamentFlexFields\Filament\Schemas\Components\Concerns\ItemCard\HasGroupAppearance;
 use Bjanczak\FilamentFlexFields\Support\ItemCard\Presentation\GroupRenderState;
 use Closure;
@@ -14,6 +15,7 @@ use Filament\Schemas\Components\Concerns\HasHeading;
 class ItemCardGroup extends Component
 {
     use HasDescription;
+    use HasFieldRounding;
     use HasGroupAppearance;
     use HasHeading;
 

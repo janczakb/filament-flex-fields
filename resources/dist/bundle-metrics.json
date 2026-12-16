@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T09:00:02.820Z",
+  "generatedAt": "2026-12-16T18:43:33.393Z",
   "css": {
     "address-autocomplete.css": {
       "bytes": 1501,
@@ -62,9 +62,9 @@
       "gzipKb": 0.53
     },
     "choice-cards.css": {
-      "bytes": 22145,
-      "kb": 21.63,
-      "gzipKb": 3.66
+      "bytes": 22246,
+      "kb": 21.72,
+      "gzipKb": 3.69
     },
     "color-swatch.css": {
       "bytes": 2922,
@@ -72,9 +72,9 @@
       "gzipKb": 0.87
     },
     "core.css": {
-      "bytes": 27800,
-      "kb": 27.15,
-      "gzipKb": 5.52
+      "bytes": 28267,
+      "kb": 27.6,
+      "gzipKb": 5.62
     },
     "country-map-field.css": {
       "bytes": 3825,
@@ -97,9 +97,9 @@
       "gzipKb": 1.41
     },
     "date-time-calendar.css": {
-      "bytes": 14536,
-      "kb": 14.2,
-      "gzipKb": 3.12
+      "bytes": 14836,
+      "kb": 14.49,
+      "gzipKb": 3.18
     },
     "date-time-clock.css": {
       "bytes": 3883,
@@ -237,9 +237,9 @@
       "gzipKb": 2.62
     },
     "item-card.css": {
-      "bytes": 16636,
-      "kb": 16.25,
-      "gzipKb": 2.77
+      "bytes": 16776,
+      "kb": 16.38,
+      "gzipKb": 2.79
     },
     "link-preview-field.css": {
       "bytes": 9856,
@@ -267,9 +267,9 @@
       "gzipKb": 0.5
     },
     "matrix-choice-field.css": {
-      "bytes": 8347,
-      "kb": 8.15,
-      "gzipKb": 1.97
+      "bytes": 8562,
+      "kb": 8.36,
+      "gzipKb": 2.02
     },
     "nps-field.css": {
       "bytes": 16411,
@@ -387,9 +387,9 @@
       "gzipKb": 0.8
     },
     "switch.css": {
-      "bytes": 12024,
-      "kb": 11.74,
-      "gzipKb": 2.56
+      "bytes": 12076,
+      "kb": 11.79,
+      "gzipKb": 2.58
     },
     "tag-chips.css": {
       "bytes": 4163,

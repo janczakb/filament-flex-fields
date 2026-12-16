@@ -31,7 +31,7 @@
         x-fff-load-src="{{ \Filament\Support\Facades\FilamentAsset::getAlpineComponentSrc('matrix-choice-field', \Bjanczak\FilamentFlexFields\FilamentFlexFieldsPlugin::PACKAGE_NAME) }}"
         x-data="matrixChoiceFieldFormComponent({ state: $wire.{{ $applyStateBindingModifiers("\$entangle('{$statePath}')") }}, disabled: @js($disabled) })"
         data-matrix-config="{{ Js::encode($config) }}"
-        {{ \Filament\Support\prepare_inherited_attributes($getExtraAttributeBag())->class([...$getWrapperClasses(), 'is-disabled' => $disabled])->style(array_map(fn ($value, $key) => $key.': '.$value, $styles, array_keys($styles))) }}
+        {{ \Filament\Support\prepare_inherited_attributes($getExtraAttributeBag())->class([...$getWrapperClasses(), 'fff-matrix-choice--theme-rounding' => $getThemeRounding() === 'native', 'is-disabled' => $disabled])->style(array_map(fn ($value, $key) => $key.': '.$value, $styles, array_keys($styles))) }}
         role="grid"
         aria-label="{{ $getLabel() }}"
         aria-multiselectable="{{ $multiple ? 'true' : 'false' }}"

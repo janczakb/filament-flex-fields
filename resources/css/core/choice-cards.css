@@ -122,7 +122,7 @@
 .fff-choice-cards__item {
     @apply relative block cursor-pointer overflow-hidden border-2 text-left;
     padding: var(--fff-choice-cards-p);
-    border-radius: 16px;
+    border-radius: var(--fff-radius-override, var(--fff-radius-surface, var(--radius-xl, var(--fff-choice-cards-radius, 1rem))));
     border-color: transparent;
     background: var(--fff-choice-cards-bg);
     box-shadow: none;

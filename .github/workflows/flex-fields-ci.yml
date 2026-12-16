@@ -87,6 +87,19 @@ jobs:
         if: matrix.php == '8.3'
         run: node scripts/core/release-acceptance.mjs --phase=regression
 
+      - name: Verify sealed assets under regional collation
+        if: matrix.php == '8.3'
+        run: |
+          sudo locale-gen it_IT.UTF-8 en_US.UTF-8
+          for locale in C it_IT.UTF-8 en_US.UTF-8; do
+            php -r '
+              if (setlocale(LC_COLLATE, $argv[1]) === false) {
+                  throw new RuntimeException("Unavailable locale: ".$argv[1]);
+              }
+              require "scripts/assets/validate-build.php";
+            ' "$locale"
+          done
+
       - name: Run component audit
         if: matrix.php == '8.3'
         run: npm run audit:components

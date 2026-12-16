@@ -9,7 +9,7 @@
 
 .item-card-group,
 .item-card-group-host {
-    --item-card-group-radius: 1.25rem;
+    --item-card-group-radius: var(--fff-radius-override, var(--fff-radius-surface, var(--radius-xl, 1.25rem)));
     --item-card-group-icon-size: calc(0.25rem * 9);
     --item-card-group-icon-glyph-size: calc(0.25rem * 4);
     --item-card-group-icon-radius: calc(0.5rem * 1);
@@ -183,7 +183,7 @@
 }
 
 .item-card--context-standalone {
-    --item-card-standalone-radius: 1.25rem;
+    --item-card-standalone-radius: var(--fff-radius-override, var(--fff-radius-surface, var(--radius-xl, 1.25rem)));
     --item-card-standalone-padding-inline: 1rem;
     --item-card-standalone-padding-block: 0.875rem;
 
