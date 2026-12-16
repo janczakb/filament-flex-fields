@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 
 /** Real native Action + wire:navigate cycles against the isolated SSR host. */
-export async function verifyNativeStartupCycles(page, cycles) {
+export async function verifyNativeStartupCycles(page, cycles, waitForRequests) {
     assert.ok(Number.isSafeInteger(cycles) && cycles >= 1 && cycles <= 100)
     const marker = 'native-startup-' + cycles
     await page.evaluate(marker => {
@@ -46,12 +46,14 @@ export async function verifyNativeStartupCycles(page, cycles) {
             await page.waitForFunction(() => window.__nativeCycleProof.settled())
             await page.evaluate(() => window.__nativeCycleProof.retire())
 
+            await waitForRequests?.()
             await page.getByRole('link', { name: 'Open field page', exact: true }).click()
             await page.waitForURL('**/cost?case=one')
             await page.waitForFunction(() => document.querySelector('[data-fff-text-input]')?._fffFactoryReady === true)
             assert.equal(await page.locator('[data-fff-asset-consumer]').count(), 1)
             await page.getByRole('textbox', { name: 'Field 0', exact: true }).fill('Native navigation ' + cycle)
             await page.evaluate(() => window.__nativeCycleProof.capture())
+            await waitForRequests?.()
             await page.getByRole('link', { name: 'Return to empty page', exact: true }).click()
             await page.waitForURL('**/cost?case=dynamic')
             await page.waitForFunction(() => window.__nativeCycleProof.settled())

@@ -1,15 +1,12 @@
 import assert from 'node:assert/strict'
 
 /** Real native Action responses, installed Alpine and independent lazy menus. */
-export async function verifyNativeSelectPortals(page, origin, waitForRequests) {
+export async function verifyNativeSelectPortals(page, origin, holdModule, waitForRequests) {
     // Finish the preceding SPA's native background requests before this probe
     // deliberately replaces its document; keep all request-failure assertions.
     assert.equal(typeof waitForRequests, 'function')
     await waitForRequests()
-    let release, requested = false
-    const held = new Promise(resolve => { release = resolve })
-    const holdModule = async route => { requested = true; await held; await route.continue() }
-    await page.route('**/components/select-field.js', holdModule)
+    const selectModule = await holdModule('select-field.js')
     try {
         await page.goto(origin + '/cost?case=portal-page', {waitUntil: 'domcontentloaded'})
         const trigger = page.getByRole('button', {name: 'Page select 1', exact: true})
@@ -23,14 +20,14 @@ export async function verifyNativeSelectPortals(page, origin, waitForRequests) {
         await page.mouse.click(rect.x + rect.width / 2, rect.y + rect.height / 2)
         await page.waitForFunction(() => [...document.querySelectorAll('[data-fff-open-trigger]')]
             .some(el => el.getAttribute('aria-busy') === 'true'))
-        release()
+        selectModule.release()
         await page.getByRole('listbox', {name: 'Page select 1', exact: true}).waitFor({state: 'visible'})
-        assert.equal(requested, true)
+        assert.equal(selectModule.requested, true)
         await page.getByRole('option', {name: 'Beta', exact: true}).click()
         assert.match(await trigger.innerText(), /Beta/)
     } finally {
-        release()
-        await page.unroute('**/components/select-field.js', holdModule)
+        selectModule.release()
+        await selectModule.dispose?.()
     }
     await waitForRequests()
     await page.goto(origin + '/cost?case=portal')

@@ -50,6 +50,21 @@ try {
     const livewire = path.join(root, 'vendor/livewire/livewire/dist/livewire.min.js')
     const html = Object.create(null), cookies = Object.create(null)
     let nativeRequests = 0
+    const heldModules = new Map()
+    const holdModule = name => {
+        assert.ok(!heldModules.has(name), 'Fixture module is already held: ' + name)
+        let release
+        const ready = new Promise(resolve => { release = resolve })
+        const gate = { ready, requested: false }
+        heldModules.set(name, gate)
+        return {
+            get requested() { return gate.requested },
+            release() {
+                if (heldModules.get(name) === gate) heldModules.delete(name)
+                release()
+            },
+        }
+    }
     server = createServer((request, response) => {
         const url = new URL(request.url, 'http://localhost')
         if (verifyDynamic && isStartupLivewireUpdate(request, url)) {
@@ -79,7 +94,19 @@ try {
             response.writeHead(404); response.end(); return
         }
         const type = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' }[path.extname(file)] ?? 'application/octet-stream'
-        response.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'public, max-age=3600' }); response.end(fs.readFileSync(file))
+        const gate = url.pathname.includes('/components/') ? heldModules.get(path.basename(file)) : undefined
+        const body = fs.readFileSync(file)
+        const send = () => {
+            if (response.destroyed) return
+            response.writeHead(200, { 'Content-Type': type, 'Cache-Control': gate ? 'no-store' : 'public, max-age=3600' })
+            response.end(body)
+        }
+        if (gate) {
+            gate.requested = true
+            void gate.ready.then(send)
+        } else {
+            send()
+        }
     })
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
     const origin = `http://127.0.0.1:${server.address().port}`
@@ -249,16 +276,33 @@ try {
     if (verifyDynamic) {
         const context = await browser.newContext(contextOptions), page = await context.newPage(), errors = []
         const nativeRequestsTracker = trackNativeRequests(page)
-        let releaseRuntime, runtimeRequested = false, browserNativeRequests = 0
-        const held = new Promise(resolve => { releaseRuntime = resolve })
+        let browserNativeRequests = 0
+        const holdBrowserModule = async name => {
+            if (browserEngine === 'chromium') return holdModule(name)
+
+            let release, requested = false
+            const ready = new Promise(resolve => { release = resolve })
+            const pattern = `**/components/${name}`
+            const handler = async route => {
+                requested = true
+                await ready
+                await route.continue()
+            }
+            await page.route(pattern, handler)
+            return {
+                get requested() { return requested },
+                release,
+                dispose: () => page.unroute(pattern, handler),
+            }
+        }
+        const runtimeModule = await holdBrowserModule('flex-core-runtime.js')
         page.on('pageerror', error => errors.push(error.message))
         page.on('requestfailed', request => errors.push(request.url() + ': ' + request.failure()?.errorText))
         page.on('response', response => { if (response.status() >= 400) errors.push(response.status() + ': ' + response.url()) })
         page.on('request', request => { if (request.method() === 'POST' && /\/livewire-[a-z0-9]+\/update$/.test(new URL(request.url()).pathname)) browserNativeRequests++ })
-        await page.route('**/components/flex-core-runtime.js', async route => { runtimeRequested = true; await held; await route.continue() })
         try {
             await page.goto(origin + '/cost?case=dynamic', { waitUntil: 'networkidle' })
-            assert.equal(runtimeRequested, false, 'Empty panel eagerly imported runtime.')
+            assert.equal(runtimeModule.requested, false, 'Empty panel eagerly imported runtime.')
             assert.equal(await page.locator('[data-fff-asset-consumer]').count(), 0)
             const demanded = page.waitForRequest(request => new URL(request.url()).pathname.endsWith('/components/flex-core-runtime.js'))
             await page.getByRole('button', { name: 'Open first FLEX field', exact: true }).click()
@@ -267,7 +311,7 @@ try {
             await page.waitForTimeout(75)
             assert.equal(browserNativeRequests, 0, 'Browser sent the native request while runtime remained held.')
             assert.equal(nativeRequests, 0, 'Native request escaped before startup.')
-            releaseRuntime()
+            runtimeModule.release()
             const input = page.getByRole('textbox', { name: /^Message/ })
             await input.waitFor({ state: 'visible', timeout: 20000 })
             await page.waitForFunction(() => {
@@ -293,8 +337,11 @@ try {
             assert.equal(await input.inputValue(), 'First dynamic owner is ready')
             await page.waitForFunction(() => window.FffAssetInjector.getConsumerGraph().getActiveConsumerIds().length === 1)
             nestedModal = { passed: true, childAndParentOwners: nestedOwners, remainingParentOwners: 1, parentValuePreserved: true }
-            if (cycles) nativeLifecycle = await verifyNativeStartupCycles(page, cycles)
-            selectPortals = await verifyNativeSelectPortals(page, origin, () => nativeRequestsTracker.drain())
+            const waitForRequests = () => nativeRequestsTracker.drain()
+            if (cycles) nativeLifecycle = await verifyNativeStartupCycles(page, cycles,
+                browserEngine === 'chromium' ? waitForRequests : undefined)
+            selectPortals = await verifyNativeSelectPortals(page, origin, holdBrowserModule, waitForRequests)
+            if (browserEngine === 'chromium') await waitForRequests()
             assert.deepEqual(errors, [])
         } catch (error) {
             dynamicMount = { passed: false, nativeRequests, errors,
@@ -305,7 +352,7 @@ try {
                         navigations: window.__nativeCycleProof.navigations, timers: window.__nativeCycleProof.timers.size } : null,
                 })).catch(() => null) }
             throw error
-        } finally { releaseRuntime(); nativeRequestsTracker.dispose(); await context.close() }
+        } finally { runtimeModule.release(); nativeRequestsTracker.dispose(); await context.close() }
     }
     if (verifyDynamic) {
         const context = await browser.newContext(contextOptions), page = await context.newPage(), errors = []
